@@ -1,0 +1,90 @@
+export type WoodLength = '25 cm' | '33 cm' | '50 cm' | '20 cm (Unique)';
+
+export type ProductCategory = 'all' | 'hardwood' | 'pallet' | 'kindling';
+
+export type WoodGroup = 'G1' | 'G2' | 'G3';
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  speciesLabel: string;
+  category: Exclude<ProductCategory, 'all'>;
+  unitLabel: string;
+  basePriceEur: number;
+  moisture: string;
+  calorificPower: string;
+  dryingMethod: string;
+  origin: string;
+  description: string;
+  recommendedFor: string;
+  availableLengths: WoodLength[];
+  defaultLength: WoodLength;
+  lengthSurchargeEur: Partial<Record<WoodLength, number>>;
+  image: string;
+  imageAlt: string;
+  stockNote: string;
+  isFeaturedGrid?: boolean;
+}
+
+export interface EuropeanSpeciesRow {
+  id: string;
+  species: string;
+  botanicalName: string;
+  regions: string;
+  group: WoodGroup;
+  density: string;
+  calorific: string;
+  ember: string;
+  bestUse: string;
+  pricePerStereEur: number | null;
+  linkedProductId?: string;
+}
+
+export interface CartItem {
+  key: string;
+  productId: string;
+  name: string;
+  speciesLabel: string;
+  unitLabel: string;
+  length: WoodLength;
+  unitPriceEur: number;
+  quantity: number;
+  image: string;
+}
+
+export interface CustomerDetails {
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  postalCode: string;
+  city: string;
+  deliveryNotes: string;
+}
+
+export interface OrderRecord {
+  reference: string;
+  createdAtIso: string;
+  customer: CustomerDetails;
+  items: CartItem[];
+  subtotalEur: number;
+  shippingEur: number;
+  totalEur: number;
+  paymentMethod: 'SEPA_IBAN';
+  status: 'EN_ATTENTE_VIREMENT';
+}
+
+export interface BankCoordinates {
+  accountHolder: string;
+  siret: string;
+  vatNumber: string;
+  headquarters: string;
+  phone: string;
+  email: string;
+  bankName: string;
+  iban: string;
+  bic: string;
+  country: string;
+  processingDelay: string;
+}

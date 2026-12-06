@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { PRODUCTS } from '../data/products';
+import { Product, ProductCategory, WoodLength } from '../types/shop';
+import { ProductCard } from './ProductCard';
+
+interface CatalogSectionProps {
+  onAddToCart: (product: Product, length: WoodLength, quantity: number) => void;
+  onSelectProduct: (product: Product, activeLength: WoodLength) => void;
+}
+
+const CATEGORIES: { id: ProductCategory; label: string }[] = [
+  { id: 'all', label: 'Tout le catalogue' },
+  { id: 'hardwood', label: 'Bûches au stère' },
+  { id: 'pallet', label: 'Palettes rangées' },
+  { id: 'kindling', label: 'Allumage' },
+];
+
+export function CatalogSection({ onAddToCart, onSelectProduct }: CatalogSectionProps) {
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
+
+  const filteredProducts =
+    activeCategory === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter((product) => product.category === activeCategory);
+
+  const featuredProducts = filteredProducts.filter((p) => p.isFeaturedGrid);
+  const secondaryProducts = filteredProducts.filter((p) => !p.isFeaturedGrid);
+
+  return (
+    <section id="catalogue" className="bg-slate-50/70">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-[#164E38]">
+              01. Catalogue en stock · Séchage garanti
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
+              Nos essences &amp; conditionnements
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filtrer par catégorie de bois"
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-white p-1"
+          >
+            {CATEGORIES.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === category.id}
+                onClick={() => setActiveCategory(category.id)}
+                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
+                  activeCategory === category.id
+                    ? 'bg-[#164E38] text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {activeCategory === 'all' ? (
+          <div className="mt-10 space-y-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+              {featuredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onAddToCart={onAddToCart}
+                  onSelectProduct={onSelectProduct}
+                  layout="vertical"
+                />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+              {secondaryProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onAddToCart={onAddToCart}
+                  onSelectProduct={onSelectProduct}
+                  layout="horizontal"
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div
+            className={`mt-10 grid grid-cols-1 gap-6 md:gap-8 ${
+              filteredProducts.length >= 3
+                ? 'md:grid-cols-3'
+                : filteredProducts.length === 2
+                ? 'md:grid-cols-2'
+                : 'max-w-2xl'
+            }`}
+          >
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={onAddToCart}
+                onSelectProduct={onSelectProduct}
+                layout={filteredProducts.length === 1 ? 'horizontal' : 'vertical'}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

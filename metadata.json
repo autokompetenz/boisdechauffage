@@ -1,0 +1,6 @@
+{
+  "name": "Forêt & Foyer",
+  "description": "Boutique en ligne de bois de chauffe sec de France (Chêne, Charme, Hêtre, Bouleau) livré sur palette, avec paiement sécurisé par virement SEPA (IBAN / BIC).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

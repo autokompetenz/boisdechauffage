@@ -1,0 +1,231 @@
+import { Check, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { formatEur, getUnitPrice } from '../data/products';
+import { Product, WoodLength } from '../types/shop';
+
+interface ProductCardProps {
+  product: Product;
+  onAddToCart: (product: Product, length: WoodLength, quantity: number) => void;
+  onSelectProduct: (product: Product, activeLength: WoodLength) => void;
+  layout?: 'vertical' | 'horizontal';
+}
+
+export function ProductCard({
+  product,
+  onAddToCart,
+  onSelectProduct,
+  layout = 'vertical',
+}: ProductCardProps) {
+  const [selectedLength, setSelectedLength] = useState<WoodLength>(product.defaultLength);
+  const [justAdded, setJustAdded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  const unitPrice = getUnitPrice(product, selectedLength);
+
+  const handleQuickAdd = () => {
+    onAddToCart(product, selectedLength, 1);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1400);
+  };
+
+  const renderPhoto = () => {
+    if (!imgError && product.image) {
+      return (
+        <img
+          src={product.image}
+          alt={product.imageAlt}
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      );
+    }
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-slate-100 p-6 text-center text-sm text-slate-500">
+        {product.name}
+      </div>
+    );
+  };
+
+  if (layout === 'horizontal') {
+    return (
+      <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md sm:flex-row">
+        <button
+          type="button"
+          onClick={() => onSelectProduct(product, selectedLength)}
+          className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#164E38] sm:w-60 md:w-68"
+          aria-label={`Voir les détails de ${product.name}`}
+        >
+          {renderPhoto()}
+        </button>
+
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+          <div>
+            <p className="text-xs font-medium text-slate-500">{product.speciesLabel}</p>
+            <button
+              type="button"
+              onClick={() => onSelectProduct(product, selectedLength)}
+              className="mt-1.5 block text-left text-lg font-bold tracking-tight text-slate-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
+            >
+              {product.name}
+            </button>
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+              {product.description}
+            </p>
+          </div>
+
+          <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1">
+                {product.availableLengths.map((length) => (
+                  <button
+                    key={length}
+                    type="button"
+                    onClick={() => setSelectedLength(length)}
+                    className={`rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
+                      selectedLength === length
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {length}
+                  </button>
+                ))}
+              </div>
+
+              <div className="text-right">
+                <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
+                  {formatEur(unitPrice)}
+                </span>
+                <span className="ml-1.5 text-xs text-slate-500">TTC {product.unitLabel}</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onSelectProduct(product, selectedLength)}
+                className="text-xs font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline whitespace-nowrap"
+              >
+                Fiche technique
+              </button>
+
+              <button
+                type="button"
+                onClick={handleQuickAdd}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] whitespace-nowrap"
+              >
+                {justAdded ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Ajouté au panier</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Ajouter au panier</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md">
+      <button
+        type="button"
+        onClick={() => onSelectProduct(product, selectedLength)}
+        className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#164E38]"
+        aria-label={`Voir les détails de ${product.name}`}
+      >
+        {renderPhoto()}
+      </button>
+
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <p className="truncate text-xs font-medium text-slate-500">{product.speciesLabel}</p>
+
+          <button
+            type="button"
+            onClick={() => onSelectProduct(product, selectedLength)}
+            className="mt-1.5 block text-left text-lg font-bold tracking-tight text-slate-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
+          >
+            {product.name}
+          </button>
+
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+            {product.description}
+          </p>
+
+          <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-slate-100 py-3 text-xs">
+            <div>
+              <dt className="text-slate-500">Humidité</dt>
+              <dd className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
+                {product.moisture}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Pouvoir calorifique</dt>
+              <dd className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
+                {product.calorificPower}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500">Longueur</span>
+            <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1">
+              {product.availableLengths.map((length) => (
+                <button
+                  key={length}
+                  type="button"
+                  onClick={() => setSelectedLength(length)}
+                  className={`rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
+                    selectedLength === length
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {length}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div>
+              <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
+                {formatEur(unitPrice)}
+              </span>
+              <span className="ml-1 text-xs text-slate-500">TTC {product.unitLabel}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleQuickAdd}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] whitespace-nowrap"
+            >
+              {justAdded ? (
+                <>
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Ajouté</span>
+                </>
+              ) : (
+                <>
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Ajouter</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

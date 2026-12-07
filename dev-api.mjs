@@ -2,6 +2,19 @@ import 'dotenv/config';
 import express from 'express';
 import { neon } from '@neondatabase/serverless';
 
+import nodemailer from 'nodemailer';
+
+function formatEur(n){ return Number(n).toFixed(2).replace('.', ',') + ' €'; }
+async function sendOrderConfirmation(order){
+  const host = process.env.SMTP_HOST, user = process.env.SMTP_USER, pass = process.env.SMTP_PASS;
+  if(!host || !user || !pass){ console.warn('[mail] SMTP not configured, skipping', order.reference); return; }
+  const transporter = nodemailer.createTransport({ host, port: Number(process.env.SMTP_PORT||465), secure: String(process.env.SMTP_PORT||'465')==='465', auth:{user, pass} });
+  const from = process.env.MAIL_FROM || `Brennholz Schneble GmbH <${user}>`;
+  const itemsText = order.items.map(it=>`- ${it.name} (${it.length}) x${it.quantity} — ${formatEur(it.unitPriceEur*it.quantity)}`).join('\n');
+  const text = `Bonjour ${order.customer.fullName},\n\nNous avons bien reçu votre commande ${order.reference}.\n\nRécapitulatif :\n${itemsText}\n\nSous-total : ${formatEur(order.subtotalEur)}\nLivraison : ${order.shippingEur===0?'Offerte':formatEur(order.shippingEur)}\nTotal à régler : ${formatEur(order.totalEur)}\n\nVirement bancaire (SEPA) :\nBénéficiaire : Brennholz Schneble GmbH\nIBAN : ${process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __'}\nBIC : ${process.env.BANK_BIC || '___________'}\nBanque : ${process.env.BANK_NAME || '[Nom de la banque]'}\nRéférence de virement (obligatoire) : ${order.reference}\nMontant : ${formatEur(order.totalEur)}\n\nAdresse de livraison :\n${order.customer.fullName}\n${order.customer.address}\n${order.customer.postalCode} ${order.customer.city}\n\nVotre commande sera préparée après réception du virement.\n\nCordialement,\nBrennholz Schneble GmbH\nkontakt@brennholz-schneblegmbh.com`;
+  await transporter.sendMail({ from, to: order.customer.email, subject: `Confirmation de commande ${order.reference} - Brennholz Schneble GmbH`, text });
+}
+
 const app = express();
 app.use(express.json());
 
@@ -128,7 +141,9 @@ app.post('/api/orders', async (req, res) => {
     const deliverySlot = ['indifferent', 'matin', 'apres-midi'].includes(String(customer.deliverySlot)) ? String(customer.deliverySlot) : 'indifferent';
     const deliveryAccess = ['hayon_transpalette', 'a_preciser'].includes(String(customer.deliveryAccess)) ? String(customer.deliveryAccess) : 'hayon_transpalette';
     const rows = await sql`INSERT INTO orders (reference, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items) VALUES (${reference}, ${'EN_ATTENTE_VIREMENT'}, ${'SEPA_IBAN'}, ${customer.fullName.trim()}, ${customer.email.trim().toLowerCase()}, ${customer.phone.trim()}, ${customer.address.trim()}, ${customer.postalCode.trim()}, ${customer.city.trim()}, ${deliverySlot}, ${deliveryAccess}, ${String(customer.deliveryNotes || '').trim()}, ${quote.valid ? quote.zone : null}, ${quote.valid ? quote.delay : null}, ${subtotalEur}, ${shippingEur}, ${totalEur}, ${JSON.stringify(items)}::jsonb) RETURNING reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items`;
-    return res.status(201).json({ order: rowToOrder(rows[0]) });
+    const order = rowToOrder(rows[0]);
+    try { await sendOrderConfirmation(order); } catch(mailErr) { console.error('[mail] confirmation email failed:', mailErr); }
+    return res.status(201).json({ order });
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur lors du traitement de la commande' }); }
 });
 

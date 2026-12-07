@@ -1,4 +1,5 @@
 import { ensureSchema, makeReference, sqlClient } from './_db.js';
+import { sendOrderConfirmation } from './_mail.js';
 
 type CartItem = {
   key: string;
@@ -160,7 +161,13 @@ export default async function handler(req: any, res: any) {
                address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay,
                subtotal_eur, shipping_eur, total_eur, items
       `;
-      return res.status(201).json({ order: rowToOrder(rows[0]) });
+      const order = rowToOrder(rows[0]);
+      try {
+        await sendOrderConfirmation(order);
+      } catch (mailErr) {
+        console.error('[mail] confirmation email failed:', mailErr);
+      }
+      return res.status(201).json({ order });
     }
 
     res.setHeader('Allow', 'GET, POST');

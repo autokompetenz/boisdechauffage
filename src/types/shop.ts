@@ -95,3 +95,10 @@ export interface BankCoordinates {
   country: string;
   processingDelay: string;
 }
+
+export interface PaymentSettings {
+  beneficiary: string;
+  iban: string;
+  bic: string;
+  bankName: string;
+}

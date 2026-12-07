@@ -12,12 +12,14 @@ type OrderLike = {
   items: Array<{ name: string; length: string; quantity: number; unitPriceEur: number; unitLabel: string }>;
 };
 
-const BANK = {
+const DEFAULT_BANK = {
   beneficiary: 'Brennholz Schneble GmbH',
   iban: process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __',
   bic: process.env.BANK_BIC || '___________',
   bankName: process.env.BANK_NAME || '[Nom de la banque]',
 };
+
+export type BankSettings = { beneficiary: string; iban: string; bic: string; bankName: string };
 
 function formatEur(n: number) {
   return n.toFixed(2).replace('.', ',') + ' €';
@@ -27,7 +29,7 @@ export function isMailConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
-export async function sendOrderConfirmation(order: OrderLike) {
+export async function sendOrderConfirmation(order: OrderLike, bankOverride?: Partial<BankSettings>) {
   if (!isMailConfigured()) {
     console.warn('[mail] SMTP not configured, skipping confirmation email for', order.reference);
     return { skipped: true };
@@ -44,6 +46,7 @@ export async function sendOrderConfirmation(order: OrderLike) {
   });
 
   const from = process.env.MAIL_FROM || `Brennholz Schneble GmbH <${process.env.SMTP_USER}>`;
+  const BANK = { ...DEFAULT_BANK, ...(bankOverride || {}) };
   const to = order.customer.email;
   const subject = `Confirmation de commande ${order.reference} - Brennholz Schneble GmbH`;
 

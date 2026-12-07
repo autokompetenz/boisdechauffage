@@ -1,14 +1,25 @@
 import { useEffect, useState } from 'react';
 import { formatEur } from '../data/products';
-import { OrderRecord } from '../types/shop';
+import { OrderRecord, PaymentSettings } from '../types/shop';
 
 const STATUSES = ['EN_ATTENTE_VIREMENT', 'VIREMENT_RECU', 'PREPAREE', 'EXPEDIEE', 'LIVREE', 'ANNULEE'] as const;
 
+const EMPTY_PAYMENT: PaymentSettings = {
+  beneficiary: 'Brennholz Schneble GmbH',
+  iban: '',
+  bic: '',
+  bankName: '',
+};
+
 export function AdminOrdersPage() {
-  const [secret, setSecret] = useState(() => localStorage.getItem('ff_admin_secret') || '');
+  const [secret, setSecret] = useState(() => localStorage.getItem('bs_admin_secret') || localStorage.getItem('ff_admin_secret') || '');
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const [payment, setPayment] = useState<PaymentSettings>(EMPTY_PAYMENT);
+  const [paymentMsg, setPaymentMsg] = useState<string | null>(null);
+  const [savingPayment, setSavingPayment] = useState(false);
 
   const load = async (s = secret) => {
     if (!s) return;
@@ -19,7 +30,7 @@ export function AdminOrdersPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Erreur de chargement');
       setOrders(data.orders || []);
-      localStorage.setItem('ff_admin_secret', s);
+      localStorage.setItem('bs_admin_secret', s);
     } catch (e: any) {
       setError(e.message || 'Erreur');
     } finally {
@@ -27,7 +38,17 @@ export function AdminOrdersPage() {
     }
   };
 
-  useEffect(() => { if (secret) void load(secret); }, []); // eslint-disable-line
+  const loadPayment = async () => {
+    try {
+      const res = await fetch('/api/settings');
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.payment) setPayment({ ...EMPTY_PAYMENT, ...data.payment });
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => { void loadPayment(); if (secret) void load(secret); }, []); // eslint-disable-line
 
   const updateStatus = async (reference: string, status: string) => {
     try {
@@ -44,6 +65,27 @@ export function AdminOrdersPage() {
     }
   };
 
+  const savePayment = async () => {
+    if (!secret) { setPaymentMsg('Entrez le secret admin avant de sauvegarder.'); return; }
+    setSavingPayment(true);
+    setPaymentMsg(null);
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret },
+        body: JSON.stringify({ payment }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
+      setPayment({ ...EMPTY_PAYMENT, ...(data.payment || payment) });
+      setPaymentMsg('Coordonnées de paiement enregistrées.');
+    } catch (e: any) {
+      setPaymentMsg(e.message || 'Erreur');
+    } finally {
+      setSavingPayment(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -51,7 +93,7 @@ export function AdminOrdersPage() {
           <div>
             <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Admin commandes</h1>
-            <p className="mt-1 text-sm text-slate-600">Suivi des commandes virement (Neon).</p>
+            <p className="mt-1 text-sm text-slate-600">Suivi des commandes virement (Neon) et paramètres de paiement.</p>
           </div>
           <a href="#" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
         </div>
@@ -68,7 +110,40 @@ export function AdminOrdersPage() {
 
         {error && <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
-        <div className="mt-6 space-y-4">
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Coordonnées de paiement (virement)</h2>
+              <p className="mt-1 text-sm text-slate-600">Ces informations sont affichées au client lors de la confirmation de commande et utilisées dans l’email.</p>
+            </div>
+            <button onClick={() => void savePayment()} disabled={savingPayment} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+              {savingPayment ? 'Enregistrement…' : 'Enregistrer'}
+            </button>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Bénéficiaire</span>
+              <input value={payment.beneficiary} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, beneficiary: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Banque</span>
+              <input value={payment.bankName} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, bankName: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Nom de la banque" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">IBAN</span>
+              <input value={payment.iban} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, iban: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 font-mono text-sm" placeholder="DE__ ____ ____ ____ ____ __" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">BIC / SWIFT</span>
+              <input value={payment.bic} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, bic: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 font-mono text-sm" placeholder="___________" />
+            </label>
+          </div>
+          {paymentMsg && <p className="mt-3 text-sm text-slate-700">{paymentMsg}</p>}
+        </section>
+
+        <div className="mt-8 space-y-4">
+          <h2 className="text-base font-bold text-slate-900">Commandes</h2>
           {orders.map((order) => (
             <article key={order.reference} className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

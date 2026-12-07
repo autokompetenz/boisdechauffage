@@ -6,7 +6,7 @@ import {
   formatEur,
   getShippingQuote,
 } from '../data/products';
-import { CartItem, CustomerDetails, DeliveryAccess, DeliverySlot, OrderRecord } from '../types/shop';
+import { CartItem, CustomerDetails, DeliveryAccess, DeliverySlot, OrderRecord, PaymentSettings } from '../types/shop';
 import { CopyField } from './CopyField';
 
 type DrawerStep = 'cart' | 'shipping' | 'payment' | 'history';
@@ -19,6 +19,7 @@ interface CartDrawerProps {
   onUpdateQuantity: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
   onCreateOrder: (customer: CustomerDetails) => Promise<OrderRecord>;
+  paymentSettings?: PaymentSettings;
 }
 
 const INITIAL_CUSTOMER: CustomerDetails = {
@@ -47,7 +48,14 @@ export function CartDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onCreateOrder,
+  paymentSettings,
 }: CartDrawerProps) {
+  const bank = {
+    accountHolder: paymentSettings?.beneficiary || BANK_COORDINATES.accountHolder,
+    iban: paymentSettings?.iban || BANK_COORDINATES.iban,
+    bic: paymentSettings?.bic || BANK_COORDINATES.bic,
+    bankName: paymentSettings?.bankName || BANK_COORDINATES.bankName,
+  };
   const [step, setStep] = useState<DrawerStep>('cart');
   const [customer, setCustomer] = useState<CustomerDetails>(INITIAL_CUSTOMER);
   const [formError, setFormError] = useState<string | null>(null);
@@ -148,10 +156,10 @@ export function CartDrawer({
         <p class="right total">Total à virer : ${formatEur(order.totalEur)}</p>
       </div>
       <div class="box"><h2>Coordonnées bancaires (virement SEPA)</h2>
-        <div>Titulaire : <strong>${BANK_COORDINATES.accountHolder}</strong></div>
-        <div>Banque : ${BANK_COORDINATES.bankName}</div>
-        <div>IBAN : <strong class="mono">${BANK_COORDINATES.iban}</strong></div>
-        <div>BIC : <strong class="mono">${BANK_COORDINATES.bic}</strong></div>
+        <div>Titulaire : <strong>${bank.accountHolder}</strong></div>
+        <div>Banque : ${bank.bankName}</div>
+        <div>IBAN : <strong class="mono">${bank.iban}</strong></div>
+        <div>BIC : <strong class="mono">${bank.bic}</strong></div>
         <div>Référence à indiquer : <strong class="mono">${order.reference}</strong></div>
       </div>
       <p class="muted">${BANK_COORDINATES.siret} · TVA ${BANK_COORDINATES.vatNumber}</p>
@@ -203,10 +211,10 @@ export function CartDrawer({
       `TOTAL TTC A REGLER : ${formatEur(order.totalEur)}`,
       ``,
       `COORDONNEES BANCAIRES (VIREMENT SEPA)`,
-      `Titulaire : ${BANK_COORDINATES.accountHolder}`,
-      `Banque : ${BANK_COORDINATES.bankName}`,
-      `IBAN : ${BANK_COORDINATES.iban}`,
-      `BIC : ${BANK_COORDINATES.bic}`,
+      `Titulaire : ${bank.accountHolder}`,
+      `Banque : ${bank.bankName}`,
+      `IBAN : ${bank.iban}`,
+      `BIC : ${bank.bic}`,
       `Libellé obligatoire du virement : ${order.reference}`,
     ]
       .filter(Boolean)
@@ -641,11 +649,12 @@ export function CartDrawer({
                 />
                 <CopyField
                   label="Bénéficiaire (Titulaire)"
-                  value={BANK_COORDINATES.accountHolder}
+                  value={bank.accountHolder}
                   mono={false}
                 />
-                <CopyField label="IBAN" value={BANK_COORDINATES.iban} />
-                <CopyField label="BIC / SWIFT" value={BANK_COORDINATES.bic} />
+                <CopyField label="IBAN" value={bank.iban} />
+                <CopyField label="BIC / SWIFT" value={bank.bic} />
+                <CopyField label="Banque" value={bank.bankName} mono={false} />
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600">

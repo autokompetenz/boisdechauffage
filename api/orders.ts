@@ -163,7 +163,9 @@ export default async function handler(req: any, res: any) {
       `;
       const order = rowToOrder(rows[0]);
       try {
-        await sendOrderConfirmation(order);
+        const settingsRows = await sql`SELECT value FROM site_settings WHERE key = 'payment' LIMIT 1`;
+        const bank = settingsRows.length ? (settingsRows[0].value as any) : undefined;
+        await sendOrderConfirmation(order, bank);
       } catch (mailErr) {
         console.error('[mail] confirmation email failed:', mailErr);
       }

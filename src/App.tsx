@@ -23,6 +23,7 @@ import {
   CustomerDetails,
   EuropeanSpeciesRow,
   OrderRecord,
+  PaymentSettings,
   Product,
   WoodLength,
 } from './types/shop';
@@ -75,6 +76,14 @@ export default function App() {
     product: Product | null;
     length: WoodLength;
   }>({ product: null, length: '33 cm' });
+
+  const [paymentSettings, setPaymentSettings] = useState<PaymentSettings | undefined>(undefined);
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((d) => { if (d?.payment) setPaymentSettings(d.payment); })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     try {
@@ -225,6 +234,7 @@ export default function App() {
           onUpdateQuantity={handleUpdateQuantity}
           onRemoveItem={handleRemoveItem}
           onCreateOrder={handleCreateOrder}
+          paymentSettings={paymentSettings}
         />
       </div>
     );
@@ -268,6 +278,7 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onCreateOrder={handleCreateOrder}
+        paymentSettings={paymentSettings}
       />
     </div>
   );

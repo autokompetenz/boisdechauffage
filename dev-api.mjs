@@ -5,13 +5,19 @@ import { neon } from '@neondatabase/serverless';
 import nodemailer from 'nodemailer';
 
 function formatEur(n){ return Number(n).toFixed(2).replace('.', ',') + ' €'; }
-async function sendOrderConfirmation(order){
+async function sendOrderConfirmation(order, bankOverride){
   const host = process.env.SMTP_HOST, user = process.env.SMTP_USER, pass = process.env.SMTP_PASS;
   if(!host || !user || !pass){ console.warn('[mail] SMTP not configured, skipping', order.reference); return; }
+  const bank = {
+    beneficiary: bankOverride?.beneficiary || 'Brennholz Schneble GmbH',
+    iban: bankOverride?.iban || process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __',
+    bic: bankOverride?.bic || process.env.BANK_BIC || '___________',
+    bankName: bankOverride?.bankName || process.env.BANK_NAME || '[Nom de la banque]',
+  };
   const transporter = nodemailer.createTransport({ host, port: Number(process.env.SMTP_PORT||465), secure: String(process.env.SMTP_PORT||'465')==='465', auth:{user, pass} });
   const from = process.env.MAIL_FROM || `Brennholz Schneble GmbH <${user}>`;
   const itemsText = order.items.map(it=>`- ${it.name} (${it.length}) x${it.quantity} — ${formatEur(it.unitPriceEur*it.quantity)}`).join('\n');
-  const text = `Bonjour ${order.customer.fullName},\n\nNous avons bien reçu votre commande ${order.reference}.\n\nRécapitulatif :\n${itemsText}\n\nSous-total : ${formatEur(order.subtotalEur)}\nLivraison : ${order.shippingEur===0?'Offerte':formatEur(order.shippingEur)}\nTotal à régler : ${formatEur(order.totalEur)}\n\nVirement bancaire (SEPA) :\nBénéficiaire : Brennholz Schneble GmbH\nIBAN : ${process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __'}\nBIC : ${process.env.BANK_BIC || '___________'}\nBanque : ${process.env.BANK_NAME || '[Nom de la banque]'}\nRéférence de virement (obligatoire) : ${order.reference}\nMontant : ${formatEur(order.totalEur)}\n\nAdresse de livraison :\n${order.customer.fullName}\n${order.customer.address}\n${order.customer.postalCode} ${order.customer.city}\n\nVotre commande sera préparée après réception du virement.\n\nCordialement,\nBrennholz Schneble GmbH\nkontakt@brennholz-schneblegmbh.com`;
+  const text = `Bonjour ${order.customer.fullName},\n\nNous avons bien reçu votre commande ${order.reference}.\n\nRécapitulatif :\n${itemsText}\n\nSous-total : ${formatEur(order.subtotalEur)}\nLivraison : ${order.shippingEur===0?'Offerte':formatEur(order.shippingEur)}\nTotal à régler : ${formatEur(order.totalEur)}\n\nVirement bancaire (SEPA) :\nBénéficiaire : ${bank.beneficiary}\nIBAN : ${bank.iban}\nBIC : ${bank.bic}\nBanque : ${bank.bankName}\nRéférence de virement (obligatoire) : ${order.reference}\nMontant : ${formatEur(order.totalEur)}\n\nAdresse de livraison :\n${order.customer.fullName}\n${order.customer.address}\n${order.customer.postalCode} ${order.customer.city}\n\nVotre commande sera préparée après réception du virement.\n\nCordialement,\nBrennholz Schneble GmbH\nkontakt@brennholz-schneblegmbh.com`;
   await transporter.sendMail({ from, to: order.customer.email, subject: `Confirmation de commande ${order.reference} - Brennholz Schneble GmbH`, text });
 }
 
@@ -52,6 +58,7 @@ async function ensureSchema() {
     )
   `;
   await sql`CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (lower(customer_email), created_at DESC)`;
+  await sql`CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
   initialized = true;
 }
 
@@ -142,7 +149,11 @@ app.post('/api/orders', async (req, res) => {
     const deliveryAccess = ['hayon_transpalette', 'a_preciser'].includes(String(customer.deliveryAccess)) ? String(customer.deliveryAccess) : 'hayon_transpalette';
     const rows = await sql`INSERT INTO orders (reference, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items) VALUES (${reference}, ${'EN_ATTENTE_VIREMENT'}, ${'SEPA_IBAN'}, ${customer.fullName.trim()}, ${customer.email.trim().toLowerCase()}, ${customer.phone.trim()}, ${customer.address.trim()}, ${customer.postalCode.trim()}, ${customer.city.trim()}, ${deliverySlot}, ${deliveryAccess}, ${String(customer.deliveryNotes || '').trim()}, ${quote.valid ? quote.zone : null}, ${quote.valid ? quote.delay : null}, ${subtotalEur}, ${shippingEur}, ${totalEur}, ${JSON.stringify(items)}::jsonb) RETURNING reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items`;
     const order = rowToOrder(rows[0]);
-    try { await sendOrderConfirmation(order); } catch(mailErr) { console.error('[mail] confirmation email failed:', mailErr); }
+    try {
+      const srows = await sql`SELECT value FROM site_settings WHERE key = 'payment' LIMIT 1`;
+      const bank = srows.length ? srows[0].value : undefined;
+      await sendOrderConfirmation(order, bank);
+    } catch(mailErr) { console.error('[mail] confirmation email failed:', mailErr); }
     return res.status(201).json({ order });
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur lors du traitement de la commande' }); }
 });
@@ -178,6 +189,56 @@ app.patch('/api/admin-orders', async (req, res) => {
     const rows = await sql`UPDATE orders SET status = ${status} WHERE reference = ${reference} RETURNING reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items`;
     if (!rows.length) return res.status(404).json({ error: 'Commande introuvable' });
     return res.json({ order: rowToOrder(rows[0]) });
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+});
+
+const DEFAULT_PAYMENT = {
+  beneficiary: 'Brennholz Schneble GmbH',
+  iban: process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __',
+  bic: process.env.BANK_BIC || '___________',
+  bankName: process.env.BANK_NAME || '[Nom de la banque]',
+};
+
+app.get('/api/settings', async (req, res) => {
+  try {
+    await ensureSchema();
+    const sql = getSql();
+    const rows = await sql`SELECT value FROM site_settings WHERE key = 'payment' LIMIT 1`;
+    const payment = rows.length ? { ...DEFAULT_PAYMENT, ...(rows[0].value) } : DEFAULT_PAYMENT;
+    return res.json({ payment });
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+});
+
+app.put('/api/settings', async (req, res) => {
+  try {
+    if (!requireAdmin(req, res)) return;
+    await ensureSchema();
+    const sql = getSql();
+    const p = req.body?.payment || {};
+    const payment = {
+      beneficiary: String(p.beneficiary || DEFAULT_PAYMENT.beneficiary).trim().slice(0,120),
+      iban: String(p.iban || '').trim().slice(0,64),
+      bic: String(p.bic || '').trim().slice(0,32),
+      bankName: String(p.bankName || '').trim().slice(0,120),
+    };
+    await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('payment', ${JSON.stringify(payment)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    return res.json({ payment });
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+});
+app.post('/api/settings', async (req, res) => {
+  try {
+    if (!requireAdmin(req, res)) return;
+    await ensureSchema();
+    const sql = getSql();
+    const p = req.body?.payment || {};
+    const payment = {
+      beneficiary: String(p.beneficiary || DEFAULT_PAYMENT.beneficiary).trim().slice(0,120),
+      iban: String(p.iban || '').trim().slice(0,64),
+      bic: String(p.bic || '').trim().slice(0,32),
+      bankName: String(p.bankName || '').trim().slice(0,120),
+    };
+    await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('payment', ${JSON.stringify(payment)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    return res.json({ payment });
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
 });
 

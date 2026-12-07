@@ -3,16 +3,18 @@ import { AdminOrdersPage } from './components/AdminOrdersPage';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogPage } from './components/CatalogPage';
 import { CatalogSection } from './components/CatalogSection';
-import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LegalSection } from './components/LegalSection';
 import { Navbar } from './components/Navbar';
+import { EssencesPage } from './components/EssencesPage';
+import { FaqPage } from './components/FaqPage';
+import { LivraisonPage } from './components/LivraisonPage';
 import { OrderTrackingPage } from './components/OrderTrackingPage';
+import { PaiementPage } from './components/PaiementPage';
 import { ProductModal } from './components/ProductModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
-import { WoodGuideAndPayment } from './components/WoodGuideAndPayment';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -238,6 +240,59 @@ export default function App() {
   const homeAnchor = route.replace(/^\//, '');
   const isHome = route === '/' || HOME_ANCHORS.has(homeAnchor);
 
+  if (route === '/essences') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <EssencesPage onAddToCart={handleAddToCart} onAddEuropeanSpecies={handleAddEuropeanSpecies} />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <ProductModal product={modalState.product} initialLength={modalState.length} onClose={() => setModalState({ product: null, length: '33 cm' })} onAddToCart={handleAddToCart} />
+        <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
+      </div>
+    );
+  }
+
+  if (route === '/livraison') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <LivraisonPage onOpenCart={() => setIsCartOpen(true)} />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
+      </div>
+    );
+  }
+
+  if (route === '/paiement') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <PaiementPage onOpenCart={() => setIsCartOpen(true)} />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
+      </div>
+    );
+  }
+
+  if (route === '/faq') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <FaqPage />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
+      </div>
+    );
+  }
+
   if (route === '/catalogue') {
     return (
       <div className="flex min-h-screen flex-col bg-white text-slate-900">
@@ -284,12 +339,6 @@ export default function App() {
           onSelectProduct={(product, length) => setModalState({ product, length })}
         />
         <TestimonialsSection />
-        <WoodGuideAndPayment
-          onAddToCart={handleAddToCart}
-          onAddEuropeanSpecies={handleAddEuropeanSpecies}
-          onOpenCart={() => setIsCartOpen(true)}
-        />
-        <FaqSection />
         <LegalSection />
       </main>
 

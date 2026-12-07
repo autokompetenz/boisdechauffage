@@ -13,6 +13,7 @@ const EMPTY_PAYMENT: PaymentSettings = {
 
 export function AdminOrdersPage() {
   const [secret, setSecret] = useState(() => localStorage.getItem('bs_admin_secret') || localStorage.getItem('ff_admin_secret') || '');
+  const [authed, setAuthed] = useState(false);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,8 +32,10 @@ export function AdminOrdersPage() {
       if (!res.ok) throw new Error(data?.error || 'Erreur de chargement');
       setOrders(data.orders || []);
       localStorage.setItem('bs_admin_secret', s);
+      setAuthed(true);
     } catch (e: any) {
       setError(e.message || 'Erreur');
+      setAuthed(false);
     } finally {
       setLoading(false);
     }
@@ -86,6 +89,45 @@ export function AdminOrdersPage() {
     }
   };
 
+  if (!authed) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-900">
+        <div className="mx-auto flex min-h-screen max-w-md items-center px-4 py-10">
+          <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Espace admin</h1>
+            <p className="mt-2 text-sm text-slate-600">Entrez le mot de passe admin pour accéder à l’espace de gestion.</p>
+
+            <label className="mt-6 block">
+              <span className="block text-xs font-semibold text-slate-700">Mot de passe (ADMIN_SECRET)</span>
+              <input
+                type="password"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void load(); } }}
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm"
+                placeholder="Entrez le mot de passe"
+                autoFocus
+              />
+            </label>
+
+            {error && <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
+
+            <button
+              onClick={() => void load()}
+              disabled={loading || !secret}
+              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60"
+            >
+              {loading ? 'Vérification…' : 'Accéder à l’admin'}
+            </button>
+
+            <a href="/" className="mt-4 inline-flex text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline">← Retour au site</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -95,17 +137,10 @@ export function AdminOrdersPage() {
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Admin commandes</h1>
             <p className="mt-1 text-sm text-slate-600">Suivi des commandes virement (Neon) et paramètres de paiement.</p>
           </div>
-          <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-end">
-          <div className="flex-1">
-            <label className="block text-xs font-semibold text-slate-700">Secret admin (ADMIN_SECRET)</label>
-            <input type="password" value={secret} onChange={(e) => setSecret(e.target.value)} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Entrez le secret" />
+          <div className="flex items-center gap-4">
+            <button onClick={() => { localStorage.removeItem('bs_admin_secret'); setAuthed(false); setSecret(''); setOrders([]); }} className="text-sm font-semibold text-slate-600 hover:text-slate-900">Se déconnecter</button>
+            <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
           </div>
-          <button onClick={() => void load()} className="min-h-[42px] rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B]">
-            {loading ? 'Chargement…' : 'Charger les commandes'}
-          </button>
         </div>
 
         {error && <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}

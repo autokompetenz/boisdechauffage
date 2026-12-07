@@ -68,6 +68,14 @@ export interface CustomerDetails {
   deliveryNotes: string;
 }
 
+export type OrderStatus =
+  | 'EN_ATTENTE_VIREMENT'
+  | 'VIREMENT_RECU'
+  | 'PREPAREE'
+  | 'EXPEDIEE'
+  | 'LIVREE'
+  | 'ANNULEE';
+
 export interface OrderRecord {
   reference: string;
   createdAtIso: string;
@@ -79,7 +87,7 @@ export interface OrderRecord {
   deliveryZone?: string;
   deliveryDelay?: string;
   paymentMethod: 'SEPA_IBAN';
-  status: 'EN_ATTENTE_VIREMENT';
+  status: OrderStatus;
 }
 
 export interface BankCoordinates {

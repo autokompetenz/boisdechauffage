@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LegalSection } from './components/LegalSection';
 import { Navbar } from './components/Navbar';
+import { OrderTrackingPage } from './components/OrderTrackingPage';
 import { ProductModal } from './components/ProductModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
@@ -42,7 +43,7 @@ export default function App() {
   useEffect(() => {
     const hash = route.replace('#', '');
     if (!hash) return;
-    if (hash === 'catalogue' || hash === 'admin') {
+    if (hash === 'catalogue' || hash === 'admin' || hash === 'suivi') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       return;
     }
@@ -204,6 +205,28 @@ export default function App() {
 
   if (route === '#admin') {
     return <AdminOrdersPage />;
+  }
+
+  if (route === '#suivi') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <OrderTrackingPage />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <CartDrawer
+          isOpen={isCartOpen}
+          items={cartItems}
+          savedOrders={savedOrders}
+          onClose={() => setIsCartOpen(false)}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+          onCreateOrder={handleCreateOrder}
+          paymentSettings={paymentSettings}
+        />
+      </div>
+    );
   }
 
   if (route === '#catalogue') {

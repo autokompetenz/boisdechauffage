@@ -46,6 +46,11 @@ export function Footer({ onOpenCart }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#suivi" className="transition-colors hover:text-slate-900">
+                  Suivi de commande
+                </a>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={onOpenCart}

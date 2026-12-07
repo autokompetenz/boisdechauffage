@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: '#livraison', label: 'Livraison' },
   { href: '#paiement', label: 'Paiement' },
   { href: '#faq', label: 'FAQ' },
+  { href: '#suivi', label: 'Suivi commande' },
 ];
 
 export function Navbar({ cartCount, onOpenCart }: NavbarProps) {

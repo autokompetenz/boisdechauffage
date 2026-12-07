@@ -19,7 +19,7 @@ const ITEMS = [
   {
     icon: BadgeCheck,
     title: 'Traçabilité & conformité',
-    text: 'SIRET/TVA affichés, essences sourcées PEFC.',
+    text: 'Registre/TVA affichés, informations société transparentes.',
   },
 ];
 

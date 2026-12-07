@@ -9,6 +9,8 @@ import { LegalSection } from './components/LegalSection';
 import { Navbar } from './components/Navbar';
 import { EssencesPage } from './components/EssencesPage';
 import { FaqPage } from './components/FaqPage';
+import { ContactPage } from './components/ContactPage';
+import { CgvPage, ConfidentialitePage, MentionsLegalesPage, RetractionPage } from './components/LegalPages';
 import { LivraisonPage } from './components/LivraisonPage';
 import { OrderTrackingPage } from './components/OrderTrackingPage';
 import { PaiementPage } from './components/PaiementPage';
@@ -280,6 +282,28 @@ export default function App() {
     );
   }
 
+  if (route === '/contact') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1"><ContactPage /></main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+        <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
+      </div>
+    );
+  }
+  if (route === '/mentions-legales') {
+    return (<div className="flex min-h-screen flex-col bg-white text-slate-900"><Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} /><main className="flex-1"><MentionsLegalesPage /></main><Footer onOpenCart={() => setIsCartOpen(true)} /><CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} /></div>);
+  }
+  if (route === '/cgv') {
+    return (<div className="flex min-h-screen flex-col bg-white text-slate-900"><Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} /><main className="flex-1"><CgvPage /></main><Footer onOpenCart={() => setIsCartOpen(true)} /><CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} /></div>);
+  }
+  if (route === '/confidentialite') {
+    return (<div className="flex min-h-screen flex-col bg-white text-slate-900"><Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} /><main className="flex-1"><ConfidentialitePage /></main><Footer onOpenCart={() => setIsCartOpen(true)} /><CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} /></div>);
+  }
+  if (route === '/retractation') {
+    return (<div className="flex min-h-screen flex-col bg-white text-slate-900"><Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} /><main className="flex-1"><RetractionPage /></main><Footer onOpenCart={() => setIsCartOpen(true)} /><CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} /></div>);
+  }
   if (route === '/faq') {
     return (
       <div className="flex min-h-screen flex-col bg-white text-slate-900">

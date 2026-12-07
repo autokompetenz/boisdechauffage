@@ -162,7 +162,7 @@ export function CartDrawer({
         <div>BIC : <strong class="mono">${bank.bic}</strong></div>
         <div>Référence à indiquer : <strong class="mono">${order.reference}</strong></div>
       </div>
-      <p class="muted">${BANK_COORDINATES.siret} · TVA ${BANK_COORDINATES.vatNumber}</p>
+      <p class="muted">Registre : ${BANK_COORDINATES.siret} · TVA ${BANK_COORDINATES.vatNumber}</p>
       <script>window.onload=()=>{window.print();}</script>
     </body></html>`;
     const w = window.open('', '_blank');

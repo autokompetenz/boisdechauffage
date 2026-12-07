@@ -15,8 +15,8 @@ interface DeliveryPaymentSectionProps {
 }
 
 export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionProps) {
-  const [postalInput, setPostalInput] = useState('21000');
-  const [estimate, setEstimate] = useState(() => estimateDeliveryByPostalCode('21000'));
+  const [postalInput, setPostalInput] = useState('66919');
+  const [estimate, setEstimate] = useState(() => estimateDeliveryByPostalCode('66919'));
 
   const handleEstimateSubmit = (e: React.FormEvent) => {
     e.preventDefault();

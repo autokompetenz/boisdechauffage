@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
     moisture: '< 18% (H1G1)',
     calorificPower: '4 300 kWh / stère',
     dryingMethod: 'Séchoir basse température + 18 mois plein air',
-    origin: 'Forêts du Morvan (France)',
+    origin: 'Sélection européenne (origine contrôlée)',
     description:
       'Bois de cœur dense à combustion lente et braise durable. Référence d’Europe occidentale pour maintenir une chaleur constante toute la nuit dans les inserts et poêles en fonte.',
     recommendedFor: 'Chauffage principal longue durée, foyers fermés, poêles en fonte',
@@ -296,7 +296,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   if (['21', '71', '58', '89', '25', '39', '70', '90'].includes(dept)) {
     return {
       valid: true,
-      zone: 'Bourgogne-Franche-Comté (Départements proches)',
+      zone: 'Zone locale / Est (à confirmer selon adresse)',
       delay: '24 à 48h ouvrées',
       note: 'Livraison directe par nos camions équipés de transpalette tout-terrain.',
       shippingEur: 29,
@@ -310,7 +310,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   ) {
     return {
       valid: true,
-      zone: 'Axe Est / Île-de-France / Rhône-Alpes',
+      zone: 'France / Allemagne (axe Est, selon accessibilité)',
       delay: '48 à 72h ouvrées',
       note: 'Prise de rendez-vous par SMS la veille avec créneau de 2 heures.',
       shippingEur: 39,
@@ -329,7 +329,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   }
   return {
     valid: true,
-    zone: `France métropolitaine (Département ${dept})`,
+    zone: `Zone ${dept} (livraison à confirmer)`,
     delay: '72 à 96h ouvrées',
     note: 'Livraison sur palette par transporteur spécialisé avec hayon élévateur.',
     shippingEur: 59,

@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '#essences', label: 'Essences d’Europe' },
   { href: '#livraison', label: 'Livraison' },
   { href: '#paiement', label: 'Paiement' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
@@ -21,14 +22,15 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 md:gap-8 lg:px-8">
         <a
           href="#top"
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E38]"
+          className="min-w-0 text-base font-bold leading-tight tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E38] sm:text-lg"
         >
-          Forêt &amp; Foyer
+          <span className="block sm:inline">Brennholz Schneble</span>{' '}
+          <span className="block text-slate-700 sm:inline sm:text-slate-900">GmbH</span>
         </a>
 
         <nav
           aria-label="Navigation principale"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -45,10 +47,10 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#164E38] px-3.5 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:px-4 whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#164E38] px-3 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:px-4 whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Panier</span>
+            <span className="hidden sm:inline">Panier</span>
             <span className="font-mono text-xs tabular-nums opacity-95">({cartCount})</span>
           </button>
 
@@ -57,7 +59,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 md:hidden"
+            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -71,7 +73,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       {mobileMenuOpen && (
         <nav
           aria-label="Navigation mobile"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden"
         >
           <ul className="flex flex-col divide-y divide-slate-100">
             {NAV_LINKS.map((link) => (

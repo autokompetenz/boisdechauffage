@@ -9,18 +9,18 @@ export const FREE_SHIPPING_THRESHOLD_EUR = 350;
 export const STANDARD_SHIPPING_EUR = 39;
 
 export const BANK_COORDINATES: BankCoordinates = {
-  accountHolder: 'SAS FORÊT & FOYER',
-  siret: '842 910 354 00028 — RCS Dijon',
-  vatNumber: 'FR49 842910354',
-  headquarters: '18 Route Forestière du Morvan, 21200 Beaune',
-  phone: '03 80 42 18 90',
-  email: 'commandes@foret-foyer.fr',
-  bankName: 'BNP Paribas — Centre d’Affaires Bourgogne',
-  iban: 'FR76 3000 4008 1200 0104 5928 345',
-  bic: 'BNPAFRPPXXX',
-  country: 'France (Zone SEPA)',
+  accountHolder: 'Brennholz Schneble GmbH',
+  siret: 'HRB 33408 (Amtsgericht Zweibrücken) · EUID DET3403V.HRB33408',
+  vatNumber: '[USt-IdNr à renseigner]',
+  headquarters: 'In der Lach 6, 66919 Herschberg, Deutschland',
+  phone: '[Téléphone à renseigner]',
+  email: 'kontakt@brennholz-schneblegmbh.com',
+  bankName: '[Banque à renseigner]',
+  iban: '[IBAN à renseigner]',
+  bic: '[BIC à renseigner]',
+  country: 'Allemagne (Zone SEPA)',
   processingDelay:
-    'Validation immédiate en virement SEPA Instant, ou 24 à 48h ouvrées en virement classique.',
+    'Validation après réception du virement SEPA (classique ou instantané selon votre banque).',
 };
 
 export const PRODUCTS: Product[] = [
@@ -270,12 +270,16 @@ export function getUnitPrice(product: Product, length: WoodLength): number {
   return product.basePriceEur + surcharge;
 }
 
-export function estimateDeliveryByPostalCode(postalCode: string): {
+export interface DeliveryEstimate {
   valid: boolean;
   zone: string;
   delay: string;
   note: string;
-} {
+  shippingEur: number;
+  isFreeShipping: boolean;
+}
+
+export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstimate {
   const cleaned = postalCode.replace(/\s+/g, '');
   if (!/^\d{5}$/.test(cleaned)) {
     return {
@@ -283,6 +287,8 @@ export function estimateDeliveryByPostalCode(postalCode: string): {
       zone: '',
       delay: '',
       note: 'Veuillez saisir un code postal français à 5 chiffres (ex. 21000).',
+      shippingEur: STANDARD_SHIPPING_EUR,
+      isFreeShipping: false,
     };
   }
 
@@ -293,6 +299,8 @@ export function estimateDeliveryByPostalCode(postalCode: string): {
       zone: 'Bourgogne-Franche-Comté (Départements proches)',
       delay: '24 à 48h ouvrées',
       note: 'Livraison directe par nos camions équipés de transpalette tout-terrain.',
+      shippingEur: 29,
+      isFreeShipping: false,
     };
   }
   if (
@@ -305,6 +313,8 @@ export function estimateDeliveryByPostalCode(postalCode: string): {
       zone: 'Axe Est / Île-de-France / Rhône-Alpes',
       delay: '48 à 72h ouvrées',
       note: 'Prise de rendez-vous par SMS la veille avec créneau de 2 heures.',
+      shippingEur: 39,
+      isFreeShipping: false,
     };
   }
   if (dept === '20') {
@@ -313,6 +323,8 @@ export function estimateDeliveryByPostalCode(postalCode: string): {
       zone: 'Corse (Acheminement maritime)',
       delay: '5 à 7 jours ouvrés',
       note: 'Livraison portuaire ou domicile sur rendez-vous.',
+      shippingEur: 89,
+      isFreeShipping: false,
     };
   }
   return {
@@ -320,5 +332,18 @@ export function estimateDeliveryByPostalCode(postalCode: string): {
     zone: `France métropolitaine (Département ${dept})`,
     delay: '72 à 96h ouvrées',
     note: 'Livraison sur palette par transporteur spécialisé avec hayon élévateur.',
+    shippingEur: 59,
+    isFreeShipping: false,
+  };
+}
+
+export function getShippingQuote(postalCode: string, subtotalEur: number): DeliveryEstimate {
+  const estimate = estimateDeliveryByPostalCode(postalCode);
+  if (!estimate.valid) return estimate;
+  const isFreeShipping = subtotalEur >= FREE_SHIPPING_THRESHOLD_EUR;
+  return {
+    ...estimate,
+    shippingEur: isFreeShipping ? 0 : estimate.shippingEur,
+    isFreeShipping,
   };
 }

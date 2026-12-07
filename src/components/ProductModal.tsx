@@ -61,7 +61,7 @@ export function ProductModal({
           type="button"
           onClick={onClose}
           aria-label="Fermer la fiche produit"
-          className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
+          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white/95 text-slate-900 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:top-4 sm:right-4"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -144,24 +144,24 @@ export function ProductModal({
               </div>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 pt-4">
-              <div className="flex items-center rounded-lg border border-slate-300 bg-white">
+            <div className="mt-6 flex flex-col gap-3 pt-4 sm:flex-row sm:items-center">
+              <div className="flex items-center self-start rounded-lg border border-slate-300 bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Diminuer la quantité"
-                  className="inline-flex h-11 w-10 items-center justify-center text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-11 w-11 items-center justify-center text-slate-900 hover:bg-slate-50"
                 >
                   <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
-                <span className="w-8 text-center font-mono text-sm font-semibold tabular-nums">
+                <span className="w-10 text-center font-mono text-sm font-semibold tabular-nums">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                   aria-label="Augmenter la quantité"
-                  className="inline-flex h-11 w-10 items-center justify-center text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-11 w-11 items-center justify-center text-slate-900 hover:bg-slate-50"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -170,7 +170,7 @@ export function ProductModal({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] whitespace-nowrap"
+                className="flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
               >
                 <span>Ajouter au panier</span>
                 <span className="font-mono tabular-nums opacity-95">· {formatEur(lineTotal)}</span>

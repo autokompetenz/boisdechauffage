@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
+import { AdminOrdersPage } from './components/AdminOrdersPage';
 import { CartDrawer } from './components/CartDrawer';
+import { CatalogPage } from './components/CatalogPage';
 import { CatalogSection } from './components/CatalogSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { LegalSection } from './components/LegalSection';
 import { Navbar } from './components/Navbar';
 import { ProductModal } from './components/ProductModal';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { TrustSection } from './components/TrustSection';
 import { WoodGuideAndPayment } from './components/WoodGuideAndPayment';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
-  STANDARD_SHIPPING_EUR,
+  getShippingQuote,
   getUnitPrice,
 } from './data/products';
 import {
@@ -21,10 +27,31 @@ import {
   WoodLength,
 } from './types/shop';
 
-const CART_STORAGE_KEY = 'foret_foyer_cart_v1';
-const ORDERS_STORAGE_KEY = 'foret_foyer_orders_v1';
+const CART_STORAGE_KEY = 'brennholz_schneble_cart_v1';
+const ORDERS_STORAGE_KEY = 'brennholz_schneble_orders_v1';
 
 export default function App() {
+  const [route, setRoute] = useState(window.location.hash);
+  useEffect(() => {
+    const onHash = () => setRoute(window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    const hash = route.replace('#', '');
+    if (!hash) return;
+    if (hash === 'catalogue' || hash === 'admin') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+    // home anchor: wait for home to render then scroll
+    requestAnimationFrame(() => {
+      const el = document.getElementById(hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [route]);
+
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -146,29 +173,19 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.key !== key));
   };
 
-  const handleCreateOrder = (customer: CustomerDetails): OrderRecord => {
-    const subtotalEur = cartItems.reduce(
-      (sum, item) => sum + item.unitPriceEur * item.quantity,
-      0
-    );
-    const shippingEur =
-      subtotalEur >= FREE_SHIPPING_THRESHOLD_EUR ? 0 : STANDARD_SHIPPING_EUR;
-    const totalEur = subtotalEur + shippingEur;
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const reference = `FF-${new Date().getFullYear()}-${randomSuffix}`;
+  const handleCreateOrder = async (customer: CustomerDetails): Promise<OrderRecord> => {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer, items: cartItems }),
+    });
 
-    const newOrder: OrderRecord = {
-      reference,
-      createdAtIso: new Date().toISOString(),
-      customer,
-      items: [...cartItems],
-      subtotalEur,
-      shippingEur,
-      totalEur,
-      paymentMethod: 'SEPA_IBAN',
-      status: 'EN_ATTENTE_VIREMENT',
-    };
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data?.order) {
+      throw new Error(data?.error || 'Impossible de créer la commande. Veuillez réessayer.');
+    }
 
+    const newOrder = data.order as OrderRecord;
     setSavedOrders((prev) => [newOrder, ...prev]);
     setCartItems([]);
     return newOrder;
@@ -176,21 +193,62 @@ export default function App() {
 
   const totalItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
+  if (route === '#admin') {
+    return <AdminOrdersPage />;
+  }
+
+  if (route === '#catalogue') {
+    return (
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
+        <main className="flex-1">
+          <CatalogPage
+            onAddToCart={handleAddToCart}
+            onAddEuropeanSpecies={handleAddEuropeanSpecies}
+            onSelectProduct={(product, length) => setModalState({ product, length })}
+          />
+        </main>
+        <Footer onOpenCart={() => setIsCartOpen(true)} />
+
+        <ProductModal
+          product={modalState.product}
+          initialLength={modalState.length}
+          onClose={() => setModalState({ product: null, length: '33 cm' })}
+          onAddToCart={handleAddToCart}
+        />
+
+        <CartDrawer
+          isOpen={isCartOpen}
+          items={cartItems}
+          savedOrders={savedOrders}
+          onClose={() => setIsCartOpen(false)}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+          onCreateOrder={handleCreateOrder}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="flex-1">
         <Hero />
+        <TrustSection />
         <CatalogSection
           onAddToCart={handleAddToCart}
           onSelectProduct={(product, length) => setModalState({ product, length })}
         />
+        <TestimonialsSection />
         <WoodGuideAndPayment
           onAddToCart={handleAddToCart}
           onAddEuropeanSpecies={handleAddEuropeanSpecies}
           onOpenCart={() => setIsCartOpen(true)}
         />
+        <FaqSection />
+        <LegalSection />
       </main>
 
       <Footer onOpenCart={() => setIsCartOpen(true)} />

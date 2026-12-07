@@ -59,8 +59,8 @@ export function ProductCard({
           {renderPhoto()}
         </button>
 
-        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-          <div>
+        <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+          <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500">{product.speciesLabel}</p>
             <button
               type="button"
@@ -75,14 +75,14 @@ export function ProductCard({
           </div>
 
           <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex w-fit items-center gap-1 rounded-md bg-slate-100 p-1">
                 {product.availableLengths.map((length) => (
                   <button
                     key={length}
                     type="button"
                     onClick={() => setSelectedLength(length)}
-                    className={`rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
+                    className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                       selectedLength === length
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -93,7 +93,7 @@ export function ProductCard({
                 ))}
               </div>
 
-              <div className="text-right">
+              <div className="min-w-0">
                 <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
                   {formatEur(unitPrice)}
                 </span>
@@ -101,11 +101,11 @@ export function ProductCard({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <button
                 type="button"
                 onClick={() => onSelectProduct(product, selectedLength)}
-                className="text-xs font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline whitespace-nowrap"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 underline-offset-4 hover:border-slate-300 hover:text-slate-900 sm:min-h-0 sm:justify-start sm:border-0 sm:px-0 sm:hover:underline"
               >
                 Fiche technique
               </button>
@@ -113,7 +113,7 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] whitespace-nowrap"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] sm:w-auto whitespace-nowrap"
               >
                 {justAdded ? (
                   <>
@@ -145,8 +145,8 @@ export function ProductCard({
         {renderPhoto()}
       </button>
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+        <div className="min-w-0">
           <p className="truncate text-xs font-medium text-slate-500">{product.speciesLabel}</p>
 
           <button
@@ -177,7 +177,7 @@ export function ProductCard({
           </dl>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="mt-auto space-y-3 pt-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-slate-500">Longueur</span>
             <div className="flex items-center gap-1 rounded-md bg-slate-100 p-1">
@@ -186,7 +186,7 @@ export function ProductCard({
                   key={length}
                   type="button"
                   onClick={() => setSelectedLength(length)}
-                  className={`rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
+                  className={`rounded px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                     selectedLength === length
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -198,7 +198,7 @@ export function ProductCard({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
                 {formatEur(unitPrice)}
@@ -209,7 +209,7 @@ export function ProductCard({
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] whitespace-nowrap"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[40px] sm:w-auto whitespace-nowrap"
             >
               {justAdded ? (
                 <>

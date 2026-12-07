@@ -53,6 +53,9 @@ export interface CartItem {
   image: string;
 }
 
+export type DeliverySlot = 'indifferent' | 'matin' | 'apres-midi';
+export type DeliveryAccess = 'hayon_transpalette' | 'a_preciser';
+
 export interface CustomerDetails {
   fullName: string;
   email: string;
@@ -60,6 +63,8 @@ export interface CustomerDetails {
   address: string;
   postalCode: string;
   city: string;
+  deliverySlot: DeliverySlot;
+  deliveryAccess: DeliveryAccess;
   deliveryNotes: string;
 }
 
@@ -71,6 +76,8 @@ export interface OrderRecord {
   subtotalEur: number;
   shippingEur: number;
   totalEur: number;
+  deliveryZone?: string;
+  deliveryDelay?: string;
   paymentMethod: 'SEPA_IBAN';
   status: 'EN_ATTENTE_VIREMENT';
 }

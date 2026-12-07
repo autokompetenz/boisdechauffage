@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import {
   BANK_COORDINATES,
   FREE_SHIPPING_THRESHOLD_EUR,
-  STANDARD_SHIPPING_EUR,
   formatEur,
+  getShippingQuote,
 } from '../data/products';
-import { CartItem, CustomerDetails, OrderRecord } from '../types/shop';
+import { CartItem, CustomerDetails, DeliveryAccess, DeliverySlot, OrderRecord } from '../types/shop';
 import { CopyField } from './CopyField';
 
 type DrawerStep = 'cart' | 'shipping' | 'payment' | 'history';
@@ -18,7 +18,7 @@ interface CartDrawerProps {
   onClose: () => void;
   onUpdateQuantity: (key: string, delta: number) => void;
   onRemoveItem: (key: string) => void;
-  onCreateOrder: (customer: CustomerDetails) => OrderRecord;
+  onCreateOrder: (customer: CustomerDetails) => Promise<OrderRecord>;
 }
 
 const INITIAL_CUSTOMER: CustomerDetails = {
@@ -28,8 +28,16 @@ const INITIAL_CUSTOMER: CustomerDetails = {
   address: '',
   postalCode: '',
   city: '',
+  deliverySlot: 'indifferent',
+  deliveryAccess: 'hayon_transpalette',
   deliveryNotes: '',
 };
+
+const STEPS: { id: DrawerStep; label: string }[] = [
+  { id: 'cart', label: 'Panier' },
+  { id: 'shipping', label: 'Livraison' },
+  { id: 'payment', label: 'Confirmation' },
+];
 
 export function CartDrawer({
   isOpen,
@@ -44,6 +52,7 @@ export function CartDrawer({
   const [customer, setCustomer] = useState<CustomerDetails>(INITIAL_CUSTOMER);
   const [formError, setFormError] = useState<string | null>(null);
   const [activeOrder, setActiveOrder] = useState<OrderRecord | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -63,14 +72,18 @@ export function CartDrawer({
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPriceEur * item.quantity, 0);
+  const shippingQuote = getShippingQuote(customer.postalCode, subtotal);
   const shipping =
     items.length === 0
       ? 0
+      : shippingQuote.valid
+      ? shippingQuote.shippingEur
       : subtotal >= FREE_SHIPPING_THRESHOLD_EUR
       ? 0
-      : STANDARD_SHIPPING_EUR;
+      : 39;
   const total = subtotal + shipping;
   const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD_EUR - subtotal);
+  const activeStepIndex = STEPS.findIndex((s) => s.id === (step === 'history' ? 'cart' : step));
 
   const handleClose = () => {
     if (step === 'payment') {
@@ -79,7 +92,7 @@ export function CartDrawer({
     onClose();
   };
 
-  const handleCustomerSubmit = (e: React.FormEvent) => {
+  const handleCustomerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customer.fullName.trim() || !customer.email.trim() || !customer.phone.trim()) {
       setFormError('Veuillez renseigner votre nom, adresse e-mail et numéro de téléphone.');
@@ -90,24 +103,80 @@ export function CartDrawer({
       return;
     }
     setFormError(null);
-    const createdOrder = onCreateOrder({
-      ...customer,
-      fullName: customer.fullName.trim(),
-      email: customer.email.trim(),
-      phone: customer.phone.trim(),
-      address: customer.address.trim(),
-      postalCode: customer.postalCode.trim(),
-      city: customer.city.trim(),
-      deliveryNotes: customer.deliveryNotes.trim(),
-    });
-    setActiveOrder(createdOrder);
-    setStep('payment');
+    setIsSubmitting(true);
+    try {
+      const createdOrder = await onCreateOrder({
+        ...customer,
+        fullName: customer.fullName.trim(),
+        email: customer.email.trim(),
+        phone: customer.phone.trim(),
+        address: customer.address.trim(),
+        postalCode: customer.postalCode.trim(),
+        city: customer.city.trim(),
+        deliveryNotes: customer.deliveryNotes.trim(),
+      });
+      setActiveOrder(createdOrder);
+      setStep('payment');
+    } catch (err: any) {
+      setFormError(err?.message || 'Impossible d’enregistrer la commande. Vérifiez votre connexion et réessayez.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handlePrintReceipt = (order: OrderRecord) => {
+    const slotLabel = order.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : order.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent';
+    const accessLabel = order.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hayon + transpalette (standard)';
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Commande ${order.reference}</title>
+    <style>body{font-family:Arial,sans-serif;margin:32px;color:#111;line-height:1.4}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:20px 0 8px}.muted{color:#555}.box{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:8px 6px;border-bottom:1px solid #eee;text-align:left;font-size:13px}.right{text-align:right}.total{font-size:16px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style></head>
+    <body>
+      <h1>Brennholz Schneble GmbH — Bon de commande / virement SEPA</h1>
+      <p class="muted">Référence <strong class="mono">${order.reference}</strong> · ${new Date(order.createdAtIso).toLocaleString('fr-FR')} · Statut : En attente de virement</p>
+      <div class="box"><h2>Client / Livraison</h2>
+        <div>${order.customer.fullName}</div><div>${order.customer.address}</div><div>${order.customer.postalCode} ${order.customer.city}</div>
+        <div>${order.customer.email} · ${order.customer.phone}</div>
+        <div>Créneau : ${slotLabel} · Accès : ${accessLabel}</div>
+        ${order.deliveryZone ? `<div>Zone : ${order.deliveryZone} (${order.deliveryDelay || ''})</div>` : ''}
+        ${order.customer.deliveryNotes ? `<div>Notes : ${order.customer.deliveryNotes}</div>` : ''}
+      </div>
+      <div class="box"><h2>Articles</h2>
+        <table><thead><tr><th>Produit</th><th>Qté</th><th class="right">Total</th></tr></thead><tbody>
+        ${order.items.map((item) => `<tr><td>${item.name} (${item.length})</td><td>${item.quantity}</td><td class="right">${formatEur(item.unitPriceEur * item.quantity)}</td></tr>`).join('')}
+        </tbody></table>
+        <p class="right">Sous-total : <strong>${formatEur(order.subtotalEur)}</strong></p>
+        <p class="right">Livraison : <strong>${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</strong></p>
+        <p class="right total">Total à virer : ${formatEur(order.totalEur)}</p>
+      </div>
+      <div class="box"><h2>Coordonnées bancaires (virement SEPA)</h2>
+        <div>Titulaire : <strong>${BANK_COORDINATES.accountHolder}</strong></div>
+        <div>Banque : ${BANK_COORDINATES.bankName}</div>
+        <div>IBAN : <strong class="mono">${BANK_COORDINATES.iban}</strong></div>
+        <div>BIC : <strong class="mono">${BANK_COORDINATES.bic}</strong></div>
+        <div>Référence à indiquer : <strong class="mono">${order.reference}</strong></div>
+      </div>
+      <p class="muted">${BANK_COORDINATES.siret} · TVA ${BANK_COORDINATES.vatNumber}</p>
+      <script>window.onload=()=>{window.print();}</script>
+    </body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) return;
+    w.document.write(html);
+    w.document.close();
   };
 
   const handleDownloadReceipt = (order: OrderRecord) => {
+    const slotLabel =
+      order.customer.deliverySlot === 'matin'
+        ? 'Matin (8h–12h)'
+        : order.customer.deliverySlot === 'apres-midi'
+        ? 'Après-midi (12h–18h)'
+        : 'Indifférent';
+    const accessLabel =
+      order.customer.deliveryAccess === 'a_preciser'
+        ? 'Accès à préciser'
+        : 'Hayon + transpalette (standard)';
     const lines = [
-      `BON DE COMMANDE & RIB SEPA — FORET & FOYER SAS`,
-      `SIRET : ${BANK_COORDINATES.siret} | TVA : ${BANK_COORDINATES.vatNumber}`,
+      `BON DE COMMANDE & RIB SEPA — BRENNHOLZ SCHNEBLE GMBH SAS`,
+      `Registre : ${BANK_COORDINATES.siret} | TVA : ${BANK_COORDINATES.vatNumber}`,
       `Référence commande : ${order.reference}`,
       `Date : ${new Date(order.createdAtIso).toLocaleString('fr-FR')}`,
       `Statut : En attente de virement bancaire SEPA`,
@@ -117,6 +186,9 @@ export function CartDrawer({
       `${order.customer.address}`,
       `${order.customer.postalCode} ${order.customer.city}`,
       `Tél : ${order.customer.phone} | Email : ${order.customer.email}`,
+      `Créneau : ${slotLabel} | Accès : ${accessLabel}`,
+      order.deliveryZone ? `Zone : ${order.deliveryZone}` : '',
+      order.deliveryDelay ? `Délai estimé : ${order.deliveryDelay}` : '',
       order.customer.deliveryNotes ? `Instructions : ${order.customer.deliveryNotes}` : '',
       ``,
       `ARTICLES`,
@@ -163,14 +235,14 @@ export function CartDrawer({
         className="flex h-[100dvh] w-full max-w-lg flex-col border-l border-slate-200 bg-slate-50 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             {(step === 'shipping' || step === 'history') && (
               <button
                 type="button"
                 onClick={() => setStep('cart')}
                 aria-label="Retour au panier"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -187,13 +259,44 @@ export function CartDrawer({
             type="button"
             onClick={handleClose}
             aria-label="Fermer le panier"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        {step !== 'history' && (
+          <div className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+            <ol className="grid grid-cols-3 gap-2">
+              {STEPS.map((s, index) => {
+                const status =
+                  index < activeStepIndex ? 'done' : index === activeStepIndex ? 'current' : 'upcoming';
+                return (
+                  <li key={s.id} className="min-w-0">
+                    <div className={`flex items-center gap-2 rounded-lg px-2 py-2 ${status === 'current' ? 'bg-[#164E38]/5' : ''}`}>
+                      <span
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                          status === 'done'
+                            ? 'bg-[#164E38] text-white'
+                            : status === 'current'
+                            ? 'border border-[#164E38] text-[#164E38]'
+                            : 'border border-slate-200 text-slate-400'
+                        }`}
+                      >
+                        {status === 'done' ? '✓' : index + 1}
+                      </span>
+                      <span className={`truncate text-[11px] font-semibold sm:text-xs ${status === 'upcoming' ? 'text-slate-400' : 'text-slate-800'}`}>
+                        {s.label}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
+
+        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
           {step === 'cart' && (
             <>
               {items.length === 0 ? (
@@ -231,17 +334,17 @@ export function CartDrawer({
 
                   <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
                     {items.map((item) => (
-                      <li key={item.key} className="flex gap-4 p-4">
+                      <li key={item.key} className="flex gap-3 p-3 sm:gap-4 sm:p-4">
                         <img
                           src={item.image}
                           alt={item.name}
                           referrerPolicy="no-referrer"
-                          className="h-20 w-24 shrink-0 rounded-lg bg-slate-100 object-cover"
+                          className="h-20 w-20 shrink-0 rounded-lg bg-slate-100 object-cover sm:h-20 sm:w-24"
                         />
-                        <div className="flex flex-1 flex-col justify-between">
+                        <div className="flex min-w-0 flex-1 flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h3 className="text-sm font-semibold text-slate-900">{item.name}</h3>
+                            <div className="min-w-0">
+                              <h3 className="text-sm font-semibold leading-snug text-slate-900">{item.name}</h3>
                               <p className="mt-0.5 text-xs text-slate-500">
                                 Coupe {item.length} · {formatEur(item.unitPriceEur)} {item.unitLabel}
                               </p>
@@ -250,13 +353,13 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onRemoveItem(item.key)}
                               aria-label={`Retirer ${item.name}`}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-red-700"
+                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-red-700"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
                           </div>
 
-                          <div className="mt-3 flex items-center justify-between">
+                          <div className="mt-3 flex items-center justify-between gap-2">
                             <div className="inline-flex items-center rounded-md border border-slate-300 bg-slate-50">
                               <button
                                 type="button"
@@ -344,7 +447,7 @@ export function CartDrawer({
                 </div>
                 <div>
                   <label htmlFor="phone" className="block text-xs font-semibold text-slate-700">
-                    Téléphone (pour SMS livreur) *
+                    Téléphone (SMS livreur) *
                   </label>
                   <input
                     id="phone"
@@ -385,7 +488,7 @@ export function CartDrawer({
                     maxLength={5}
                     required
                     value={customer.postalCode}
-                    onChange={(e) => setCustomer({ ...customer, postalCode: e.target.value })}
+                    onChange={(e) => setCustomer({ ...customer, postalCode: e.target.value.replace(/\D/g, '').slice(0, 5) })}
                     placeholder="21000"
                     className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm text-slate-900 tabular-nums focus:border-[#164E38] focus:outline-none"
                   />
@@ -406,25 +509,98 @@ export function CartDrawer({
                 </div>
               </div>
 
+              <div className={`rounded-xl border p-4 text-sm ${shippingQuote.valid ? 'border-[#164E38]/20 bg-[#164E38]/[0.03]' : 'border-slate-200 bg-white'}`}>
+                {shippingQuote.valid ? (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-semibold text-slate-900">{shippingQuote.zone}</p>
+                      <p className="font-mono text-xs font-semibold text-[#164E38] tabular-nums">
+                        {shippingQuote.isFreeShipping ? 'Livraison offerte' : formatEur(shippingQuote.shippingEur)}
+                      </p>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600">
+                      Délai estimé : <span className="font-medium text-slate-800">{shippingQuote.delay}</span>
+                    </p>
+                    <p className="mt-1 text-xs text-slate-600">{shippingQuote.note}</p>
+                    {shippingQuote.isFreeShipping && (
+                      <p className="mt-2 text-xs font-medium text-[#164E38]">Franco appliqué (commande ≥ {formatEur(FREE_SHIPPING_THRESHOLD_EUR)}).</p>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-xs text-slate-600">
+                    Saisissez votre code postal pour calculer automatiquement les frais et le délai de livraison.
+                  </p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="deliverySlot" className="block text-xs font-semibold text-slate-700">
+                    Créneau préféré
+                  </label>
+                  <select
+                    id="deliverySlot"
+                    value={customer.deliverySlot}
+                    onChange={(e) => setCustomer({ ...customer, deliverySlot: e.target.value as DeliverySlot })}
+                    className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#164E38] focus:outline-none"
+                  >
+                    <option value="indifferent">Indifférent</option>
+                    <option value="matin">Matin (8h–12h)</option>
+                    <option value="apres-midi">Après-midi (12h–18h)</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="deliveryAccess" className="block text-xs font-semibold text-slate-700">
+                    Accès livraison
+                  </label>
+                  <select
+                    id="deliveryAccess"
+                    value={customer.deliveryAccess}
+                    onChange={(e) => setCustomer({ ...customer, deliveryAccess: e.target.value as DeliveryAccess })}
+                    className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#164E38] focus:outline-none"
+                  >
+                    <option value="hayon_transpalette">Hayon + transpalette (standard)</option>
+                    <option value="a_preciser">À préciser (accès difficile)</option>
+                  </select>
+                </div>
+              </div>
+
               <div>
                 <label
                   htmlFor="deliveryNotes"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Accès camion / remarques (largeur portail, code)
+                  Remarques d’accès (portail, largeur, code)
                 </label>
                 <textarea
                   id="deliveryNotes"
                   rows={2}
                   value={customer.deliveryNotes}
                   onChange={(e) => setCustomer({ ...customer, deliveryNotes: e.target.value })}
-                  placeholder="Cour gravillonnée, accès portail 3,5 m..."
+                  placeholder="Cour gravillonnée, portail 3,5 m, code 1234..."
                   className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#164E38] focus:outline-none"
                 />
               </div>
 
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold text-slate-700">Récapitulatif</p>
+                <ul className="mt-2 space-y-1.5 text-xs text-slate-600">
+                  {items.map((item) => (
+                    <li key={item.key} className="flex justify-between gap-3">
+                      <span className="truncate">{item.name} ({item.length}) × {item.quantity}</span>
+                      <span className="font-mono tabular-nums text-slate-900">{formatEur(item.unitPriceEur * item.quantity)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs">
+                  <div className="flex justify-between text-slate-600"><span>Sous-total</span><span className="font-mono tabular-nums text-slate-900">{formatEur(subtotal)}</span></div>
+                  <div className="flex justify-between text-slate-600"><span>Livraison palette</span><span className="font-mono tabular-nums text-slate-900">{shipping === 0 ? 'Offerte' : formatEur(shipping)}</span></div>
+                  <div className="flex justify-between pt-1 text-sm font-bold text-slate-900"><span>Total TTC</span><span className="font-mono tabular-nums">{formatEur(total)}</span></div>
+                </div>
+              </div>
+
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
-                Mode de règlement sélectionné :{' '}
+                Mode de règlement :{' '}
                 <strong className="text-slate-900">Virement bancaire SEPA (IBAN / BIC)</strong>.
                 Les coordonnées complètes et votre référence unique s’afficheront à l’étape suivante.
               </div>
@@ -478,6 +654,16 @@ export function CartDrawer({
                   {activeOrder.customer.fullName} — {activeOrder.customer.address},{' '}
                   {activeOrder.customer.postalCode} {activeOrder.customer.city}
                 </p>
+                <p className="mt-1 text-slate-500">
+                  Créneau : {activeOrder.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : activeOrder.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent'}
+                  {' · '}
+                  {activeOrder.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hayon + transpalette'}
+                </p>
+                {(activeOrder.deliveryZone || activeOrder.deliveryDelay) && (
+                  <p className="mt-1 text-slate-500">
+                    {activeOrder.deliveryZone ? activeOrder.deliveryZone : ''}{activeOrder.deliveryZone && activeOrder.deliveryDelay ? ' · ' : ''}{activeOrder.deliveryDelay ? activeOrder.deliveryDelay : ''}
+                  </p>
+                )}
                 <ul className="mt-3 space-y-1 border-t border-slate-100 pt-2.5">
                   {activeOrder.items.map((item) => (
                     <li key={item.key} className="flex justify-between gap-2">
@@ -492,14 +678,21 @@ export function CartDrawer({
                 </ul>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => handlePrintReceipt(activeOrder)}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-center text-xs font-semibold text-slate-900 hover:border-slate-900"
+                >
+                  <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Imprimer / PDF</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => handleDownloadReceipt(activeOrder)}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:border-slate-900 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-center text-xs font-semibold text-slate-900 hover:border-slate-900"
                 >
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>Télécharger le RIB &amp; bon de commande (.txt)</span>
+                  <span>Télécharger (.txt)</span>
                 </button>
               </div>
             </div>
@@ -550,7 +743,7 @@ export function CartDrawer({
         </div>
 
         {step === 'cart' && items.length > 0 && (
-          <div className="border-t border-slate-200 bg-white px-6 py-5">
+          <div className="border-t border-slate-200 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
                 <dt>Sous-total bois</dt>
@@ -559,7 +752,7 @@ export function CartDrawer({
                 </dd>
               </div>
               <div className="flex justify-between text-slate-600">
-                <dt>Livraison sur palette</dt>
+                <dt>{shippingQuote.valid ? 'Livraison sur palette' : 'Livraison (estimée)'}</dt>
                 <dd className="font-mono font-medium tabular-nums text-slate-900">
                   {shipping === 0 ? 'Offerte' : formatEur(shipping)}
                 </dd>
@@ -573,15 +766,18 @@ export function CartDrawer({
             <button
               type="button"
               onClick={() => setStep('shipping')}
-              className="mt-5 flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B]"
+              className="mt-5 flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B]"
             >
               Lancer la commande
             </button>
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
+              Paiement par virement SEPA · Référence unique · Bois sec &lt; 18 % · Livraison palette
+            </p>
           </div>
         )}
 
         {step === 'shipping' && (
-          <div className="border-t border-slate-200 bg-white px-6 py-5">
+          <div className="border-t border-slate-200 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
             <div className="mb-3 flex items-center justify-between text-sm font-bold text-slate-900">
               <span>Total à virer</span>
               <span className="font-mono tabular-nums">{formatEur(total)}</span>
@@ -589,19 +785,23 @@ export function CartDrawer({
             <button
               type="submit"
               form="shipping-form"
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B]"
+              disabled={isSubmitting}
+              className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#164E38] px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] disabled:cursor-not-allowed disabled:opacity-70 sm:px-5"
             >
-              Valider la commande · Obtenir l’IBAN / BIC
+              {isSubmitting ? 'Enregistrement de la commande…' : 'Valider la commande · Obtenir l’IBAN / BIC'}
             </button>
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
+              Coordonnées IBAN/BIC affichées après validation · Commande enregistrée en base
+            </p>
           </div>
         )}
 
         {step === 'payment' && (
-          <div className="border-t border-slate-200 bg-white px-6 py-4">
+          <div className="border-t border-slate-200 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
             <button
               type="button"
               onClick={handleClose}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B]"
+              className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B]"
             >
               Terminer et revenir à la boutique
             </button>

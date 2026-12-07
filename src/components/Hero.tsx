@@ -19,7 +19,7 @@ export function Hero() {
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center py-1 lg:col-span-6">
             <p className="text-xs font-semibold tracking-wide text-[#164E38]">
-              Exploitation forestière Bourgogne &amp; Morvan · Certifié PEFC
+              Vente &amp; production de bois de chauffage · Herschberg (Allemagne)
             </p>
 
             <h1 className="mt-3 max-w-xl text-[clamp(1.85rem,4vw,3.35rem)] leading-[1.1] font-bold tracking-tight text-slate-900 [text-wrap:balance] sm:mt-4">
@@ -27,8 +27,8 @@ export function Hero() {
             </h1>
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
-              Commandez vos essences de France et d’Europe (chêne, charme, hêtre, frêne, bouleau)
-              séchées sous 18&nbsp;% d’humidité. Règlement sécurisé et sans frais par virement
+              Commandez votre bois de chauffage (chêne, charme, hêtre, frêne, bouleau)
+              séché sous 18&nbsp;% d’humidité. Règlement sécurisé par virement
               bancaire SEPA (IBAN / BIC).
             </p>
 
@@ -61,9 +61,9 @@ export function Hero() {
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-8 text-center">
-                  <span className="text-2xl font-bold text-slate-900">Forêt &amp; Foyer</span>
+                  <span className="text-2xl font-bold text-slate-900">Brennholz Schneble GmbH</span>
                   <span className="mt-2 text-sm text-slate-600">
-                    Bois de chauffage sec de Bourgogne
+                    Bois de chauffage sec · Herschberg
                   </span>
                 </div>
               )}

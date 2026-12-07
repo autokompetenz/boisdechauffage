@@ -12,6 +12,10 @@
     font-family: var(--font-sans);
   }
 
+  body {
+    overflow-x: hidden;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }

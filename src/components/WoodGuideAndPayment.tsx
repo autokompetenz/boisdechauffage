@@ -140,7 +140,7 @@ export function WoodGuideAndPayment({
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3.5">
+              <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
                     {recommendedSteres} stères
@@ -153,7 +153,7 @@ export function WoodGuideAndPayment({
                 <button
                   type="button"
                   onClick={handleAddRecommended}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#164E38] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#164E38] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap sm:min-h-[36px] sm:w-auto sm:py-1.5"
                 >
                   {addedEstimate ? (
                     <>
@@ -171,11 +171,11 @@ export function WoodGuideAndPayment({
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8">
             <div
               role="tablist"
               aria-label="Filtrer les essences européennes par groupe"
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1"
+              className="flex w-full min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:inline-flex sm:w-auto sm:flex-wrap sm:overflow-visible"
             >
               {GROUP_FILTERS.map((filter) => (
                 <button
@@ -184,7 +184,7 @@ export function WoodGuideAndPayment({
                   role="tab"
                   aria-selected={groupFilter === filter.id}
                   onClick={() => setGroupFilter(filter.id)}
-                  className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
+                  className={`min-h-[38px] shrink-0 rounded-md px-3 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap sm:min-h-[34px] sm:py-1.5 ${
                     groupFilter === filter.id
                       ? 'bg-[#164E38] text-white'
                       : 'text-slate-600 hover:text-slate-900'
@@ -341,15 +341,11 @@ export function WoodGuideAndPayment({
               Livraison sur palette avec hayon
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Forfait unique de{' '}
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">
-                {formatEur(STANDARD_SHIPPING_EUR)}
-              </span>{' '}
-              en France métropolitaine, offert dès{' '}
+              Livraison sur palette, frais calculés selon votre code postal, offerte dès{' '}
               <span className="font-mono font-semibold text-[#164E38] tabular-nums">
                 {formatEur(FREE_SHIPPING_THRESHOLD_EUR)}
               </span>{' '}
-              d’achat. Dépose précise au transpalette devant votre garage ou abri.
+              d’achat. Dépose au transpalette devant votre garage ou abri (selon accès).
             </p>
 
             <form onSubmit={handleEstimateSubmit} className="mt-6">
@@ -359,7 +355,7 @@ export function WoodGuideAndPayment({
               >
                 Vérifier le délai selon votre code postal
               </label>
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input
                   id="postal-estimator"
                   type="text"
@@ -368,7 +364,7 @@ export function WoodGuideAndPayment({
                   value={postalInput}
                   onChange={(e) => setPostalInput(e.target.value)}
                   placeholder="Ex. 21000"
-                  className="min-h-[42px] w-full max-w-[180px] rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#164E38] focus:outline-none"
+                  className="min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#164E38] focus:outline-none sm:max-w-[180px]"
                 />
                 <button
                   type="submit"
@@ -395,7 +391,7 @@ export function WoodGuideAndPayment({
               )}
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 text-xs">
+            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 text-xs sm:grid-cols-3">
               <div>
                 <p className="font-mono font-bold text-[#164E38]">01</p>
                 <p className="mt-1 font-semibold text-slate-900">Validation</p>
@@ -471,7 +467,7 @@ export function WoodGuideAndPayment({
 
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
                 <p className="text-xs text-slate-500">
-                  SIRET {BANK_COORDINATES.siret} · {BANK_COORDINATES.accountHolder}
+                  {BANK_COORDINATES.siret} · {BANK_COORDINATES.accountHolder}
                 </p>
                 <button
                   type="button"

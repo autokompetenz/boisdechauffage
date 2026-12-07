@@ -95,7 +95,7 @@ export function AdminOrdersPage() {
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Admin commandes</h1>
             <p className="mt-1 text-sm text-slate-600">Suivi des commandes virement (Neon) et paramètres de paiement.</p>
           </div>
-          <a href="#" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
+          <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
         </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-end">

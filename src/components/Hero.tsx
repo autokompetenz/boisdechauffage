@@ -34,14 +34,14 @@ export function Hero() {
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
-                href="#catalogue"
+                href="/catalogue"
                 className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#164E38] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:w-auto whitespace-nowrap"
               >
                 <span>Consulter le catalogue</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <a
-                href="#paiement"
+                href="/paiement"
                 className="inline-flex min-h-[46px] w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:border-slate-900 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:w-auto whitespace-nowrap"
               >
                 Modalités de paiement

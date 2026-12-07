@@ -22,7 +22,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 md:gap-8 lg:px-8">
         <a
-          href="#top"
+          href="/"
           className="min-w-0 text-base font-bold leading-tight tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E38] sm:text-lg"
         >
           <span className="block sm:inline">Brennholz Schneble</span>{' '}

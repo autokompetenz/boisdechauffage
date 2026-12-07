@@ -82,6 +82,8 @@ ${order.deliveryDelay ? `Délai estimé : ${order.deliveryDelay}` : ''}
 
 Votre commande est préparée après réception du virement.
 
+Suivi de commande : ${(process.env.SITE_URL || 'https://brennholz-schneblegmbh.com').replace(/\/$/,'')}/suivi
+
 Cordialement,
 Brennholz Schneble GmbH
 In der Lach 6, 66919 Herschberg
@@ -116,6 +118,7 @@ kontakt@brennholz-schneblegmbh.com
     <p style="margin:0 0 6px"><strong>Adresse de livraison</strong></p>
     <p style="margin:0 0 16px;color:#334155">${order.customer.fullName}<br/>${order.customer.address}<br/>${order.customer.postalCode} ${order.customer.city}
     ${order.deliveryZone ? `<br/>Zone : ${order.deliveryZone}` : ''}${order.deliveryDelay ? `<br/>Délai estimé : ${order.deliveryDelay}` : ''}</p>
+    <p style="margin:0 0 10px"><a href="${(process.env.SITE_URL || 'https://brennholz-schneblegmbh.com').replace(/\/$/,'')}/suivi" style="color:#164E38;font-weight:600">Suivre ma commande</a></p>
     <p style="color:#334155">Votre commande sera préparée après réception du virement.</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0"/>
     <p style="font-size:12px;color:#64748b;margin:0">Brennholz Schneble GmbH · In der Lach 6, 66919 Herschberg<br/>kontakt@brennholz-schneblegmbh.com</p>

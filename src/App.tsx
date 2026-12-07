@@ -32,24 +32,30 @@ import {
 const CART_STORAGE_KEY = 'brennholz_schneble_cart_v1';
 const ORDERS_STORAGE_KEY = 'brennholz_schneble_orders_v1';
 
+const HOME_ANCHORS = new Set(['essences', 'livraison', 'paiement', 'faq', 'selection', 'contact', 'top', '']);
+
+function getRoutePath() {
+  const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  return p;
+}
+
 export default function App() {
-  const [route, setRoute] = useState(window.location.hash);
+  const [route, setRoute] = useState(getRoutePath());
   useEffect(() => {
-    const onHash = () => setRoute(window.location.hash);
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onPop = () => setRoute(getRoutePath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   useEffect(() => {
-    const hash = route.replace('#', '');
-    if (!hash) return;
-    if (hash === 'catalogue' || hash === 'admin' || hash === 'suivi') {
+    const path = route.replace(/^\//, '');
+    if (path === 'catalogue' || path === 'admin' || path === 'suivi' || path === '') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       return;
     }
     // home anchor: wait for home to render then scroll
     requestAnimationFrame(() => {
-      const el = document.getElementById(hash);
+      const el = document.getElementById(path);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }, [route]);
@@ -203,11 +209,11 @@ export default function App() {
 
   const totalItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  if (route === '#admin') {
+  if (route === '/admin') {
     return <AdminOrdersPage />;
   }
 
-  if (route === '#suivi') {
+  if (route === '/suivi') {
     return (
       <div className="flex min-h-screen flex-col bg-white text-slate-900">
         <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
@@ -229,7 +235,10 @@ export default function App() {
     );
   }
 
-  if (route === '#catalogue') {
+  const homeAnchor = route.replace(/^\//, '');
+  const isHome = route === '/' || HOME_ANCHORS.has(homeAnchor);
+
+  if (route === '/catalogue') {
     return (
       <div className="flex min-h-screen flex-col bg-white text-slate-900">
         <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />

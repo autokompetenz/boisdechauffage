@@ -37,7 +37,7 @@ export function CatalogSection({ onAddToCart, onSelectProduct }: CatalogSectionP
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
               Nos essences &amp; conditionnements
             </h2>
-            <a href="#catalogue" className="mt-3 inline-flex text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">
+            <a href="/catalogue" className="mt-3 inline-flex text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">
               Voir tout le catalogue →
             </a>
           </div>

@@ -26,27 +26,27 @@ export function Footer({ onOpenCart }: FooterProps) {
             <p className="text-xs font-semibold text-slate-900">Boutique</p>
             <ul className="mt-3 space-y-2 text-sm text-slate-600">
               <li>
-                <a href="#catalogue" className="transition-colors hover:text-slate-900">
+                <a href="/catalogue" className="transition-colors hover:text-slate-900">
                   Catalogue
                 </a>
               </li>
               <li>
-                <a href="#essences" className="transition-colors hover:text-slate-900">
+                <a href="/essences" className="transition-colors hover:text-slate-900">
                   Essences d’Europe
                 </a>
               </li>
               <li>
-                <a href="#livraison" className="transition-colors hover:text-slate-900">
+                <a href="/livraison" className="transition-colors hover:text-slate-900">
                   Livraison
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition-colors hover:text-slate-900">
+                <a href="/faq" className="transition-colors hover:text-slate-900">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="#suivi" className="transition-colors hover:text-slate-900">
+                <a href="/suivi" className="transition-colors hover:text-slate-900">
                   Suivi de commande
                 </a>
               </li>

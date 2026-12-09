@@ -198,49 +198,75 @@ const DEFAULT_PAYMENT = {
   bic: process.env.BANK_BIC || '___________',
   bankName: process.env.BANK_NAME || '[Nom de la banque]',
 };
+const DEFAULT_PROMO = {
+  enabled: false,
+  title: 'Découvrez notre bois en vidéo',
+  text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
+  videoUrl: '',
+  posterUrl: '',
+  ctaLabel: 'Voir le catalogue',
+  ctaHref: '/catalogue',
+};
+
+async function readSettings(sql) {
+  const rows = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo')`;
+  let payment = { ...DEFAULT_PAYMENT };
+  let promo = { ...DEFAULT_PROMO };
+  for (const row of rows) {
+    if (row.key === 'payment') payment = { ...DEFAULT_PAYMENT, ...(row.value || {}) };
+    if (row.key === 'promo') promo = { ...DEFAULT_PROMO, ...(row.value || {}) };
+  }
+  return { payment, promo };
+}
 
 app.get('/api/settings', async (req, res) => {
   try {
     await ensureSchema();
     const sql = getSql();
-    const rows = await sql`SELECT value FROM site_settings WHERE key = 'payment' LIMIT 1`;
-    const payment = rows.length ? { ...DEFAULT_PAYMENT, ...(rows[0].value) } : DEFAULT_PAYMENT;
-    return res.json({ payment });
+    return res.json(await readSettings(sql));
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
 });
 
-app.put('/api/settings', async (req, res) => {
+async function upsertSettings(req, res) {
   try {
     if (!requireAdmin(req, res)) return;
     await ensureSchema();
     const sql = getSql();
-    const p = req.body?.payment || {};
-    const payment = {
-      beneficiary: String(p.beneficiary || DEFAULT_PAYMENT.beneficiary).trim().slice(0,120),
-      iban: String(p.iban || '').trim().slice(0,64),
-      bic: String(p.bic || '').trim().slice(0,32),
-      bankName: String(p.bankName || '').trim().slice(0,120),
-    };
-    await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('payment', ${JSON.stringify(payment)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
-    return res.json({ payment });
+    const current = await readSettings(sql);
+    let { payment, promo } = current;
+
+    if (req.body?.payment) {
+      const p = req.body.payment || {};
+      payment = {
+        beneficiary: String(p.beneficiary || payment.beneficiary).trim().slice(0,120),
+        iban: String(p.iban || '').trim().slice(0,64),
+        bic: String(p.bic || '').trim().slice(0,32),
+        bankName: String(p.bankName || '').trim().slice(0,120),
+      };
+      await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('payment', ${JSON.stringify(payment)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    }
+    if (req.body?.promo) {
+      const p = req.body.promo || {};
+      promo = {
+        enabled: Boolean(p.enabled),
+        title: String(p.title || DEFAULT_PROMO.title).trim().slice(0,120),
+        text: String(p.text || '').trim().slice(0,300),
+        videoUrl: String(p.videoUrl || '').trim().slice(0,500),
+        posterUrl: String(p.posterUrl || '').trim().slice(0,500),
+        ctaLabel: String(p.ctaLabel || '').trim().slice(0,60),
+        ctaHref: String(p.ctaHref || '').trim().slice(0,200),
+      };
+      const isSafeUrl = (u) => !u || /^https?:\/\//i.test(u);
+      if (!isSafeUrl(promo.videoUrl) || !isSafeUrl(promo.posterUrl) || (promo.ctaHref && !/^(https?:\/\/|\/)/.test(promo.ctaHref))) {
+        return res.status(400).json({ error: 'URL promo invalide' });
+      }
+      await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('promo', ${JSON.stringify(promo)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    }
+    return res.json({ payment, promo });
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
-});
-app.post('/api/settings', async (req, res) => {
-  try {
-    if (!requireAdmin(req, res)) return;
-    await ensureSchema();
-    const sql = getSql();
-    const p = req.body?.payment || {};
-    const payment = {
-      beneficiary: String(p.beneficiary || DEFAULT_PAYMENT.beneficiary).trim().slice(0,120),
-      iban: String(p.iban || '').trim().slice(0,64),
-      bic: String(p.bic || '').trim().slice(0,32),
-      bankName: String(p.bankName || '').trim().slice(0,120),
-    };
-    await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('payment', ${JSON.stringify(payment)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
-    return res.json({ payment });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
-});
+}
+app.put('/api/settings', upsertSettings);
+app.post('/api/settings', upsertSettings);
 
 const port = Number(process.env.API_PORT || 3001);
 app.listen(port, () => console.log(`[dev-api] listening on http://localhost:${port}`));

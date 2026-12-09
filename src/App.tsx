@@ -17,6 +17,7 @@ import { PaiementPage } from './components/PaiementPage';
 import { ProductModal } from './components/ProductModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
+import { PromoVideoSection } from './components/PromoVideoSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -30,6 +31,7 @@ import {
   OrderRecord,
   PaymentSettings,
   Product,
+  PromoSettings,
   WoodLength,
 } from './types/shop';
 
@@ -89,10 +91,14 @@ export default function App() {
   }>({ product: null, length: '33 cm' });
 
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettings | undefined>(undefined);
+  const [promoSettings, setPromoSettings] = useState<PromoSettings | undefined>(undefined);
   useEffect(() => {
     fetch('/api/settings')
       .then((r) => r.json())
-      .then((d) => { if (d?.payment) setPaymentSettings(d.payment); })
+      .then((d) => {
+        if (d?.payment) setPaymentSettings(d.payment);
+        if (d?.promo) setPromoSettings(d.promo);
+      })
       .catch(() => {});
   }, []);
 
@@ -357,6 +363,7 @@ export default function App() {
 
       <main className="flex-1">
         <Hero />
+        <PromoVideoSection promo={promoSettings} />
         <TrustSection />
         <CatalogSection
           onAddToCart={handleAddToCart}

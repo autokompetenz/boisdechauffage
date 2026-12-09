@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { formatEur } from '../data/products';
-import { OrderRecord, PaymentSettings } from '../types/shop';
+import { OrderRecord, PaymentSettings, PromoSettings } from '../types/shop';
 
 const STATUSES = ['EN_ATTENTE_VIREMENT', 'VIREMENT_RECU', 'PREPAREE', 'EXPEDIEE', 'LIVREE', 'ANNULEE'] as const;
 
@@ -9,6 +9,16 @@ const EMPTY_PAYMENT: PaymentSettings = {
   iban: '',
   bic: '',
   bankName: '',
+};
+
+const EMPTY_PROMO: PromoSettings = {
+  enabled: false,
+  title: 'Découvrez notre bois en vidéo',
+  text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
+  videoUrl: '',
+  posterUrl: '',
+  ctaLabel: 'Voir le catalogue',
+  ctaHref: '/catalogue',
 };
 
 export function AdminOrdersPage() {
@@ -21,6 +31,10 @@ export function AdminOrdersPage() {
   const [payment, setPayment] = useState<PaymentSettings>(EMPTY_PAYMENT);
   const [paymentMsg, setPaymentMsg] = useState<string | null>(null);
   const [savingPayment, setSavingPayment] = useState(false);
+
+  const [promo, setPromo] = useState<PromoSettings>(EMPTY_PROMO);
+  const [promoMsg, setPromoMsg] = useState<string | null>(null);
+  const [savingPromo, setSavingPromo] = useState(false);
 
   const load = async (s = secret) => {
     if (!s) return;
@@ -41,17 +55,18 @@ export function AdminOrdersPage() {
     }
   };
 
-  const loadPayment = async () => {
+  const loadSettings = async () => {
     try {
       const res = await fetch('/api/settings');
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.payment) setPayment({ ...EMPTY_PAYMENT, ...data.payment });
+      if (res.ok && data?.promo) setPromo({ ...EMPTY_PROMO, ...data.promo });
     } catch {
       // ignore
     }
   };
 
-  useEffect(() => { void loadPayment(); if (secret) void load(secret); }, []); // eslint-disable-line
+  useEffect(() => { void loadSettings(); if (secret) void load(secret); }, []); // eslint-disable-line
 
   const updateStatus = async (reference: string, status: string) => {
     try {
@@ -86,6 +101,27 @@ export function AdminOrdersPage() {
       setPaymentMsg(e.message || 'Erreur');
     } finally {
       setSavingPayment(false);
+    }
+  };
+
+  const savePromo = async () => {
+    if (!secret) { setPromoMsg('Entrez le secret admin avant de sauvegarder.'); return; }
+    setSavingPromo(true);
+    setPromoMsg(null);
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret },
+        body: JSON.stringify({ promo }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
+      setPromo({ ...EMPTY_PROMO, ...(data.promo || promo) });
+      setPromoMsg('Paramètres vidéo/promo enregistrés.');
+    } catch (e: any) {
+      setPromoMsg(e.message || 'Erreur');
+    } finally {
+      setSavingPromo(false);
     }
   };
 
@@ -175,6 +211,52 @@ export function AdminOrdersPage() {
             </label>
           </div>
           {paymentMsg && <p className="mt-3 text-sm text-slate-700">{paymentMsg}</p>}
+        </section>
+
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Vidéo promo (option pub)</h2>
+              <p className="mt-1 text-sm text-slate-600">Affiche une section vidéo sur la page d’accueil. Supporte un lien MP4 direct ou un lien YouTube/Vimeo.</p>
+            </div>
+            <button onClick={() => void savePromo()} disabled={savingPromo} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+              {savingPromo ? 'Enregistrement…' : 'Enregistrer'}
+            </button>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 sm:col-span-2">
+              <input type="checkbox" checked={promo.enabled} onChange={(e) => setPromo((p) => ({ ...p, enabled: e.target.checked }))} className="h-4 w-4" />
+              <span className="font-semibold">Activer la vidéo sur le site</span>
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Titre</span>
+              <input value={promo.title} onChange={(e) => setPromo((p) => ({ ...p, title: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">URL vidéo (MP4 / YouTube / Vimeo)</span>
+              <input value={promo.videoUrl} onChange={(e) => setPromo((p) => ({ ...p, videoUrl: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="https://..." />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="block text-xs font-semibold text-slate-700">Texte</span>
+              <input value={promo.text} onChange={(e) => setPromo((p) => ({ ...p, text: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">URL image d’aperçu (poster, optionnel)</span>
+              <input value={promo.posterUrl || ''} onChange={(e) => setPromo((p) => ({ ...p, posterUrl: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="https://..." />
+            </label>
+            <div className="grid grid-cols-2 gap-4">
+              <label className="block">
+                <span className="block text-xs font-semibold text-slate-700">Texte bouton (optionnel)</span>
+                <input value={promo.ctaLabel || ''} onChange={(e) => setPromo((p) => ({ ...p, ctaLabel: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
+              </label>
+              <label className="block">
+                <span className="block text-xs font-semibold text-slate-700">Lien bouton</span>
+                <input value={promo.ctaHref || ''} onChange={(e) => setPromo((p) => ({ ...p, ctaHref: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="/catalogue" />
+              </label>
+            </div>
+          </div>
+          {promoMsg && <p className="mt-3 text-sm text-slate-700">{promoMsg}</p>}
         </section>
 
         <div className="mt-8 space-y-4">

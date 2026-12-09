@@ -110,3 +110,13 @@ export interface PaymentSettings {
   bic: string;
   bankName: string;
 }
+
+export interface PromoSettings {
+  enabled: boolean;
+  title: string;
+  text: string;
+  videoUrl: string; // mp4 URL or YouTube/Vimeo URL
+  posterUrl?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}

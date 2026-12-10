@@ -117,7 +117,7 @@ export function AdminOrdersPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
       setPromo({ ...EMPTY_PROMO, ...(data.promo || promo) });
-      setPromoMsg('Paramètres vidéo/promo enregistrés.');
+      setPromoMsg('Paramètres vidéo enregistrés.');
     } catch (e: any) {
       setPromoMsg(e.message || 'Erreur');
     } finally {
@@ -216,8 +216,8 @@ export function AdminOrdersPage() {
         <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Vidéo promo (option pub)</h2>
-              <p className="mt-1 text-sm text-slate-600">Affiche une section vidéo sur la page d’accueil. Supporte un lien MP4 direct ou un lien YouTube/Vimeo.</p>
+              <h2 className="text-base font-bold text-slate-900">Vidéo (modal)</h2>
+              <p className="mt-1 text-sm text-slate-600">Affiche une vidéo en fenêtre (modal) sur la page d’accueil. Supporte un lien MP4 direct ou un lien YouTube/Vimeo.</p>
             </div>
             <button onClick={() => void savePromo()} disabled={savingPromo} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
               {savingPromo ? 'Enregistrement…' : 'Enregistrer'}
@@ -227,7 +227,7 @@ export function AdminOrdersPage() {
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 sm:col-span-2">
               <input type="checkbox" checked={promo.enabled} onChange={(e) => setPromo((p) => ({ ...p, enabled: e.target.checked }))} className="h-4 w-4" />
-              <span className="font-semibold">Activer la vidéo sur le site</span>
+              <span className="font-semibold">Activer la vidéo sur la page d’accueil</span>
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Titre</span>

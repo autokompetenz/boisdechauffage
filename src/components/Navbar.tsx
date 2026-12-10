@@ -1,4 +1,4 @@
-import { Menu, Phone, ShoppingBag, Truck, X } from 'lucide-react';
+import { Menu, Phone, Search, ShoppingBag, Truck, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface NavbarProps {
@@ -50,7 +50,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex"
+          className="hidden items-center gap-5 text-sm font-medium text-slate-600 xl:flex"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -64,6 +64,12 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <form action="/catalogue" method="get" className="hidden md:block">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input name="q" placeholder="Rechercher un produit..." className="h-[42px] w-[180px] rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-[#164E38] focus:bg-white lg:w-[240px]" />
+            </div>
+          </form>
           <button
             type="button"
             onClick={onOpenCart}

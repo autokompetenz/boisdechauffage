@@ -181,6 +181,12 @@ export function ProductModal({
                 <span className="font-mono tabular-nums opacity-95">· {formatEur(lineTotal)}</span>
               </button>
             </div>
+            <div className="mt-4 grid grid-cols-1 gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 sm:grid-cols-2">
+              <p>✓ Bois sec prêt à l’emploi</p>
+              <p>✓ Livraison sur palette</p>
+              <p>✓ Paiement par virement SEPA</p>
+              <p>✓ Confirmation de commande immédiate</p>
+            </div>
           </div>
         </div>
       </div>

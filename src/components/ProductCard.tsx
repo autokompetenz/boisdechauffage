@@ -29,9 +29,16 @@ export function ProductCard({
   };
 
   const renderPhoto = () => {
+    const badges = (
+      <div className="pointer-events-none absolute left-3 top-3 z-[1] flex flex-wrap gap-1.5">
+        <span className="rounded-md bg-[#B91C1C] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">-{DISCOUNT_PERCENT}%</span>
+        <span className="rounded-md bg-white/95 px-2 py-1 text-[10px] font-semibold text-slate-800 shadow-sm">Stock</span>
+      </div>
+    );
     if (!imgError && product.image) {
       return (
         <>
+          {badges}
           <img
             src={product.image}
             alt={product.imageAlt}
@@ -48,7 +55,8 @@ export function ProductCard({
       );
     }
     return (
-      <div className="flex h-full w-full items-center justify-center bg-slate-100 p-6 text-center text-sm text-slate-500">
+      <div className="relative flex h-full w-full items-center justify-center bg-slate-100 p-6 text-center text-sm text-slate-500">
+        {badges}
         {product.name}
       </div>
     );

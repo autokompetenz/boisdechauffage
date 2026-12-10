@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AdminOrdersPage } from './components/AdminOrdersPage';
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogPage } from './components/CatalogPage';
-import { CatalogSection } from './components/CatalogSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LegalSection } from './components/LegalSection';
@@ -18,11 +17,9 @@ import { ProductModal } from './components/ProductModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
 import { PromoVideoSection } from './components/PromoVideoSection';
-import { CategoryShopSection } from './components/CategoryShopSection';
 import { ShopStepsSection } from './components/ShopStepsSection';
 import { DeliveryPaymentCardsSection } from './components/DeliveryPaymentCardsSection';
 import { BestSellersSection } from './components/BestSellersSection';
-import { PromoBannerSection } from './components/PromoBannerSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -372,9 +369,7 @@ export default function App() {
       <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="flex-1">
-        <PromoBannerSection />
-        <Hero />
-        <CategoryShopSection />
+        <Hero products={allProducts} />
         <BestSellersSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
         <ShopStepsSection />
         <DeliveryPaymentCardsSection />

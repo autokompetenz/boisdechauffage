@@ -199,10 +199,10 @@ const DEFAULT_PAYMENT = {
   bankName: process.env.BANK_NAME || '[Nom de la banque]',
 };
 const DEFAULT_PROMO = {
-  enabled: false,
+  enabled: true,
   title: 'Découvrez notre bois en vidéo',
   text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
-  videoUrl: '',
+  videoUrl: '/video-promo.mp4',
   posterUrl: '',
   ctaLabel: 'Voir le catalogue',
   ctaHref: '/catalogue',
@@ -256,7 +256,7 @@ async function upsertSettings(req, res) {
         ctaLabel: String(p.ctaLabel || '').trim().slice(0,60),
         ctaHref: String(p.ctaHref || '').trim().slice(0,200),
       };
-      const isSafeUrl = (u) => !u || /^https?:\/\//i.test(u);
+      const isSafeUrl = (u) => !u || /^https?:\/\//i.test(u) || u.startsWith('/');
       if (!isSafeUrl(promo.videoUrl) || !isSafeUrl(promo.posterUrl) || (promo.ctaHref && !/^(https?:\/\/|\/)/.test(promo.ctaHref))) {
         return res.status(400).json({ error: 'URL promo invalide' });
       }

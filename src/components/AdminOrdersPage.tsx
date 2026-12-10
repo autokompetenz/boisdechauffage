@@ -12,10 +12,10 @@ const EMPTY_PAYMENT: PaymentSettings = {
 };
 
 const EMPTY_PROMO: PromoSettings = {
-  enabled: false,
+  enabled: true,
   title: 'Découvrez notre bois en vidéo',
   text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
-  videoUrl: '',
+  videoUrl: '/video-promo.mp4',
   posterUrl: '',
   ctaLabel: 'Voir le catalogue',
   ctaHref: '/catalogue',

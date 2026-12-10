@@ -9,7 +9,7 @@ const CATS = [
 export function CategoryShopSection() {
   return (
     <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold tracking-wide text-[#164E38]">Boutique</p>

@@ -87,7 +87,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 lg:hidden"
+            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 xl:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -101,8 +101,14 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       {mobileMenuOpen && (
         <nav
           aria-label="Navigation mobile"
-          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-3 xl:hidden"
         >
+          <form action="/catalogue" method="get" className="mb-3 md:hidden">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input name="q" placeholder="Rechercher un produit..." className="h-[42px] w-full rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-[#164E38] focus:bg-white" />
+            </div>
+          </form>
           <ul className="flex flex-col divide-y divide-slate-100">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

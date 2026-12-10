@@ -10,7 +10,7 @@ const steps = [
 export function ShopStepsSection() {
   return (
     <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <p className="text-xs font-semibold tracking-wide text-[#164E38]">Comment commander</p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Achat simple en 4 étapes</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

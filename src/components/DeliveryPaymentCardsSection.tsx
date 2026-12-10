@@ -10,7 +10,7 @@ const cards = [
 export function DeliveryPaymentCardsSection() {
   return (
     <section className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <p className="text-xs font-semibold tracking-wide text-[#164E38]">Livraison & paiement</p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Commander en toute simplicité</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

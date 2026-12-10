@@ -26,7 +26,7 @@ const ITEMS = [
 export function TrustSection() {
   return (
     <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 sm:py-8 lg:grid-cols-4 lg:px-8">
         {ITEMS.map((item) => {
           const Icon = item.icon;
           return (

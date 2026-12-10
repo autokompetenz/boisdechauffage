@@ -20,11 +20,17 @@ export function BestSellersSection({ products, onAddToCart, onSelectProduct }: P
           </div>
           <a href="/catalogue" className="hidden text-sm font-semibold text-[#164E38] hover:underline sm:inline-flex">Voir tout →</a>
         </div>
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {picks.map((product) => (
-            <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} onSelectProduct={onSelectProduct} layout="vertical" />
-          ))}
-        </div>
+        {picks.length === 0 ? (
+          <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+            Aucun produit pour le moment. Les produits seront ajoutés prochainement.
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {picks.map((product) => (
+              <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} onSelectProduct={onSelectProduct} layout="vertical" />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

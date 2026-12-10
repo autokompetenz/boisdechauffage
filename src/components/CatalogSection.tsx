@@ -68,17 +68,21 @@ export function CatalogSection({ products = PRODUCTS, onAddToCart, onSelectProdu
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onAddToCart={onAddToCart}
-              onSelectProduct={onSelectProduct}
-              layout="vertical"
-            />
-          ))}
-        </div>
+        {filteredProducts.length === 0 ? (
+          <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">Aucun produit disponible pour le moment.</div>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={onAddToCart}
+                onSelectProduct={onSelectProduct}
+                layout="vertical"
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

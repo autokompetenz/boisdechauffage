@@ -169,7 +169,7 @@ export default function App() {
 
     const length: WoodLength = '33 cm';
     const key = `euro-${row.id}__${length}`;
-    const fallbackImage = (allProducts[0] || PRODUCTS[0]).image;
+    const fallbackImage = (allProducts[0] || PRODUCTS[0])?.image || 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80';
     const discounted = applyDiscount(row.pricePerStereEur as number);
 
     setCartItems((prev) => {

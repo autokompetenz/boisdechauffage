@@ -68,53 +68,17 @@ export function CatalogSection({ products = PRODUCTS, onAddToCart, onSelectProdu
           </div>
         </div>
 
-        {activeCategory === 'all' ? (
-          <div className="mt-10 space-y-8">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-              {featuredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={onAddToCart}
-                  onSelectProduct={onSelectProduct}
-                  layout="vertical"
-                />
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-              {secondaryProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={onAddToCart}
-                  onSelectProduct={onSelectProduct}
-                  layout="horizontal"
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div
-            className={`mt-10 grid grid-cols-1 gap-6 md:gap-8 ${
-              filteredProducts.length >= 3
-                ? 'md:grid-cols-3'
-                : filteredProducts.length === 2
-                ? 'md:grid-cols-2'
-                : 'max-w-2xl'
-            }`}
-          >
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={onAddToCart}
-                onSelectProduct={onSelectProduct}
-                layout={filteredProducts.length === 1 ? 'horizontal' : 'vertical'}
-              />
-            ))}
-          </div>
-        )}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onAddToCart={onAddToCart}
+              onSelectProduct={onSelectProduct}
+              layout="vertical"
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

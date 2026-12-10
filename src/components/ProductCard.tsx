@@ -31,13 +31,20 @@ export function ProductCard({
   const renderPhoto = () => {
     if (!imgError && product.image) {
       return (
-        <img
-          src={product.image}
-          alt={product.imageAlt}
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
+        <>
+          <img
+            src={product.image}
+            alt={product.imageAlt}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-3 py-2">
+            <p className="text-right text-[10px] font-semibold tracking-wide text-white/95 sm:text-xs" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.45)' }}>
+              Brennholz Schneble GmbH
+            </p>
+          </div>
+        </>
       );
     }
     return (

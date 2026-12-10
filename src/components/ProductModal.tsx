@@ -67,13 +67,18 @@ export function ProductModal({
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="bg-slate-100 md:col-span-6">
+          <div className="relative bg-slate-100 md:col-span-6">
             <img
               src={product.image}
               alt={product.imageAlt}
               referrerPolicy="no-referrer"
               className="aspect-[4/3] h-full w-full object-cover"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 py-3">
+              <p className="text-right text-xs font-semibold tracking-wide text-white/95 sm:text-sm" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.45)' }}>
+                Brennholz Schneble GmbH
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">

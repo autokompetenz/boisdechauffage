@@ -128,7 +128,37 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                 <h2 className="text-lg font-bold text-slate-900">Guide des essences</h2>
                 <p className="mt-1 text-sm text-slate-600">Comparatif des essences disponibles. Les prix affichent la remise -{DISCOUNT_PERCENT}%.</p>
               </div>
-              <div className="overflow-x-auto">
+
+              <div className="divide-y divide-slate-200 md:hidden">
+                {EUROPEAN_SPECIES.map((row) => (
+                  <div key={row.id} className="p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="font-semibold text-slate-900">{row.species}</p>
+                        <p className="text-xs italic text-slate-500">{row.botanicalName}</p>
+                      </div>
+                      <span className="rounded bg-[#164E38]/10 px-2 py-1 font-mono text-xs font-semibold text-[#164E38]">{row.group}</span>
+                    </div>
+                    <p className="mt-2 text-sm text-slate-700">{row.bestUse}</p>
+                    <p className="mt-1 text-xs text-slate-500">{row.calorific}</p>
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <div>
+                        {row.pricePerStereEur !== null ? (
+                          <div className="flex items-baseline gap-2">
+                            <span className="font-mono text-xs text-slate-400 line-through">{formatEur(row.pricePerStereEur)}</span>
+                            <span className="font-mono text-base font-bold text-[#B91C1C]">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
+                          </div>
+                        ) : <span className="text-sm text-slate-400">Sur devis</span>}
+                      </div>
+                      {row.pricePerStereEur !== null ? (
+                        <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[40px] items-center rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#113D2B]">Ajouter</button>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden overflow-x-auto md:block">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <tr>

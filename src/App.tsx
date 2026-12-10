@@ -38,7 +38,7 @@ import {
 const CART_STORAGE_KEY = 'brennholz_schneble_cart_v1';
 const ORDERS_STORAGE_KEY = 'brennholz_schneble_orders_v1';
 
-const HOME_ANCHORS = new Set(['essences', 'livraison', 'paiement', 'faq', 'selection', 'contact', 'top', '']);
+const PAGE_ROUTES = new Set(['', 'catalogue', 'essences', 'livraison', 'paiement', 'faq', 'suivi', 'admin', 'contact', 'mentions-legales', 'cgv', 'confidentialite', 'retractation']);
 
 function getRoutePath() {
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -55,11 +55,11 @@ export default function App() {
 
   useEffect(() => {
     const path = route.replace(/^\//, '');
-    if (path === 'catalogue' || path === 'admin' || path === 'suivi' || path === '') {
+    if (PAGE_ROUTES.has(path)) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       return;
     }
-    // home anchor: wait for home to render then scroll
+    // home anchor fallback
     requestAnimationFrame(() => {
       const el = document.getElementById(path);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -245,8 +245,6 @@ export default function App() {
     );
   }
 
-  const homeAnchor = route.replace(/^\//, '');
-  const isHome = route === '/' || HOME_ANCHORS.has(homeAnchor);
 
   if (route === '/essences') {
     return (

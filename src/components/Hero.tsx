@@ -28,23 +28,28 @@ export function Hero() {
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
               Commandez votre bois de chauffage (chêne, charme, hêtre, frêne, bouleau)
-              séché sous 18&nbsp;% d’humidité. Règlement sécurisé par virement
-              bancaire SEPA (IBAN / BIC).
+              séché sous 18&nbsp;% d’humidité. Livraison sur palette, paiement sécurisé par virement SEPA.
             </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span className="font-semibold text-slate-900">À partir de <span className="font-mono text-[#164E38]">98 €</span> / stère</span>
+              <span className="hidden h-4 w-px bg-slate-300 sm:block" aria-hidden="true"></span>
+              <span className="text-slate-600">Stock disponible · Référence de commande immédiate</span>
+            </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="/catalogue"
                 className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#164E38] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:w-auto whitespace-nowrap"
               >
-                <span>Consulter le catalogue</span>
+                <span>Acheter du bois</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <a
-                href="/paiement"
+                href="/contact"
                 className="inline-flex min-h-[46px] w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:border-slate-900 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:w-auto whitespace-nowrap"
               >
-                Modalités de paiement
+                Demander un devis
               </a>
             </div>
           </div>

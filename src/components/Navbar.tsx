@@ -1,4 +1,4 @@
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, Phone, ShoppingBag, Truck, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface NavbarProps {
@@ -7,12 +7,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#catalogue', label: 'Catalogue' },
-  { href: '#essences', label: 'Essences d’Europe' },
-  { href: '#livraison', label: 'Livraison' },
-  { href: '#paiement', label: 'Paiement' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#suivi', label: 'Suivi commande' },
+  { href: '/catalogue', label: 'Boutique' },
+  { href: '/essences', label: 'Essences' },
+  { href: '/livraison', label: 'Livraison' },
+  { href: '/paiement', label: 'Paiement' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/suivi', label: 'Suivi commande' },
 ];
 
 export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
@@ -20,6 +20,19 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div className="hidden border-b border-slate-100 bg-slate-50 text-slate-600 sm:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-[#164E38]" aria-hidden="true" />Livraison sur palette</span>
+            <span className="hidden md:inline">Bois sec &lt; 18% · Paiement SEPA</span>
+          </div>
+          <a href="/contact" className="inline-flex items-center gap-1.5 font-medium hover:text-slate-900">
+            <Phone className="h-3.5 w-3.5 text-[#164E38]" aria-hidden="true" />
+            Contact / Devis
+          </a>
+        </div>
+      </div>
+
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 md:gap-8 lg:px-8">
         <a
           href="/"
@@ -37,7 +50,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="underline-offset-4 transition-colors duration-150 hover:text-slate-900 hover:underline whitespace-nowrap shrink-0"
+              className={`underline-offset-4 transition-colors duration-150 hover:text-slate-900 hover:underline whitespace-nowrap shrink-0 ${link.href === '/catalogue' ? 'font-semibold text-[#164E38]' : ''}`}
             >
               {link.label}
             </a>
@@ -52,7 +65,9 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           >
             <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Panier</span>
-            <span className="font-mono text-xs tabular-nums opacity-95">({cartCount})</span>
+            <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-white/20 px-1.5 py-0.5 font-mono text-[11px] tabular-nums">
+              {cartCount}
+            </span>
           </button>
 
           <button
@@ -88,6 +103,9 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/contact" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] items-center text-sm font-medium text-slate-700 hover:text-slate-900">Contact / Devis</a>
+            </li>
           </ul>
         </nav>
       )}

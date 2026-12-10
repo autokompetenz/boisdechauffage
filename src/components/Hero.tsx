@@ -32,7 +32,7 @@ export function Hero() {
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <span className="font-semibold text-slate-900">À partir de <span className="font-mono text-[#164E38]">98 €</span> / stère</span>
+              <span className="font-semibold text-slate-900">À partir de <span className="font-mono text-slate-400 line-through">98 €</span> <span className="font-mono text-[#B91C1C]">78,40 €</span> / stère <span className="ml-1 rounded bg-red-50 px-1.5 py-0.5 text-[11px] font-bold text-[#B91C1C]">-20%</span></span>
               <span className="hidden h-4 w-px bg-slate-300 sm:block" aria-hidden="true"></span>
               <span className="text-slate-600">Stock disponible · Référence de commande immédiate</span>
             </div>

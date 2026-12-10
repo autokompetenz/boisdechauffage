@@ -21,6 +21,7 @@ import { PromoVideoSection } from './components/PromoVideoSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
+  applyDiscount,
   getShippingQuote,
   getUnitPrice,
 } from './data/products';
@@ -160,6 +161,7 @@ export default function App() {
     const length: WoodLength = '33 cm';
     const key = `euro-${row.id}__${length}`;
     const fallbackImage = PRODUCTS[0].image;
+    const discounted = applyDiscount(row.pricePerStereEur as number);
 
     setCartItems((prev) => {
       const existing = prev.find((item) => item.key === key);
@@ -177,7 +179,7 @@ export default function App() {
           speciesLabel: `${row.botanicalName} · ${row.density}`,
           unitLabel: 'par stère',
           length,
-          unitPriceEur: row.pricePerStereEur as number,
+          unitPriceEur: discounted,
           quantity: 1,
           image: fallbackImage,
         },

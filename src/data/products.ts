@@ -442,6 +442,8 @@ export const EUROPEAN_SPECIES: EuropeanSpeciesRow[] = [
   { id:'douglas', species:'Douglas', botanicalName:'Pseudotsuga menziesii', regions:'Europe occidentale', group:'G3', density:'530 kg/m³', calorific:'3 600 kWh/stère', ember:'Moyenne', bestUse:'Allumage / appoint', pricePerStereEur:78 },
 ];
 
+export const DISCOUNT_PERCENT = 20;
+
 export function formatEur(amount: number): string {
   return new Intl.NumberFormat('fr-FR', {
     style: 'currency',
@@ -450,9 +452,17 @@ export function formatEur(amount: number): string {
   }).format(amount);
 }
 
-export function getUnitPrice(product: Product, length: WoodLength): number {
+export function applyDiscount(price: number): number {
+  return Math.round(price * (100 - DISCOUNT_PERCENT) * 100 / 100) / 100;
+}
+
+export function getOriginalUnitPrice(product: Product, length: WoodLength): number {
   const surcharge = product.lengthSurchargeEur[length] ?? 0;
   return product.basePriceEur + surcharge;
+}
+
+export function getUnitPrice(product: Product, length: WoodLength): number {
+  return applyDiscount(getOriginalUnitPrice(product, length));
 }
 
 export interface DeliveryEstimate {

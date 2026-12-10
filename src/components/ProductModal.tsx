@@ -1,6 +1,6 @@
 import { Minus, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { formatEur, getUnitPrice } from '../data/products';
+import { DISCOUNT_PERCENT, formatEur, getOriginalUnitPrice, getUnitPrice } from '../data/products';
 import { Product, WoodLength } from '../types/shop';
 
 interface ProductModalProps {
@@ -93,10 +93,10 @@ export function ProductModal({
                 {product.name}
               </h2>
 
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                  {formatEur(unitPrice)}
-                </span>
+              <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="font-mono text-base text-slate-400 line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
+                <span className="font-mono text-2xl font-bold text-[#B91C1C] tabular-nums">{formatEur(unitPrice)}</span>
+                <span className="rounded bg-red-50 px-2 py-0.5 text-xs font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
                 <span className="text-sm text-slate-500">TTC {product.unitLabel}</span>
               </div>
 

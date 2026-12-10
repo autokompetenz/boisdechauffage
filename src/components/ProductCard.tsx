@@ -1,6 +1,6 @@
 import { Check, Plus } from 'lucide-react';
 import { useState } from 'react';
-import { formatEur, getUnitPrice } from '../data/products';
+import { DISCOUNT_PERCENT, formatEur, getOriginalUnitPrice, getUnitPrice } from '../data/products';
 import { Product, WoodLength } from '../types/shop';
 
 interface ProductCardProps {
@@ -101,10 +101,12 @@ export function ProductCard({
               </div>
 
               <div className="min-w-0">
-                <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
-                  {formatEur(unitPrice)}
-                </span>
-                <span className="ml-1.5 text-xs text-slate-500">TTC {product.unitLabel}</span>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span className="font-mono text-sm text-slate-400 line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
+                  <span className="font-mono text-lg font-bold text-[#B91C1C] tabular-nums">{formatEur(unitPrice)}</span>
+                  <span className="rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
+                </div>
+                <span className="text-xs text-slate-500">TTC {product.unitLabel}</span>
               </div>
             </div>
 
@@ -207,10 +209,14 @@ export function ProductCard({
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
-                {formatEur(unitPrice)}
-              </span>
-              <span className="ml-1 text-xs text-slate-500">TTC {product.unitLabel}</span>
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-mono text-sm text-slate-400 line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
+                <span className="font-mono text-lg font-bold text-[#B91C1C] tabular-nums">{formatEur(unitPrice)}</span>
+              </div>
+              <div className="mt-0.5 flex items-center gap-2">
+                <span className="rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
+                <span className="text-xs text-slate-500">TTC {product.unitLabel}</span>
+              </div>
             </div>
 
             <button

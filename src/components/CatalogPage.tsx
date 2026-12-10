@@ -1,6 +1,6 @@
 import { ArrowLeft, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { EUROPEAN_SPECIES, PRODUCTS } from '../data/products';
+import { DISCOUNT_PERCENT, EUROPEAN_SPECIES, PRODUCTS, applyDiscount, formatEur } from '../data/products';
 import { EuropeanSpeciesRow, Product, ProductCategory, WoodLength } from '../types/shop';
 import { ProductCard } from './ProductCard';
 
@@ -128,7 +128,15 @@ export function CatalogPage({ onAddToCart, onAddEuropeanSpecies, onSelectProduct
                     <td className="px-5 py-4 font-mono tabular-nums">{row.density}</td>
                     <td className="px-5 py-4 font-mono tabular-nums">{row.calorific}</td>
                     <td className="px-5 py-4 text-slate-700">{row.bestUse}</td>
-                    <td className="px-5 py-4 text-right font-mono font-semibold tabular-nums">{row.pricePerStereEur !== null ? `${row.pricePerStereEur.toFixed(2).replace('.', ',')} €` : '—'}</td>
+                    <td className="px-5 py-4 text-right">
+                      {row.pricePerStereEur !== null ? (
+                        <div className="leading-tight">
+                          <span className="block font-mono text-xs text-slate-400 line-through tabular-nums">{formatEur(row.pricePerStereEur)}</span>
+                          <span className="block font-mono font-semibold text-[#B91C1C] tabular-nums">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
+                          <span className="text-[10px] font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
+                        </div>
+                      ) : '—'}
+                    </td>
                     <td className="px-5 py-4 text-right">
                       {row.pricePerStereEur !== null ? (
                         <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[36px] items-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:border-[#164E38] hover:bg-[#164E38] hover:text-white">
@@ -163,7 +171,15 @@ function SpeciesCard({ row, onAdd }: { row: EuropeanSpeciesRow; onAdd: (row: Eur
         <div className="col-span-2"><dt className="text-slate-500">Usage</dt><dd className="mt-0.5 text-slate-700">{row.bestUse}</dd></div>
       </dl>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="font-mono text-base font-bold text-slate-900 tabular-nums">{row.pricePerStereEur !== null ? `${row.pricePerStereEur.toFixed(2).replace('.', ',')} €` : 'Sur devis'}</span>
+        <div>
+          {row.pricePerStereEur !== null ? (
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-mono text-sm text-slate-400 line-through tabular-nums">{formatEur(row.pricePerStereEur)}</span>
+              <span className="font-mono text-base font-bold text-[#B91C1C] tabular-nums">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
+              <span className="text-[10px] font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
+            </div>
+          ) : <span className="font-mono text-base font-bold text-slate-900 tabular-nums">Sur devis</span>}
+        </div>
         {row.pricePerStereEur !== null && (
           <button type="button" onClick={() => onAdd(row)} className="inline-flex min-h-[42px] items-center rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#113D2B]">Ajouter (33 cm)</button>
         )}

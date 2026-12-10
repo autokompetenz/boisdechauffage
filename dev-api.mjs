@@ -216,7 +216,8 @@ function sanitizeCustomProducts(input) {
     const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
     const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
     const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
-    const img = String(p?.image || '').trim().slice(0, 500);
+    const rawImg = String(p?.image || '').trim();
+    const img = rawImg.startsWith('data:image/') ? rawImg.slice(0, 500000) : rawImg.slice(0, 500);
     return {
       id,
       name: String(p?.name || 'Bois de chauffage').trim().slice(0, 100),

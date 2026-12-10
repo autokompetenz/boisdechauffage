@@ -352,8 +352,22 @@ export function AdminOrdersPage() {
               <input value={newP.basePriceEur} onChange={(e) => setNewP((p) => ({ ...p, basePriceEur: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: 95" />
             </label>
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">URL image</span>
+              <span className="block text-xs font-semibold text-slate-700">Image (URL ou fichier)</span>
               <input value={newP.image} onChange={(e) => setNewP((p) => ({ ...p, image: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="https://... (ou /image.jpg)" />
+              <input
+                type="file"
+                accept="image/*"
+                className="mt-2 block w-full text-xs text-slate-600"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  if (file.size > 1_500_000) { setProductMsg('Image trop lourde (max 1,5 Mo).'); return; }
+                  const reader = new FileReader();
+                  reader.onload = () => setNewP((p) => ({ ...p, image: String(reader.result || '') }));
+                  reader.readAsDataURL(file);
+                }}
+              />
+              {newP.image ? <img src={newP.image} alt="Aperçu" className="mt-2 h-20 w-20 rounded-md border border-slate-200 object-cover bg-slate-100" /> : null}
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Libellé essence</span>

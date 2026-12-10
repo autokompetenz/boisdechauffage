@@ -376,11 +376,6 @@ export default function App() {
         <Hero />
         <CategoryShopSection />
         <BestSellersSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
-        <CatalogSection
-          products={allProducts}
-          onAddToCart={handleAddToCart}
-          onSelectProduct={(product, length) => setModalState({ product, length })}
-        />
         <ShopStepsSection />
         <DeliveryPaymentCardsSection />
         <PromoVideoSection promo={promoSettings} />

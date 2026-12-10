@@ -20,6 +20,9 @@ import { TrustSection } from './components/TrustSection';
 import { PromoVideoSection } from './components/PromoVideoSection';
 import { CategoryShopSection } from './components/CategoryShopSection';
 import { ShopStepsSection } from './components/ShopStepsSection';
+import { DeliveryPaymentCardsSection } from './components/DeliveryPaymentCardsSection';
+import { BestSellersSection } from './components/BestSellersSection';
+import { PromoBannerSection } from './components/PromoBannerSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -369,14 +372,17 @@ export default function App() {
       <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="flex-1">
+        <PromoBannerSection />
         <Hero />
         <CategoryShopSection />
+        <BestSellersSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
         <CatalogSection
           products={allProducts}
           onAddToCart={handleAddToCart}
           onSelectProduct={(product, length) => setModalState({ product, length })}
         />
         <ShopStepsSection />
+        <DeliveryPaymentCardsSection />
         <PromoVideoSection promo={promoSettings} />
         <TrustSection />
         <TestimonialsSection />

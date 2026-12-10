@@ -4,6 +4,7 @@ import { Product, ProductCategory, WoodLength } from '../types/shop';
 import { ProductCard } from './ProductCard';
 
 interface CatalogSectionProps {
+  products?: Product[];
   onAddToCart: (product: Product, length: WoodLength, quantity: number) => void;
   onSelectProduct: (product: Product, activeLength: WoodLength) => void;
 }
@@ -15,13 +16,13 @@ const CATEGORIES: { id: ProductCategory; label: string }[] = [
   { id: 'kindling', label: 'Allumage' },
 ];
 
-export function CatalogSection({ onAddToCart, onSelectProduct }: CatalogSectionProps) {
+export function CatalogSection({ products = PRODUCTS, onAddToCart, onSelectProduct }: CatalogSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
 
   const filteredProducts =
     activeCategory === 'all'
-      ? PRODUCTS
-      : PRODUCTS.filter((product) => product.category === activeCategory);
+      ? products
+      : products.filter((product) => product.category === activeCategory);
 
   const featuredProducts = filteredProducts.filter((p) => p.isFeaturedGrid);
   const secondaryProducts = filteredProducts.filter((p) => !p.isFeaturedGrid);

@@ -208,15 +208,49 @@ const DEFAULT_PROMO = {
   ctaHref: '/catalogue',
 };
 
+const DEFAULT_CUSTOM_PRODUCTS = [];
+function sanitizeCustomProducts(input) {
+  if (!Array.isArray(input)) return [];
+  return input.slice(0, 100).map((p, i) => {
+    const id = String(p?.id || `custom-${Date.now()}-${i}`).trim().slice(0, 80).replace(/[^a-zA-Z0-9_-]/g, '-');
+    const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
+    const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
+    const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
+    const img = String(p?.image || '').trim().slice(0, 500);
+    return {
+      id,
+      name: String(p?.name || 'Bois de chauffage').trim().slice(0, 100),
+      speciesLabel: String(p?.speciesLabel || 'Bois sec').trim().slice(0, 120),
+      category: cat,
+      unitLabel: String(p?.unitLabel || 'par stère').trim().slice(0, 60),
+      basePriceEur: Math.max(0, Number(p?.basePriceEur || 0)),
+      moisture: String(p?.moisture || '< 20%').trim().slice(0, 60),
+      calorificPower: String(p?.calorificPower || '—').trim().slice(0, 80),
+      dryingMethod: String(p?.dryingMethod || 'Séchage naturel').trim().slice(0, 120),
+      origin: String(p?.origin || 'Sélection européenne (origine contrôlée)').trim().slice(0, 120),
+      description: String(p?.description || '').trim().slice(0, 500),
+      recommendedFor: String(p?.recommendedFor || 'Chauffage').trim().slice(0, 160),
+      availableLengths: lengths,
+      defaultLength: def,
+      lengthSurchargeEur: (p?.lengthSurchargeEur && typeof p.lengthSurchargeEur === 'object') ? p.lengthSurchargeEur : {},
+      image: img,
+      imageAlt: String(p?.imageAlt || p?.name || 'Bois de chauffage').trim().slice(0, 160),
+      stockNote: String(p?.stockNote || 'Disponible').trim().slice(0, 80),
+    };
+  }).filter((p) => p.name && p.basePriceEur > 0);
+}
+
 async function readSettings(sql) {
-  const rows = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo')`;
+  const rows = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo', 'custom_products')`;
   let payment = { ...DEFAULT_PAYMENT };
   let promo = { ...DEFAULT_PROMO };
+  let customProducts = [...DEFAULT_CUSTOM_PRODUCTS];
   for (const row of rows) {
     if (row.key === 'payment') payment = { ...DEFAULT_PAYMENT, ...(row.value || {}) };
     if (row.key === 'promo') promo = { ...DEFAULT_PROMO, ...(row.value || {}) };
+    if (row.key === 'custom_products' && Array.isArray(row.value)) customProducts = sanitizeCustomProducts(row.value);
   }
-  return { payment, promo };
+  return { payment, promo, customProducts };
 }
 
 app.get('/api/settings', async (req, res) => {
@@ -233,7 +267,7 @@ async function upsertSettings(req, res) {
     await ensureSchema();
     const sql = getSql();
     const current = await readSettings(sql);
-    let { payment, promo } = current;
+    let { payment, promo, customProducts } = current;
 
     if (req.body?.payment) {
       const p = req.body.payment || {};
@@ -262,7 +296,11 @@ async function upsertSettings(req, res) {
       }
       await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('promo', ${JSON.stringify(promo)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
     }
-    return res.json({ payment, promo });
+    if (req.body?.customProducts !== undefined) {
+      customProducts = sanitizeCustomProducts(req.body.customProducts);
+      await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('custom_products', ${JSON.stringify(customProducts)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    }
+    return res.json({ payment, promo, customProducts });
   } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
 }
 app.put('/api/settings', upsertSettings);

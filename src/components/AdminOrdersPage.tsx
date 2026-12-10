@@ -36,6 +36,11 @@ export function AdminOrdersPage() {
   const [promoMsg, setPromoMsg] = useState<string | null>(null);
   const [savingPromo, setSavingPromo] = useState(false);
 
+  const [customProducts, setCustomProducts] = useState<any[]>([]);
+  const [productMsg, setProductMsg] = useState<string | null>(null);
+  const [savingProducts, setSavingProducts] = useState(false);
+  const [newP, setNewP] = useState({ name: '', category: 'hardwood', basePriceEur: '', image: '', description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'En stock', speciesLabel: 'Bois sec' });
+
   const load = async (s = secret) => {
     if (!s) return;
     setLoading(true);
@@ -61,6 +66,7 @@ export function AdminOrdersPage() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.payment) setPayment({ ...EMPTY_PAYMENT, ...data.payment });
       if (res.ok && data?.promo) setPromo({ ...EMPTY_PROMO, ...data.promo });
+      if (res.ok && Array.isArray(data?.customProducts)) setCustomProducts(data.customProducts);
     } catch {
       // ignore
     }
@@ -123,6 +129,67 @@ export function AdminOrdersPage() {
     } finally {
       setSavingPromo(false);
     }
+  };
+
+  const saveCustomProducts = async (next: any[]) => {
+    if (!secret) { setProductMsg('Entrez le secret admin avant de sauvegarder.'); return; }
+    setSavingProducts(true);
+    setProductMsg(null);
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret },
+        body: JSON.stringify({ customProducts: next }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
+      const saved = Array.isArray(data?.customProducts) ? data.customProducts : next;
+      setCustomProducts(saved);
+      setProductMsg('Produits enregistrés.');
+      return saved;
+    } catch (e: any) {
+      setProductMsg(e.message || 'Erreur');
+      return null;
+    } finally {
+      setSavingProducts(false);
+    }
+  };
+
+  const addCustomProduct = async () => {
+    const name = newP.name.trim();
+    const price = Number(String(newP.basePriceEur).replace(',', '.'));
+    if (!name) { setProductMsg('Nom du produit requis.'); return; }
+    if (!Number.isFinite(price) || price <= 0) { setProductMsg('Prix invalide.'); return; }
+    const id = `custom-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}-${Date.now().toString().slice(-5)}`;
+    const product = {
+      id,
+      name,
+      speciesLabel: newP.speciesLabel.trim() || 'Bois sec',
+      category: newP.category,
+      unitLabel: newP.category === 'pallet' ? 'la palette' : (newP.category === 'kindling' ? 'le lot' : 'par stère'),
+      basePriceEur: price,
+      moisture: newP.moisture.trim() || '< 18%',
+      calorificPower: newP.calorificPower.trim() || '—',
+      dryingMethod: 'Séchage naturel contrôlé',
+      origin: 'Sélection européenne (origine contrôlée)',
+      description: newP.description.trim() || `${name} - bois de chauffage sec prêt à l’emploi.`,
+      recommendedFor: 'Poêles, inserts, cheminées',
+      availableLengths: newP.category === 'kindling' ? ['20 cm (Unique)'] : ['25 cm','33 cm','50 cm'],
+      defaultLength: newP.category === 'kindling' ? '20 cm (Unique)' : '33 cm',
+      lengthSurchargeEur: newP.category === 'kindling' ? {} : { '25 cm': 5, '33 cm': 0, '50 cm': -3 },
+      image: newP.image.trim() || 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+      imageAlt: name,
+      stockNote: newP.stockNote.trim() || 'En stock',
+    };
+    const saved = await saveCustomProducts([...customProducts, product]);
+    if (saved) {
+      setNewP({ name: '', category: 'hardwood', basePriceEur: '', image: '', description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'En stock', speciesLabel: 'Bois sec' });
+    }
+  };
+
+  const removeCustomProduct = async (id: string) => {
+    if (!confirm('Supprimer ce produit ?')) return;
+    await saveCustomProducts(customProducts.filter((p) => p.id !== id));
   };
 
   if (!authed) {
@@ -257,6 +324,82 @@ export function AdminOrdersPage() {
             </div>
           </div>
           {promoMsg && <p className="mt-3 text-sm text-slate-700">{promoMsg}</p>}
+        </section>
+
+        <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Produits / types de bois</h2>
+              <p className="mt-1 text-sm text-slate-600">Ajoutez des types de bois de chauffage visibles sur la boutique (nom, prix, image, etc.).</p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Nom du produit *</span>
+              <input value={newP.name} onChange={(e) => setNewP((p) => ({ ...p, name: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: Chêne sec 33 cm" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Catégorie</span>
+              <select value={newP.category} onChange={(e) => setNewP((p) => ({ ...p, category: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm">
+                <option value="hardwood">Bûches au stère</option>
+                <option value="pallet">Palette</option>
+                <option value="kindling">Allumage</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Prix de base (€) *</span>
+              <input value={newP.basePriceEur} onChange={(e) => setNewP((p) => ({ ...p, basePriceEur: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: 95" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">URL image</span>
+              <input value={newP.image} onChange={(e) => setNewP((p) => ({ ...p, image: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="https://... (ou /image.jpg)" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Libellé essence</span>
+              <input value={newP.speciesLabel} onChange={(e) => setNewP((p) => ({ ...p, speciesLabel: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: Hêtre · G1 · < 18%" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Humidité</span>
+              <input value={newP.moisture} onChange={(e) => setNewP((p) => ({ ...p, moisture: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="< 18%" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Pouvoir calorifique</span>
+              <input value={newP.calorificPower} onChange={(e) => setNewP((p) => ({ ...p, calorificPower: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="4 200 kWh / stère" />
+            </label>
+            <label className="block">
+              <span className="block text-xs font-semibold text-slate-700">Stock / note</span>
+              <input value={newP.stockNote} onChange={(e) => setNewP((p) => ({ ...p, stockNote: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="En stock" />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="block text-xs font-semibold text-slate-700">Description</span>
+              <input value={newP.description} onChange={(e) => setNewP((p) => ({ ...p, description: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Description courte du produit" />
+            </label>
+          </div>
+          <div className="mt-4 flex items-center gap-3">
+            <button onClick={() => void addCustomProduct()} disabled={savingProducts} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+              {savingProducts ? 'Enregistrement…' : 'Ajouter le produit'}
+            </button>
+            {productMsg && <p className="text-sm text-slate-700">{productMsg}</p>}
+          </div>
+
+          {customProducts.length > 0 && (
+            <div className="mt-5 border-t border-slate-200 pt-4">
+              <p className="text-xs font-semibold text-slate-700">Produits ajoutés ({customProducts.length})</p>
+              <div className="mt-3 space-y-3">
+                {customProducts.map((p) => (
+                  <div key={p.id} className="flex items-center gap-3 rounded-lg border border-slate-200 p-3">
+                    {p.image ? <img src={p.image} alt={p.name} className="h-14 w-14 rounded-md object-cover bg-slate-100" /> : <div className="h-14 w-14 rounded-md bg-slate-100" />}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-slate-900">{p.name}</p>
+                      <p className="text-xs text-slate-500">{p.category} · {Number(p.basePriceEur).toFixed(2)} € · {p.stockNote || ''}</p>
+                    </div>
+                    <button onClick={() => void removeCustomProduct(p.id)} className="rounded-md border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Supprimer</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <div className="mt-8 space-y-4">

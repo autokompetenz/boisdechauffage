@@ -5,6 +5,7 @@ import { EuropeanSpeciesRow, Product, ProductCategory, WoodLength } from '../typ
 import { ProductCard } from './ProductCard';
 
 interface CatalogPageProps {
+  products?: Product[];
   onAddToCart: (product: Product, length: WoodLength, quantity: number) => void;
   onAddEuropeanSpecies: (row: EuropeanSpeciesRow) => void;
   onSelectProduct: (product: Product, activeLength: WoodLength) => void;
@@ -17,16 +18,16 @@ const CATEGORIES: { id: ProductCategory; label: string }[] = [
   { id: 'kindling', label: 'Allumage' },
 ];
 
-export function CatalogPage({ onAddToCart, onAddEuropeanSpecies, onSelectProduct }: CatalogPageProps) {
+export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpecies, onSelectProduct }: CatalogPageProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
   const [sort, setSort] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
   const filtered = useMemo(() => {
-    const base = activeCategory === 'all' ? [...PRODUCTS] : PRODUCTS.filter((p) => p.category === activeCategory);
+    const base = activeCategory === 'all' ? [...products] : products.filter((p) => p.category === activeCategory);
     if (sort === 'price-asc') base.sort((a, b) => a.basePriceEur - b.basePriceEur);
     if (sort === 'price-desc') base.sort((a, b) => b.basePriceEur - a.basePriceEur);
     return base;
-  }, [activeCategory, sort]);
+  }, [activeCategory, sort, products]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">

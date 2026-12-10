@@ -17,6 +17,39 @@ const DEFAULT_PROMO = {
   ctaHref: '/catalogue',
 };
 
+const DEFAULT_CUSTOM_PRODUCTS: any[] = [];
+
+function sanitizeCustomProducts(input: any): any[] {
+  if (!Array.isArray(input)) return [];
+  return input.slice(0, 100).map((p: any, i: number) => {
+    const id = String(p?.id || `custom-${Date.now()}-${i}`).trim().slice(0, 80).replace(/[^a-zA-Z0-9_-]/g, '-');
+    const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l: any) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
+    const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
+    const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
+    const img = String(p?.image || '').trim().slice(0, 500);
+    return {
+      id,
+      name: String(p?.name || 'Bois de chauffage').trim().slice(0, 100),
+      speciesLabel: String(p?.speciesLabel || 'Bois sec').trim().slice(0, 120),
+      category: cat,
+      unitLabel: String(p?.unitLabel || 'par stère').trim().slice(0, 60),
+      basePriceEur: Math.max(0, Number(p?.basePriceEur || 0)),
+      moisture: String(p?.moisture || '< 20%').trim().slice(0, 60),
+      calorificPower: String(p?.calorificPower || '—').trim().slice(0, 80),
+      dryingMethod: String(p?.dryingMethod || 'Séchage naturel').trim().slice(0, 120),
+      origin: String(p?.origin || 'Sélection européenne (origine contrôlée)').trim().slice(0, 120),
+      description: String(p?.description || '').trim().slice(0, 500),
+      recommendedFor: String(p?.recommendedFor || 'Chauffage').trim().slice(0, 160),
+      availableLengths: lengths,
+      defaultLength: def,
+      lengthSurchargeEur: (p?.lengthSurchargeEur && typeof p.lengthSurchargeEur === 'object') ? p.lengthSurchargeEur : {},
+      image: img,
+      imageAlt: String(p?.imageAlt || p?.name || 'Bois de chauffage').trim().slice(0, 160),
+      stockNote: String(p?.stockNote || 'Disponible').trim().slice(0, 80),
+    };
+  }).filter((p: any) => p.name && p.basePriceEur > 0);
+}
+
 function requireAdmin(req: any, res: any): boolean {
   const secret = process.env.ADMIN_SECRET;
   const provided = String(req.headers['x-admin-secret'] || '');
@@ -31,14 +64,16 @@ export default async function handler(req: any, res: any) {
     const sql = sqlClient();
 
     if (req.method === 'GET') {
-      const rows = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo')`;
+      const rows = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo', 'custom_products')`;
       let payment = { ...DEFAULT_PAYMENT };
       let promo = { ...DEFAULT_PROMO };
+      let customProducts: any[] = [...DEFAULT_CUSTOM_PRODUCTS];
       for (const row of rows) {
         if (row.key === 'payment') payment = { ...DEFAULT_PAYMENT, ...(row.value as any) };
         if (row.key === 'promo') promo = { ...DEFAULT_PROMO, ...(row.value as any) };
+        if (row.key === 'custom_products' && Array.isArray(row.value)) customProducts = sanitizeCustomProducts(row.value);
       }
-      return res.status(200).json({ payment, promo });
+      return res.status(200).json({ payment, promo, customProducts });
     }
 
     if (req.method === 'PUT' || req.method === 'POST') {
@@ -47,10 +82,12 @@ export default async function handler(req: any, res: any) {
 
       let payment = { ...DEFAULT_PAYMENT };
       let promo = { ...DEFAULT_PROMO };
-      const existing = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo')`;
+      let customProducts: any[] = [...DEFAULT_CUSTOM_PRODUCTS];
+      const existing = await sql`SELECT key, value FROM site_settings WHERE key IN ('payment', 'promo', 'custom_products')`;
       for (const row of existing) {
         if (row.key === 'payment') payment = { ...DEFAULT_PAYMENT, ...(row.value as any) };
         if (row.key === 'promo') promo = { ...DEFAULT_PROMO, ...(row.value as any) };
+        if (row.key === 'custom_products' && Array.isArray(row.value)) customProducts = sanitizeCustomProducts(row.value);
       }
 
       if (body?.payment) {
@@ -91,13 +128,14 @@ export default async function handler(req: any, res: any) {
         `;
       }
 
-      return res.status(200).json({ payment, promo });
-    }
+      if (body?.customProducts !== undefined) {
+        customProducts = sanitizeCustomProducts(body.customProducts);
+        await sql`
+          INSERT INTO site_settings (key, value, updated_at)
+          VALUES ('custom_products', ${JSON.stringify(customProducts)}::jsonb, NOW())
+          ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()
+        `;
+      }
 
-    res.setHeader('Allow', 'GET, PUT, POST');
-    return res.status(405).json({ error: 'Méthode non autorisée' });
-  } catch (err: any) {
-    console.error(err);
-    return res.status(500).json({ error: 'Erreur serveur' });
-  }
-}
+      return res.status(200).json({ payment, promo, customProducts });
+    }

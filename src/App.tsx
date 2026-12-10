@@ -93,15 +93,19 @@ export default function App() {
 
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettings | undefined>(undefined);
   const [promoSettings, setPromoSettings] = useState<PromoSettings | undefined>(undefined);
+  const [customProducts, setCustomProducts] = useState<Product[]>([]);
   useEffect(() => {
     fetch('/api/settings')
       .then((r) => r.json())
       .then((d) => {
         if (d?.payment) setPaymentSettings(d.payment);
         if (d?.promo) setPromoSettings(d.promo);
+        if (Array.isArray(d?.customProducts)) setCustomProducts(d.customProducts as Product[]);
       })
       .catch(() => {});
   }, []);
+
+  const allProducts = [...PRODUCTS, ...customProducts.filter((p) => !PRODUCTS.some((b) => b.id === p.id))];
 
   useEffect(() => {
     try {
@@ -151,7 +155,7 @@ export default function App() {
     if (row.pricePerStereEur === null) return;
 
     if (row.linkedProductId) {
-      const linked = PRODUCTS.find((p) => p.id === row.linkedProductId);
+      const linked = allProducts.find((p) => p.id === row.linkedProductId);
       if (linked) {
         handleAddToCart(linked, linked.defaultLength, 1);
         return;
@@ -160,7 +164,7 @@ export default function App() {
 
     const length: WoodLength = '33 cm';
     const key = `euro-${row.id}__${length}`;
-    const fallbackImage = PRODUCTS[0].image;
+    const fallbackImage = (allProducts[0] || PRODUCTS[0]).image;
     const discounted = applyDiscount(row.pricePerStereEur as number);
 
     setCartItems((prev) => {
@@ -329,6 +333,7 @@ export default function App() {
         <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
         <main className="flex-1">
           <CatalogPage
+            products={allProducts}
             onAddToCart={handleAddToCart}
             onAddEuropeanSpecies={handleAddEuropeanSpecies}
             onSelectProduct={(product, length) => setModalState({ product, length })}

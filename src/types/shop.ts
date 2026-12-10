@@ -120,3 +120,24 @@ export interface PromoSettings {
   ctaLabel?: string;
   ctaHref?: string;
 }
+
+export interface CustomProductInput {
+  id: string;
+  name: string;
+  speciesLabel: string;
+  category: Exclude<ProductCategory, 'all'>;
+  unitLabel: string;
+  basePriceEur: number;
+  moisture: string;
+  calorificPower: string;
+  dryingMethod: string;
+  origin: string;
+  description: string;
+  recommendedFor: string;
+  availableLengths: WoodLength[];
+  defaultLength: WoodLength;
+  lengthSurchargeEur: Partial<Record<WoodLength, number>>;
+  image: string;
+  imageAlt: string;
+  stockNote: string;
+}

@@ -20,6 +20,12 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div className="border-b border-amber-200 bg-amber-50 text-amber-900">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold sm:px-6 lg:px-8">
+          <span>🔥 Offre en cours : -20% sur tout le bois de chauffage</span>
+          <a href="/catalogue" className="underline underline-offset-2 hover:no-underline">Voir la boutique</a>
+        </div>
+      </div>
       <div className="hidden border-b border-slate-100 bg-slate-50 text-slate-600 sm:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">

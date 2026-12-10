@@ -52,13 +52,20 @@ export function Hero() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 lg:h-full lg:min-h-[400px] lg:aspect-auto">
               {!imageError ? (
-                <img
-                  src={HERO_IMAGE}
-                  alt="Cheminée contemporaine en pierre avec réserve de bûches de chêne fendues"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImageError(true)}
-                  className="h-full w-full object-cover"
-                />
+                <>
+                  <img
+                    src={HERO_IMAGE}
+                    alt="Cheminée contemporaine en pierre avec réserve de bûches de chêne fendues"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImageError(true)}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 py-3 sm:px-5 sm:py-4">
+                    <p className="text-right text-xs font-semibold tracking-wide text-white/95 sm:text-sm" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.45)' }}>
+                      Brennholz Schneble GmbH
+                    </p>
+                  </div>
+                </>
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-8 text-center">
                   <span className="text-2xl font-bold text-slate-900">Brennholz Schneble GmbH</span>

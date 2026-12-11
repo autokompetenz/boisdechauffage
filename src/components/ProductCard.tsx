@@ -26,8 +26,9 @@ export function ProductCard({ product, onAddToCart, onSelectProduct, layout = 'v
     window.setTimeout(() => setJustAdded(false), 1400);
   };
 
-  const image = !imgError && product.image ? (
-    <img src={product.image} alt={product.imageAlt} referrerPolicy="no-referrer" onError={() => setImgError(true)} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+  const primaryImage = product.image || product.images?.[0] || '';
+  const image = !imgError && primaryImage ? (
+    <img src={primaryImage} alt={product.imageAlt || product.name} referrerPolicy="no-referrer" onError={() => setImgError(true)} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
   ) : (
     <div className="flex h-full w-full items-center justify-center bg-[#F7F7F5] p-6 text-center text-sm text-[#71717A]">{product.name}</div>
   );

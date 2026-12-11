@@ -1,5 +1,5 @@
-import { Minus, Plus, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Minus, Plus, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { DISCOUNT_PERCENT, formatEur, getOriginalUnitPrice, getStaffelpreis, getUnitPrice } from '../data/products';
 import { Product, WoodLength } from '../types/shop';
 
@@ -18,11 +18,18 @@ export function ProductModal({
 }: ProductModalProps) {
   const [selectedLength, setSelectedLength] = useState<WoodLength>(initialLength);
   const [quantity, setQuantity] = useState(1);
+  const [activeImage, setActiveImage] = useState(0);
+
+  const images = useMemo(() => {
+    const list = (product?.images && product.images.length ? product.images : (product?.image ? [product.image] : [])).filter(Boolean);
+    return list.length ? list : [];
+  }, [product]);
 
   useEffect(() => {
     if (product) {
       setSelectedLength(initialLength || product.defaultLength);
       setQuantity(1);
+      setActiveImage(0);
     }
   }, [product, initialLength]);
 
@@ -30,15 +37,18 @@ export function ProductModal({
     if (!product) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight' && images.length > 1) setActiveImage((i) => (i + 1) % images.length);
+      if (e.key === 'ArrowLeft' && images.length > 1) setActiveImage((i) => (i - 1 + images.length) % images.length);
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [product, onClose]);
+  }, [product, onClose, images.length]);
 
   if (!product) return null;
 
   const unitPrice = getUnitPrice(product, selectedLength);
   const lineTotal = unitPrice * quantity;
+  const currentImage = images[activeImage] || product.image;
 
   const handleConfirm = () => {
     onAddToCart(product, selectedLength, quantity);
@@ -60,25 +70,49 @@ export function ProductModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Schließen la fiche Produkt"
+          aria-label="Produktdetails schließen"
           className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E4E0] bg-white/95 text-[#141413] shadow-sm transition-colors hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B84A14] sm:top-4 sm:right-4"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="relative bg-[#F7F7F5] md:col-span-6">
-            <img
-              src={product.image}
-              alt={product.imageAlt}
-              referrerPolicy="no-referrer"
-              className="aspect-[4/3] h-full w-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 py-3">
-              <p className="text-right text-xs font-semibold tracking-wide text-white/95 sm:text-sm" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.45)' }}>
-                Brennholz Schneble GmbH
-              </p>
+          <div className="bg-[#F7F7F5] md:col-span-6">
+            <div className="relative">
+              <img
+                src={currentImage}
+                alt={product.imageAlt || product.name}
+                referrerPolicy="no-referrer"
+                className="aspect-[4/3] h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-4 py-3">
+                <p className="text-right text-xs font-semibold tracking-wide text-white/95 sm:text-sm" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.45)' }}>
+                  Brennholz Schneble GmbH
+                </p>
+              </div>
+              {images.length > 1 && (
+                <>
+                  <button type="button" onClick={() => setActiveImage((i) => (i - 1 + images.length) % images.length)} aria-label="Vorheriges Bild" className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#141413] shadow hover:bg-white">
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button type="button" onClick={() => setActiveImage((i) => (i + 1) % images.length)} aria-label="Nächstes Bild" className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#141413] shadow hover:bg-white">
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                  <div className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[11px] font-semibold text-white">
+                    {activeImage + 1}/{images.length}
+                  </div>
+                </>
+              )}
             </div>
+            {images.length > 1 && (
+              <div className="grid grid-cols-5 gap-2 border-t border-[#E5E4E0] p-3">
+                {images.map((img, idx) => (
+                  <button key={`${idx}-${img.slice(0, 16)}`} type="button" onClick={() => setActiveImage(idx)} className={`overflow-hidden rounded border ${idx === activeImage ? 'border-[#B84A14] ring-1 ring-[#B84A14]' : 'border-[#E5E4E0] opacity-80 hover:opacity-100'}`}>
+                    <img src={img} alt={`${product.name} ${idx + 1}`} className="aspect-square w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
@@ -126,7 +160,7 @@ export function ProductModal({
               </dl>
 
               <div className="mt-5">
-                <span className="block text-xs font-medium text-[#71717A]">Länge de coupe</span>
+                <span className="block text-xs font-medium text-[#71717A]">Schnittlänge</span>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {product.availableLengths.map((length) => {
                     const priceForLength = getUnitPrice(product, length);
@@ -170,7 +204,7 @@ export function ProductModal({
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Diminuer la quantité"
+                  aria-label="Menge verringern"
                   className="inline-flex h-11 w-11 items-center justify-center text-[#141413] hover:bg-[#F7F7F5]"
                 >
                   <Minus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -181,7 +215,7 @@ export function ProductModal({
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                  aria-label="Augmenter la quantité"
+                  aria-label="Menge erhöhen"
                   className="inline-flex h-11 w-11 items-center justify-center text-[#141413] hover:bg-[#F7F7F5]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -198,10 +232,10 @@ export function ProductModal({
               </button>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-2 rounded-md bg-[#F7F7F5] p-3 text-xs text-[#52525B] sm:grid-cols-2">
-              <p>✓ Bois sec prêt à l’emploi</p>
+              <p>✓ Trockenes Kaminholz, einsatzbereit</p>
               <p>✓ Lieferung auf Palette</p>
               <p>✓ Zahlung per SEPA-Überweisung</p>
-              <p>✓ Bestätigung de commande immédiate</p>
+              <p>✓ Sofortige Bestellbestätigung</p>
             </div>
           </div>
         </div>

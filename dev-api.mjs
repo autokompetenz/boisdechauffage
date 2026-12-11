@@ -22,7 +22,7 @@ async function sendOrderConfirmation(order, bankOverride){
 }
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '8mb' }));
 
 function getSql() {
   const url = process.env.DATABASE_URL;
@@ -216,8 +216,16 @@ function sanitizeCustomProducts(input) {
     const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
     const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
     const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
-    const rawImg = String(p?.image || '').trim();
-    const img = rawImg.startsWith('data:image/') ? rawImg.slice(0, 500000) : rawImg.slice(0, 500);
+    const sanitizeImg = (v) => {
+      const raw = String(v || '').trim();
+      if (!raw) return '';
+      if (raw.startsWith('data:image/')) return raw.slice(0, 500000);
+      if (/^https?:\/\//i.test(raw) || raw.startsWith('/')) return raw.slice(0, 500);
+      return '';
+    };
+    const images = Array.isArray(p?.images) ? p.images.map(sanitizeImg).filter(Boolean).slice(0, 10) : [];
+    const primary = sanitizeImg(p?.image) || images[0] || '';
+    const finalImages = images.length ? images : (primary ? [primary] : []);
     return {
       id,
       name: String(p?.name || 'Bois de chauffage').trim().slice(0, 100),
@@ -234,7 +242,8 @@ function sanitizeCustomProducts(input) {
       availableLengths: lengths,
       defaultLength: def,
       lengthSurchargeEur: (p?.lengthSurchargeEur && typeof p.lengthSurchargeEur === 'object') ? p.lengthSurchargeEur : {},
-      image: img,
+      image: primary,
+      images: finalImages,
       imageAlt: String(p?.imageAlt || p?.name || 'Bois de chauffage').trim().slice(0, 160),
       stockNote: String(p?.stockNote || 'Disponible').trim().slice(0, 80),
     };

@@ -22,6 +22,7 @@ export interface Product {
   defaultLength: WoodLength;
   lengthSurchargeEur: Partial<Record<WoodLength, number>>;
   image: string;
+  images?: string[];
   imageAlt: string;
   stockNote: string;
   isFeaturedGrid?: boolean;
@@ -138,6 +139,7 @@ export interface CustomProductInput {
   defaultLength: WoodLength;
   lengthSurchargeEur: Partial<Record<WoodLength, number>>;
   image: string;
+  images?: string[];
   imageAlt: string;
   stockNote: string;
 }

@@ -26,8 +26,16 @@ function sanitizeCustomProducts(input: any): any[] {
     const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l: any) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
     const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
     const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
-    const rawImg = String(p?.image || '').trim();
-    const img = rawImg.startsWith('data:image/') ? rawImg.slice(0, 500000) : rawImg.slice(0, 500);
+    const sanitizeImg = (v: any) => {
+      const raw = String(v || '').trim();
+      if (!raw) return '';
+      if (raw.startsWith('data:image/')) return raw.slice(0, 500000);
+      if (/^https?:\/\//i.test(raw) || raw.startsWith('/')) return raw.slice(0, 500);
+      return '';
+    };
+    const images = Array.isArray(p?.images) ? p.images.map(sanitizeImg).filter(Boolean).slice(0, 10) : [];
+    const primary = sanitizeImg(p?.image) || images[0] || '';
+    const finalImages = images.length ? images : (primary ? [primary] : []);
     return {
       id,
       name: String(p?.name || 'Bois de chauffage').trim().slice(0, 100),
@@ -44,7 +52,8 @@ function sanitizeCustomProducts(input: any): any[] {
       availableLengths: lengths,
       defaultLength: def,
       lengthSurchargeEur: (p?.lengthSurchargeEur && typeof p.lengthSurchargeEur === 'object') ? p.lengthSurchargeEur : {},
-      image: img,
+      image: primary,
+      images: finalImages,
       imageAlt: String(p?.imageAlt || p?.name || 'Bois de chauffage').trim().slice(0, 160),
       stockNote: String(p?.stockNote || 'Disponible').trim().slice(0, 80),
     };
@@ -58,6 +67,8 @@ function requireAdmin(req: any, res: any): boolean {
   if (!provided || provided !== secret) { res.status(401).json({ error: 'Non autorisé' }); return false; }
   return true;
 }
+
+export const config = { api: { bodyParser: { sizeLimit: '8mb' } } };
 
 export default async function handler(req: any, res: any) {
   try {

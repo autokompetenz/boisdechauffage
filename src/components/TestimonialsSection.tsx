@@ -23,30 +23,30 @@ const REVIEWS = [
 
 export function TestimonialsSection() {
   return (
-    <section className="bg-[#FAF8F4]">
+    <section className="bg-[#F7F7F5]" id="bewertungen">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#1F4D3A]">Kundenbewertungen</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#1C1C1A] sm:text-3xl">Vertrauen durch echte Erfahrungen</h2>
+            <p className="text-sm font-semibold text-[#B84A14]">Kundenbewertungen</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">Vertrauen durch echte Erfahrungen</h2>
           </div>
-          <div className="flex items-center gap-2 text-sm text-[#5C5C57]">
-            <div className="flex text-[#D86A1C]">{[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-            <span className="font-semibold text-[#1C1C1A]">4,9/5</span>
+          <div className="flex items-center gap-2 text-sm text-[#52525B]">
+            <div className="flex text-[#B84A14]">{[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
+            <span className="font-semibold text-[#141413]">4,9/5</span>
             <span>aus Kundenzufriedenheit</span>
           </div>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {REVIEWS.map((r) => (
-            <article key={r.name} className="rounded-2xl border border-[#E7E2D9] bg-white p-6">
-              <div className="flex items-center gap-1 text-[#D86A1C]">
+            <article key={r.name} className="rounded-md border border-[#E5E4E0] bg-white p-6">
+              <div className="flex items-center gap-1 text-[#B84A14]">
                 {Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#5C5C57]">“{r.text}”</p>
-              <div className="mt-5 border-t border-[#F4F4F5] pt-4">
-                <p className="text-sm font-semibold text-[#1C1C1A]">{r.name}</p>
-                <p className="text-xs text-[#7A7A72]">{r.place} • Verifizierter Kauf</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#52525B]">“{r.text}”</p>
+              <div className="mt-5 border-t border-[#E5E4E0] pt-4">
+                <p className="text-sm font-semibold text-[#141413]">{r.name}</p>
+                <p className="text-xs text-[#71717A]">{r.place} • Verifizierter Kauf</p>
               </div>
             </article>
           ))}

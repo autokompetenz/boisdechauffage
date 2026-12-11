@@ -1,6 +1,6 @@
 import { Minus, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { DISCOUNT_PERCENT, formatEur, getOriginalUnitPrice, getUnitPrice } from '../data/products';
+import { DISCOUNT_PERCENT, formatEur, getOriginalUnitPrice, getStaffelpreis, getUnitPrice } from '../data/products';
 import { Product, WoodLength } from '../types/shop';
 
 interface ProductModalProps {
@@ -54,20 +54,20 @@ export function ProductModal({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#E5E4E0] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Schließen la fiche produit"
-          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white/95 text-slate-900 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:top-4 sm:right-4"
+          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E4E0] bg-white/95 text-[#141413] shadow-sm transition-colors hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B84A14] sm:top-4 sm:right-4"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="relative bg-slate-100 md:col-span-6">
+          <div className="relative bg-[#F7F7F5] md:col-span-6">
             <img
               src={product.image}
               alt={product.imageAlt}
@@ -83,50 +83,50 @@ export function ProductModal({
 
           <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
             <div>
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-[#71717A]">
                 {product.speciesLabel} · {product.stockNote}
               </p>
               <h2
                 id="pdp-modal-title"
-                className="mt-2 text-2xl font-bold tracking-tight text-slate-900"
+                className="mt-2 text-2xl font-bold tracking-tight text-[#141413]"
               >
                 {product.name}
               </h2>
 
               <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-mono text-base text-slate-400 line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
-                <span className="font-mono text-2xl font-bold text-[#B91C1C] tabular-nums">{formatEur(unitPrice)}</span>
-                <span className="rounded bg-red-50 px-2 py-0.5 text-xs font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
-                <span className="text-sm text-slate-500">inkl. MwSt. {product.unitLabel}</span>
+                <span className="font-mono text-base text-[#A8A8A0] line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
+                <span className="font-mono text-2xl font-bold text-[#B84A14] tabular-nums">{formatEur(unitPrice)}</span>
+                <span className="rounded bg-red-50 px-2 py-0.5 text-xs font-bold text-[#B84A14]">-{DISCOUNT_PERCENT}%</span>
+                <span className="text-sm text-[#71717A]">inkl. MwSt. {product.unitLabel}</span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">{product.description}</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#52525B]">{product.description}</p>
 
-              <dl className="mt-6 space-y-2.5 border-y border-slate-200 py-4 text-sm">
+              <dl className="mt-6 space-y-2.5 border-y border-[#E5E4E0] py-4 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Feuchte</dt>
-                  <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <dt className="text-[#71717A]">Feuchte</dt>
+                  <dd className="font-mono font-semibold text-[#141413] tabular-nums">
                     {product.moisture}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Brennwert</dt>
-                  <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <dt className="text-[#71717A]">Brennwert</dt>
+                  <dd className="font-mono font-semibold text-[#141413] tabular-nums">
                     {product.calorificPower}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Herkunft</dt>
-                  <dd className="text-right font-medium text-slate-900">{product.origin}</dd>
+                  <dt className="text-[#71717A]">Herkunft</dt>
+                  <dd className="text-right font-medium text-[#141413]">{product.origin}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Trocknung</dt>
-                  <dd className="text-right font-medium text-slate-900">{product.dryingMethod}</dd>
+                  <dt className="text-[#71717A]">Trocknung</dt>
+                  <dd className="text-right font-medium text-[#141413]">{product.dryingMethod}</dd>
                 </div>
               </dl>
 
               <div className="mt-5">
-                <span className="block text-xs font-medium text-slate-500">Länge de coupe</span>
+                <span className="block text-xs font-medium text-[#71717A]">Länge de coupe</span>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {product.availableLengths.map((length) => {
                     const priceForLength = getUnitPrice(product, length);
@@ -135,10 +135,10 @@ export function ProductModal({
                         key={length}
                         type="button"
                         onClick={() => setSelectedLength(length)}
-                        className={`min-h-[40px] rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
+                        className={`min-h-[40px] rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
                           selectedLength === length
-                            ? 'border-[#164E38] bg-[#164E38] text-white'
-                            : 'border-slate-300 bg-white text-slate-800 hover:border-slate-900'
+                            ? 'border-[#141413] bg-[#141413] text-white'
+                            : 'border-[#D6D0C6] bg-white text-[#141413] hover:border-[#141413]'
                         }`}
                       >
                         {length} · {formatEur(priceForLength)}
@@ -149,13 +149,29 @@ export function ProductModal({
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 pt-4 sm:flex-row sm:items-center">
-              <div className="flex items-center self-start rounded-lg border border-slate-300 bg-white">
+            <div className="mt-6 border border-[#E5E4E0] bg-[#F7F7F5] p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#71717A]">Staffelpreise</p>
+              <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                {[1,2,3].map((q) => {
+                  const ppu = getStaffelpreis(unitPrice, q);
+                  const active = (q === 3 && quantity >= 3) || (q === 2 && quantity === 2) || (q === 1 && quantity === 1);
+                  return (
+                    <button key={q} type="button" onClick={() => setQuantity(q)} className={`rounded-md border px-3 py-2 text-left ${active ? 'border-[#B84A14] bg-white' : 'border-[#E5E4E0] bg-white/70 hover:bg-white'}`}>
+                      <span className="block text-xs text-[#71717A]">{q === 3 ? '3+ Einheiten' : `${q} Einheit${q>1?'en':''}`}</span>
+                      <span className="mt-1 block font-mono font-semibold text-[#141413] tabular-nums">{formatEur(ppu)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 pt-0 sm:flex-row sm:items-center">
+              <div className="flex items-center self-start rounded-md border border-[#D6D0C6] bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Diminuer la quantité"
-                  className="inline-flex h-11 w-11 items-center justify-center text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-11 w-11 items-center justify-center text-[#141413] hover:bg-[#F7F7F5]"
                 >
                   <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -166,7 +182,7 @@ export function ProductModal({
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                   aria-label="Augmenter la quantité"
-                  className="inline-flex h-11 w-11 items-center justify-center text-slate-900 hover:bg-slate-50"
+                  className="inline-flex h-11 w-11 items-center justify-center text-[#141413] hover:bg-[#F7F7F5]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -175,13 +191,13 @@ export function ProductModal({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
+                className="flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-md bg-[#B84A14] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9E3D0E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B84A14]"
               >
                 <span>In den Warenkorb</span>
                 <span className="font-mono tabular-nums opacity-95">· {formatEur(lineTotal)}</span>
               </button>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-2 rounded-md bg-[#F7F7F5] p-3 text-xs text-[#52525B] sm:grid-cols-2">
               <p>✓ Bois sec prêt à l’emploi</p>
               <p>✓ Livraison sur palette</p>
               <p>✓ Paiement par virement SEPA</p>

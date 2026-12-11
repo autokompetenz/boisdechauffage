@@ -52,6 +52,18 @@ export const EUROPEAN_SPECIES: EuropeanSpeciesRow[] = [
 
 export const DISCOUNT_PERCENT = 20;
 
+export type PriceMode = 'delivery' | 'pickup';
+
+export function getStaffelpreis(unitPrice: number, qty: number): number {
+  if (qty >= 3) return Math.round(unitPrice * 0.92 * 100) / 100;
+  if (qty >= 2) return Math.round(unitPrice * 0.96 * 100) / 100;
+  return unitPrice;
+}
+
+export function getStaffelStartPrice(unitPrice: number): number {
+  return getStaffelpreis(unitPrice, 3);
+}
+
 export function formatEur(amount: number): string {
   return new Intl.NumberFormat('fr-FR', {
     style: 'currency',

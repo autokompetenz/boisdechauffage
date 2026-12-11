@@ -18,10 +18,10 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
 import { PromoVideoSection } from './components/PromoVideoSection';
 import { ShopStepsSection } from './components/ShopStepsSection';
-import { BestSellersSection } from './components/BestSellersSection';
 import { CategoryShopSection } from './components/CategoryShopSection';
-import { WoodComparisonSection } from './components/WoodComparisonSection';
 import { FaqSection } from './components/FaqSection';
+import { HomeCatalogSection } from './components/HomeCatalogSection';
+import { BedarfRechnerSection } from './components/BedarfRechnerSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -371,15 +371,13 @@ export default function App() {
       <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="flex-1">
-        <Hero products={allProducts} />
-        <TrustSection />
+        <Hero />
         <CategoryShopSection />
-        <BestSellersSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
+        <HomeCatalogSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
+        <BedarfRechnerSection products={allProducts} onAddToCart={handleAddToCart} />
         <ShopStepsSection />
-        <WoodComparisonSection />
         <TestimonialsSection />
         <FaqSection />
-        <PromoVideoSection promo={promoSettings} />
       </main>
 
       <Footer onOpenCart={() => setIsCartOpen(true)} />

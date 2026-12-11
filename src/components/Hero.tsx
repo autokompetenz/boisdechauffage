@@ -1,112 +1,104 @@
-import { ArrowRight, Check } from 'lucide-react';
-import { useState } from 'react';
-import { applyDiscount, formatEur, getUnitPrice, PRODUCTS } from '../data/products';
-import { Product } from '../types/shop';
+import { ArrowRight, Check, MapPin } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { getShippingQuote } from '../data/products';
 
-const HERO_IMG = 'https://images.unsplash.com/photo-1523413555809-0fb1d4da238d?auto=format&fit=crop&w=1400&q=80'; // warm wood/fire texture
+const HERO_IMG = 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1800&q=80';
 
-interface HeroProps {
-  products?: Product[];
-}
+export function Hero() {
+  const [plz, setPlz] = useState('');
+  const [checkedPlz, setCheckedPlz] = useState('');
 
-export function Hero({ products = PRODUCTS }: HeroProps) {
-  const [imageError, setImageError] = useState(false);
-  const priced = products.flatMap((p) => p.availableLengths.map((l) => getUnitPrice(p, l)));
-  const minPrice = priced.length ? Math.min(...priced) : null;
+  const quote = useMemo(() => {
+    const clean = checkedPlz.trim();
+    if (!/^\d{4,5}$/.test(clean)) return null;
+    return getShippingQuote(clean, 120);
+  }, [checkedPlz]);
 
   return (
-    <section className="bg-[#FAF8F4]">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-16">
-        <div className="order-2 lg:order-1">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#D6D0C6] bg-white px-3 py-1.5 text-xs font-semibold text-[#1F4D3A]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D86A1C]"></span>
-            Aus Herschberg • Familie & Handwerk
-          </p>
+    <section className="bg-white">
+      <div className="relative min-h-[72vh] overflow-hidden bg-[#141413]">
+        <img src={HERO_IMG} alt="Gestapeltes Brennholz im Wald" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111110]/90 via-[#111110]/68 to-[#111110]/20" />
+        <div className="relative mx-auto flex min-h-[72vh] max-w-7xl items-end px-4 py-10 sm:px-6 sm:py-14 lg:items-center lg:px-8 lg:py-16">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium tracking-[0.18em] text-white/70 uppercase">Brennholz Schneble · Herschberg</p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl [text-wrap:balance]">
+              Trockenes Brennholz. Fair geliefert. Sofort bereit.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/82 sm:text-lg">
+              Kaminholz, Pellets und Briketts – sauber konditioniert, transparent kalkuliert und zuverlässig auf Palette geliefert.
+            </p>
 
-          <h1 className="mt-5 max-w-xl text-[2.1rem] font-extrabold leading-[1.06] tracking-tight text-[#1C1C1A] sm:text-5xl [text-wrap:balance]">
-            Gutes Brennholz für echte Wärme.
-          </h1>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="/catalogue" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#B84A14] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9E3D0E]">
+                Jetzt Brennholz bestellen
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="/#bedarfsrechner" className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-white/35 bg-white/5 px-7 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10">
+                Bedarf berechnen
+              </a>
+            </div>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5C5C57] sm:text-lg">
-            Kammergetrocknet, sauber gespalten und zuverlässig zu Ihnen geliefert. Für Kamin, Ofen und gemütliche Abende.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-end gap-5">
-            {minPrice !== null ? (
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#7A7A72]">Preis ab</p>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="font-mono text-sm text-[#A8A8A0] line-through tabular-nums">{formatEur(minPrice)}</span>
-                  <span className="font-mono text-3xl font-bold text-[#1C1C1A] tabular-nums">{formatEur(applyDiscount(minPrice))}</span>
-                  <span className="text-sm text-[#5C5C57]">/ Ster</span>
+            <div className="mt-8 max-w-md rounded-xl border border-white/15 bg-white p-4 shadow-lg sm:p-5">
+              <p className="text-sm font-semibold text-[#141413]">Lieferung prüfen</p>
+              <p className="mt-1 text-xs text-[#52525B]">PLZ eingeben und Lieferzone sofort sehen.</p>
+              <div className="mt-3 flex gap-2">
+                <label className="relative block flex-1">
+                  <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
+                  <input
+                    value={plz}
+                    onChange={(e) => setPlz(e.target.value)}
+                    inputMode="numeric"
+                    placeholder="z. B. 66919"
+                    className="h-11 w-full rounded-md border border-[#E5E4E0] bg-white pl-9 pr-3 font-mono text-sm tabular-nums text-[#141413] outline-none focus:border-[#B84A14]"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setCheckedPlz(plz)}
+                  className="inline-flex h-11 items-center justify-center rounded-md bg-[#141413] px-4 text-sm font-medium text-white hover:bg-[#2A2A28]"
+                >
+                  PLZ prüfen
+                </button>
+              </div>
+              {checkedPlz && (
+                <div className="mt-3 rounded-md bg-[#F7F7F5] px-3 py-2 text-sm">
+                  {quote ? (
+                    <p className="text-[#141413]">
+                      <span className="font-medium">{quote.zone}</span>
+                      <span className="mx-2 text-[#A1A1AA]">·</span>
+                      <span className="font-mono tabular-nums">{quote.shippingEur === 0 ? 'Kostenlos' : `${quote.shippingEur.toFixed(2)} €`}</span>
+                      <span className="mx-2 text-[#A1A1AA]">·</span>
+                      <span className="text-[#52525B]">{quote.delay}</span>
+                    </p>
+                  ) : (
+                    <p className="text-[#52525B]">Bitte eine gültige PLZ eingeben.</p>
+                  )}
                 </div>
-                <p className="mt-1 text-xs text-[#7A7A72]">inkl. MwSt. • zzgl. Lieferung</p>
-              </div>
-            ) : (
-              <div className="rounded-xl border border-[#E7E2D9] bg-white px-4 py-3 shadow-sm">
-                <p className="text-sm font-semibold text-[#1C1C1A]">Neue Produkte folgen in Kürze</p>
-                <p className="mt-0.5 text-xs text-[#5C5C57]">Schreiben Sie uns – wir erstellen Ihr Angebot.</p>
-              </div>
-            )}
-            <span className="inline-flex items-center rounded-full bg-[#D86A1C]/10 px-3 py-1.5 text-xs font-bold text-[#D86A1C]">
-              -20% Winter-Aktion
-            </span>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="/catalogue"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#D86A1C] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#BE5A14]"
-            >
-              Jetzt Brennholz kaufen
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="/contact"
-              className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-[#D6D0C6] bg-white px-7 py-3 text-sm font-semibold text-[#1C1C1A] transition-colors hover:bg-[#FAF8F4]"
-            >
-              Persönliche Beratung
-            </a>
-          </div>
-
-          <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#5C5C57]">
-            {['Unter 20 % Restfeuchte', 'Lieferung mit Hebebühne', 'Sichere SEPA-Zahlung'].map((t) => (
-              <span key={t} className="inline-flex items-center gap-2">
-                <Check className="h-4 w-4 text-[#1F4D3A]" />
-                {t}
-              </span>
-            ))}
+              )}
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="relative order-1 lg:order-2">
-          <div className="aspect-[4/4.6] overflow-hidden rounded-[20px] border border-[#E7E2D9] bg-[#E7E2D9] shadow-[0_8px_30px_rgba(28,28,26,0.08)] sm:aspect-[4/3] lg:aspect-[4/4.8]">
-            {!imageError ? (
-              <img
-                src={HERO_IMG}
-                alt="Gestapeltes Kaminholz und warmes Feuer"
-                onError={() => setImageError(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-[#F3EFE8] p-8 text-center">
+      <div className="border-b border-[#E5E4E0] bg-[#F7F7F5]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {[
+            { title: '< 18 % Restfeuchte', text: 'Kammergetrocknet, sofort heizbereit.' },
+            { title: 'Palette oder Kipper', text: 'Lieferart passend zu Ihrem Bedarf.' },
+            { title: 'Staffelpreise', text: 'Mengenrabatt transparent im Shop.' },
+            { title: 'Abholung Herschberg', text: 'Nach Absprache direkt vor Ort.' },
+          ].map((item, i) => (
+            <div key={item.title} className={`px-0 py-4 sm:px-4 lg:px-6 ${i !== 0 ? 'border-t border-[#E5E4E0] sm:border-t-0 sm:border-l' : ''}`}>
+              <div className="flex items-start gap-3">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B84A14]" />
                 <div>
-                  <p className="text-2xl font-bold text-[#1C1C1A]">Brennholz Schneble GmbH</p>
-                  <p className="mt-2 text-sm text-[#5C5C57]">Qualitäts-Brennholz aus Herschberg</p>
+                  <p className="text-sm font-semibold text-[#141413]">{item.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#52525B]">{item.text}</p>
                 </div>
               </div>
-            )}
-          </div>
-          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-            <div className="rounded-xl bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#7A7A72]">Für Ihren Ofen</p>
-              <p className="text-sm font-semibold text-[#1C1C1A]">Buche • Eiche • Hainbuche</p>
             </div>
-            <div className="hidden rounded-xl bg-[#1F4D3A] px-4 py-3 text-white shadow-sm sm:block">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-white/70">Lieferung</p>
-              <p className="text-sm font-semibold">Auf Palette bis zur Einfahrt</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

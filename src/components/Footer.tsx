@@ -8,66 +8,62 @@ export function Footer({ onOpenCart }: FooterProps) {
   const phoneHref = BANK_COORDINATES.phone.startsWith('[') ? undefined : `tel:${BANK_COORDINATES.phone.replace(/\s+/g, '')}`;
 
   return (
-    <footer className="border-t border-[#E7E2D9] bg-[#1C1C1A] text-white">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="text-xl font-extrabold tracking-tight">Brennholz Schneble GmbH</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#D6D0C6]">
-              Ihr Fachbetrieb für Brennholz, Holzverkauf und Garten- & Landschaftsbau aus Herschberg.
-              Qualität, die man beim Heizen spürt.
+    <footer className="border-t border-[#E5E4E0] bg-[#F7F7F5] text-[#141413]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="font-display text-2xl font-semibold tracking-tight text-[#141413]">Brennholz Schneble</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
+              Brennholz, Holzverkauf und Garten- & Landschaftsbau aus Herschberg.
             </p>
+            <ul className="mt-4 space-y-2 text-sm text-[#52525B]">
+              <li>{BANK_COORDINATES.headquarters}</li>
+              {phoneHref ? <li><a href={phoneHref} className="hover:text-[#141413]">{BANK_COORDINATES.phone}</a></li> : null}
+              <li><a href={`mailto:${BANK_COORDINATES.email}`} className="break-all hover:text-[#141413]">{BANK_COORDINATES.email}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#141413]">Sortiment</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#52525B]">
+              <li><a href="/catalogue?category=hardwood" className="hover:text-[#141413]">Kaminholz auf Palette</a></li>
+              <li><a href="/catalogue?category=pallet" className="hover:text-[#141413]">Brennholz / Paletten</a></li>
+              <li><a href="/catalogue?category=kindling" className="hover:text-[#141413]">Anzündholz</a></li>
+              <li><a href="/contact" className="hover:text-[#141413]">Pellets & Briketts</a></li>
+              <li><button type="button" onClick={onOpenCart} className="hover:text-[#141413]">Warenkorb</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#141413]">Service</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#52525B]">
+              <li><a href="/#bedarfsrechner" className="hover:text-[#141413]">Bedarfsrechner</a></li>
+              <li><a href="/livraison" className="hover:text-[#141413]">Lieferung</a></li>
+              <li><a href="/paiement" className="hover:text-[#141413]">Zahlung</a></li>
+              <li><a href="/faq" className="hover:text-[#141413]">FAQ</a></li>
+              <li><a href="/suivi" className="hover:text-[#141413]">Bestellung verfolgen</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#141413]">Rechtliches</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#52525B]">
+              <li><a href="/mentions-legales" className="hover:text-[#141413]">Impressum</a></li>
+              <li><a href="/cgv" className="hover:text-[#141413]">AGB</a></li>
+              <li><a href="/confidentialite" className="hover:text-[#141413]">Datenschutz</a></li>
+              <li><a href="/retractation" className="hover:text-[#141413]">Widerruf</a></li>
+            </ul>
             <div className="mt-5 flex flex-wrap gap-2">
-              {['SEPA-Überweisung', 'Sichere Bestellung', 'Lieferung auf Palette'].map((b) => (
-                <span key={b} className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-[#E7E2D9]">
-                  {b}
-                </span>
+              {['SEPA', 'Vorkasse', 'Rechnung (auf Anfrage)'].map((b) => (
+                <span key={b} className="rounded border border-[#D6D0C6] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[#52525B] tabular-nums">{b}</span>
               ))}
             </div>
           </div>
-
-          <div className="lg:col-span-2">
-            <p className="text-sm font-semibold text-white">Shop</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D6D0C6]">
-              <li><a href="/catalogue" className="hover:text-white">Brennholz</a></li>
-              <li><a href="/catalogue?category=pallet" className="hover:text-white">Paletten</a></li>
-              <li><a href="/catalogue?category=kindling" className="hover:text-white">Anzündholz</a></li>
-              <li><a href="/essences" className="hover:text-white">Holzarten</a></li>
-              <li><button type="button" onClick={onOpenCart} className="hover:text-white">Warenkorb</button></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <p className="text-sm font-semibold text-white">Service & Lieferung</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D6D0C6]">
-              <li><a href="/livraison" className="hover:text-white">Lieferung & Ablauf</a></li>
-              <li><a href="/paiement" className="hover:text-white">Zahlung (SEPA)</a></li>
-              <li><a href="/faq" className="hover:text-white">FAQ</a></li>
-              <li><a href="/suivi" className="hover:text-white">Bestellung verfolgen</a></li>
-              <li><a href="/contact" className="hover:text-white">Kontakt & Angebot</a></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <p className="text-sm font-semibold text-white">Kontakt</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D6D0C6]">
-              <li>{BANK_COORDINATES.headquarters}</li>
-              {phoneHref ? <li><a href={phoneHref} className="hover:text-white">{BANK_COORDINATES.phone}</a></li> : null}
-              <li><a href={`mailto:${BANK_COORDINATES.email}`} className="break-all hover:text-white">{BANK_COORDINATES.email}</a></li>
-              <li className="pt-2 text-xs text-[#A8A8A0]">Reg.: {BANK_COORDINATES.siret}</li>
-              {BANK_COORDINATES.vatNumber.startsWith('[') ? null : <li className="text-xs text-[#A8A8A0]">USt-IdNr.: {BANK_COORDINATES.vatNumber}</li>}
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#A8A8A0]">
-            <a href="/mentions-legales" className="hover:text-white">Impressum</a>
-            <a href="/cgv" className="hover:text-white">AGB</a>
-            <a href="/confidentialite" className="hover:text-white">Datenschutz</a>
-            <a href="/retractation" className="hover:text-white">Widerruf</a>
-          </div>
-          <p className="text-xs text-[#A8A8A0]">© {new Date().getFullYear()} Brennholz Schneble GmbH</p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#E5E4E0] pt-6 text-xs text-[#71717A] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Brennholz Schneble GmbH</p>
+          <p className="font-mono tabular-nums">Herschberg · Rheinland-Pfalz · Deutschland</p>
         </div>
       </div>
     </footer>

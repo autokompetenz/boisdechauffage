@@ -249,7 +249,7 @@ export function CartDrawer({
               <button
                 type="button"
                 onClick={() => setStep('cart')}
-                aria-label="Zurück au Warenkorb"
+                aria-label="Zurück zum Warenkorb"
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E3E6E3] text-[#1A1D1A] hover:bg-[#F6F7F5]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -258,7 +258,7 @@ export function CartDrawer({
             <h2 className="text-lg font-bold tracking-tight text-[#1A1D1A]">
               {step === 'cart' && 'Ihr Warenkorb'}
               {step === 'shipping' && 'Lieferadresse'}
-              {step === 'payment' && 'Règlement pro virement IBAN'}
+              {step === 'payment' && 'Zahlung per SEPA-Überweisung'}
               {step === 'history' && 'Gespeicherte Bestellungen'}
             </h2>
           </div>
@@ -266,7 +266,7 @@ export function CartDrawer({
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Schließen le Warenkorb"
+            aria-label="Warenkorb schließen"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E3E6E3] text-[#1A1D1A] hover:bg-[#F6F7F5]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -281,9 +281,9 @@ export function CartDrawer({
                   index < activeStepIndex ? 'done' : index === activeStepIndex ? 'current' : 'upcoming';
                 return (
                   <li key={s.id} className="min-w-0">
-                    <div className={`flex items-center gap-2 rounded-lg px-2 py-2 ${status === 'current' ? 'bg-[#D96B27]/5' : ''}`}>
+                    <div className={`flex items-center gap-1.5 rounded-lg px-1.5 py-2 sm:gap-2 sm:px-2 ${status === 'current' ? 'bg-[#D96B27]/5' : ''}`}>
                       <span
-                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                        className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:h-6 sm:w-6 sm:text-[11px] ${
                           status === 'done'
                             ? 'bg-[#D96B27] text-white'
                             : status === 'current'
@@ -293,7 +293,7 @@ export function CartDrawer({
                       >
                         {status === 'done' ? '✓' : index + 1}
                       </span>
-                      <span className={`truncate text-[11px] font-semibold sm:text-xs ${status === 'upcoming' ? 'text-slate-400' : 'text-slate-800'}`}>
+                      <span className={`min-w-0 truncate text-[10px] font-semibold sm:text-xs ${status === 'upcoming' ? 'text-slate-400' : 'text-slate-800'}`}>
                         {s.label}
                       </span>
                     </div>
@@ -304,22 +304,21 @@ export function CartDrawer({
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6 sm:py-6">
           {step === 'cart' && (
             <>
               {items.length === 0 ? (
                 <div className="py-12 text-center">
                   <p className="text-lg font-bold text-[#1A1D1A]">Ihr Warenkorb est vide</p>
                   <p className="mt-2 text-sm text-[#5C6760]">
-                    Wählen Sie Brennholz oder eine Palette, um Ihre
-                    commande.
+                    Wählen Sie Brennholz oder eine Palette, um Ihre Bestellung zu starten.
                   </p>
                   <button
                     type="button"
                     onClick={handleClose}
                     className="mt-6 inline-flex min-h-[42px] items-center rounded-lg bg-[#D96B27] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25A1A]"
                   >
-                    Zum Katalog
+                    Zum Sortiment
                   </button>
                 </div>
               ) : (
@@ -327,15 +326,15 @@ export function CartDrawer({
                   <div className="rounded-lg border border-[#E3E6E3] bg-white px-4 py-3 text-xs text-[#5C6760]">
                     {remainingForFreeShipping > 0 ? (
                       <span>
-                        Ajoutez encore{' '}
+                        Noch{' '}
                         <strong className="font-mono font-semibold text-[#1A1D1A] tabular-nums">
                           {formatEur(remainingForFreeShipping)}
                         </strong>{' '}
-                        für kostenlose Palettenlieferung.
+                        hinzufügen für kostenlose Palettenlieferung.
                       </span>
                     ) : (
                       <span className="font-semibold text-[#D96B27]">
-                        Lieferung sur palette offerte appliquée à Ihre Bestellung.
+                        Palettenlieferung kostenlos für Ihre Bestellung.
                       </span>
                     )}
                   </div>

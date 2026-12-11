@@ -42,8 +42,8 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
   }, [activeCategory, sort, products, q]);
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#18181B]">
-      <div className="border-b border-[#E4E4E7] bg-white">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#1C1C1A]">
+      <div className="border-b border-[#E7E2D9] bg-white">
         <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
           <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -51,13 +51,13 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
           </a>
           <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#1E3A2F]">Online-Shop</p>
+              <p className="text-xs font-semibold tracking-wide text-[#1F4D3A]">Online-Shop</p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Brennholz & Kaminholz</h1>
               <p className="mt-2 text-sm text-slate-600">Online bestellen · Preise inkl. MwSt. · -20% Rabatt</p>
             </div>
             <div className="relative w-full max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Holzart oder Produkt suchen..." className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#1E3A2F] focus:ring-2 focus:ring-[#1E3A2F]/10" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Holzart oder Produkt suchen..." className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#1F4D3A] focus:ring-2 focus:ring-[#1F4D3A]/10" />
             </div>
           </div>
         </div>
@@ -68,7 +68,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
           <aside className="lg:col-span-3">
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:sticky lg:top-24">
               <button type="button" onClick={() => setShowFilters((v) => !v)} className="flex w-full items-center justify-between gap-2 text-sm font-bold text-slate-900 lg:cursor-default">
-                <span className="flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-[#1E3A2F]" />Filter</span>
+                <span className="flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-[#1F4D3A]" />Filter</span>
                 <span className="text-xs font-medium text-slate-500 lg:hidden">{showFilters ? 'Ausblenden' : 'Anzeigen'}</span>
               </button>
               <div className={`${showFilters ? 'mt-5 block' : 'hidden'} lg:mt-5 lg:block`}>
@@ -77,7 +77,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Kategorie</p>
                 <div className="mt-2 space-y-1.5">
                   {CATEGORIES.map((c) => (
-                    <button key={c.id} type="button" onClick={() => setActiveCategory(c.id)} className={`flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm ${activeCategory === c.id ? 'bg-[#1E3A2F]/10 font-semibold text-[#1E3A2F]' : 'text-slate-700 hover:bg-slate-50'}`}>
+                    <button key={c.id} type="button" onClick={() => setActiveCategory(c.id)} className={`flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm ${activeCategory === c.id ? 'bg-[#1F4D3A]/10 font-semibold text-[#1F4D3A]' : 'text-slate-700 hover:bg-slate-50'}`}>
                       <span>{c.label}</span>
                       <span className="text-xs text-slate-400">{c.id === 'all' ? products.length : products.filter((p) => p.category === c.id).length}</span>
                     </button>
@@ -142,7 +142,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                         <p className="font-semibold text-slate-900">{row.species}</p>
                         <p className="text-xs italic text-slate-500">{row.botanicalName}</p>
                       </div>
-                      <span className="rounded bg-[#1E3A2F]/10 px-2 py-1 font-mono text-xs font-semibold text-[#1E3A2F]">{row.group}</span>
+                      <span className="rounded bg-[#1F4D3A]/10 px-2 py-1 font-mono text-xs font-semibold text-[#1F4D3A]">{row.group}</span>
                     </div>
                     <p className="mt-2 text-sm text-slate-700">{row.bestUse}</p>
                     <p className="mt-1 text-xs text-slate-500">{row.calorific}</p>
@@ -151,12 +151,12 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                         {row.pricePerStereEur !== null ? (
                           <div className="flex items-baseline gap-2">
                             <span className="font-mono text-xs text-slate-400 line-through">{formatEur(row.pricePerStereEur)}</span>
-                            <span className="font-mono text-base font-bold text-[#C85A17]">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
+                            <span className="font-mono text-base font-bold text-[#D86A1C]">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
                           </div>
                         ) : <span className="text-sm text-slate-400">Auf Anfrage</span>}
                       </div>
                       {row.pricePerStereEur !== null ? (
-                        <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[40px] items-center rounded-lg bg-[#1E3A2F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#162D24]">In den Warenkorb</button>
+                        <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[40px] items-center rounded-lg bg-[#1F4D3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#183D2E]">In den Warenkorb</button>
                       ) : null}
                     </div>
                   </div>
@@ -179,20 +179,20 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                     {EUROPEAN_SPECIES.map((row) => (
                       <tr key={row.id} className="hover:bg-slate-50/70">
                         <td className="px-5 py-3.5"><span className="block font-semibold text-slate-900">{row.species}</span><span className="block text-xs italic text-slate-500">{row.botanicalName}</span></td>
-                        <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#1E3A2F]">{row.group}</td>
+                        <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#1F4D3A]">{row.group}</td>
                         <td className="px-5 py-3.5 font-mono tabular-nums">{row.calorific}</td>
                         <td className="px-5 py-3.5 text-slate-700">{row.bestUse}</td>
                         <td className="px-5 py-3.5 text-right">
                           {row.pricePerStereEur !== null ? (
                             <div className="leading-tight">
                               <span className="block font-mono text-xs text-slate-400 line-through tabular-nums">{formatEur(row.pricePerStereEur)}</span>
-                              <span className="block font-mono font-semibold text-[#C85A17] tabular-nums">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
+                              <span className="block font-mono font-semibold text-[#D86A1C] tabular-nums">{formatEur(applyDiscount(row.pricePerStereEur))}</span>
                             </div>
                           ) : '—'}
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           {row.pricePerStereEur !== null ? (
-                            <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[36px] items-center rounded-md bg-[#1E3A2F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#162D24]">In den Warenkorb</button>
+                            <button type="button" onClick={() => onAddEuropeanSpecies(row)} className="inline-flex min-h-[36px] items-center rounded-md bg-[#1F4D3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#183D2E]">In den Warenkorb</button>
                           ) : <span className="text-xs text-slate-400">Auf Anfrage</span>}
                         </td>
                       </tr>

@@ -66,17 +66,17 @@ export function PromoVideoSection({ promo }: { promo?: PromoSettings }) {
   return (
     <>
       {/* Petit déclencheur discret */}
-      <div className="border-y border-[#E4E4E7] bg-white">
+      <div className="border-y border-[#E7E2D9] bg-white">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <p className="text-sm text-[#52525B]">
-            <span className="font-semibold text-[#18181B]">{promo!.title || 'Unser Holz in Aktion'}</span>
+          <p className="text-sm text-[#5C5C57]">
+            <span className="font-semibold text-[#1C1C1A]">{promo!.title || 'Unser Holz in Aktion'}</span>
           </p>
           <button
             type="button"
             onClick={reopen}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-4 py-2 text-sm font-semibold text-[#18181B] hover:bg-[#F8F7F4]"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#D6D0C6] bg-white px-4 py-2 text-sm font-semibold text-[#1C1C1A] hover:bg-[#FAF8F4]"
           >
-            <Play className="h-4 w-4 text-[#1E3A2F]" aria-hidden="true" />
+            <Play className="h-4 w-4 text-[#1F4D3A]" aria-hidden="true" />
             Video ansehen
           </button>
         </div>

@@ -20,7 +20,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md">
-      <div className="bg-[#1E3A2F] text-white">
+      <div className="bg-[#1F4D3A] text-white">
         <div className="mx-auto flex max-w-[1280px] items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-[11px] font-medium tracking-wide sm:px-6 lg:px-8">
           <span>Lieferung auf Palette mit Hebebühne</span>
           <span className="hidden text-white/35 sm:inline">•</span>
@@ -30,42 +30,42 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
         </div>
       </div>
 
-      <div className="border-b border-[#E4E4E7]">
+      <div className="border-b border-[#E7E2D9]">
         <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#18181B] lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E7E2D9] bg-white text-[#1C1C1A] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
           <a href="/" className="min-w-0 shrink-0 lg:mr-4">
-            <span className="block text-lg font-extrabold tracking-tight text-[#18181B] sm:text-xl">Brennholz Schneble</span>
-            <span className="hidden text-[11px] font-medium tracking-wide text-[#52525B] sm:block">Kaminholz • Pellets • Briketts</span>
+            <span className="block text-lg font-extrabold tracking-tight text-[#1C1C1A] sm:text-xl">Brennholz Schneble</span>
+            <span className="hidden text-[11px] font-medium tracking-wide text-[#5C5C57] sm:block">Kaminholz • Pellets • Briketts</span>
           </a>
 
           <form action="/catalogue" method="get" className="hidden flex-1 md:block lg:max-w-xl lg:mx-auto">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A7A72]" />
               <input
                 name="q"
                 placeholder="Produkt suchen (z. B. Buche, 33 cm)..."
-                className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F7F4] pl-10 pr-4 text-sm text-[#18181B] placeholder:text-[#71717A] outline-none transition-colors focus:border-[#1E3A2F] focus:bg-white"
+                className="h-11 w-full rounded-lg border border-[#E7E2D9] bg-[#FAF8F4] pl-10 pr-4 text-sm text-[#1C1C1A] placeholder:text-[#7A7A72] outline-none transition-colors focus:border-[#1F4D3A] focus:bg-white"
               />
             </div>
           </form>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <a href="/suivi" className="hidden h-11 w-11 items-center justify-center rounded-lg text-[#52525B] hover:bg-[#F8F7F4] hover:text-[#18181B] sm:inline-flex" aria-label="Bestellung verfolgen">
+            <a href="/suivi" className="hidden h-11 w-11 items-center justify-center rounded-lg text-[#5C5C57] hover:bg-[#FAF8F4] hover:text-[#1C1C1A] sm:inline-flex" aria-label="Bestellung verfolgen">
               <User className="h-5 w-5" />
             </a>
             <button
               type="button"
               onClick={onOpenCart}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1E3A2F] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#162D24] sm:px-4"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1F4D3A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#183D2E] sm:px-4"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">Warenkorb</span>
@@ -76,31 +76,31 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           </div>
         </div>
 
-        <div className="border-t border-[#E4E4E7] px-4 py-2 md:hidden sm:px-6">
+        <div className="border-t border-[#E7E2D9] px-4 py-2 md:hidden sm:px-6">
           <form action="/catalogue" method="get">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A7A72]" />
               <input
                 name="q"
                 placeholder="Produkt suchen..."
-                className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F7F4] pl-10 pr-4 text-sm outline-none focus:border-[#1E3A2F] focus:bg-white"
+                className="h-11 w-full rounded-lg border border-[#E7E2D9] bg-[#FAF8F4] pl-10 pr-4 text-sm outline-none focus:border-[#1F4D3A] focus:bg-white"
               />
             </div>
           </form>
         </div>
 
-        <nav aria-label="Hauptnavigation" className="hidden border-t border-[#E4E4E7] lg:block">
+        <nav aria-label="Hauptnavigation" className="hidden border-t border-[#E7E2D9] lg:block">
           <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-4 sm:px-6 lg:px-8">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href + link.label}
                 href={link.href}
-                className="inline-flex min-h-[44px] items-center border-b-2 border-transparent text-sm font-medium text-[#52525B] transition-colors hover:border-[#1E3A2F] hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center border-b-2 border-transparent text-sm font-medium text-[#5C5C57] transition-colors hover:border-[#1F4D3A] hover:text-[#1C1C1A]"
               >
                 {link.label}
               </a>
             ))}
-            <a href="/suivi" className="ml-auto inline-flex min-h-[44px] items-center text-sm font-medium text-[#52525B] hover:text-[#18181B]">
+            <a href="/suivi" className="ml-auto inline-flex min-h-[44px] items-center text-sm font-medium text-[#5C5C57] hover:text-[#1C1C1A]">
               Bestellung verfolgen
             </a>
           </div>
@@ -108,24 +108,24 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       </div>
 
       {mobileMenuOpen && (
-        <nav aria-label="Mobile Navigation" className="border-b border-[#E4E4E7] bg-white px-4 py-3 lg:hidden">
+        <nav aria-label="Mobile Navigation" className="border-b border-[#E7E2D9] bg-white px-4 py-3 lg:hidden">
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href + link.label}>
                 <a
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[44px] items-center border-b border-[#F4F4F5] text-sm font-medium text-[#18181B]"
+                  className="flex min-h-[44px] items-center border-b border-[#F4F4F5] text-sm font-medium text-[#1C1C1A]"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="/suivi" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] items-center border-b border-[#F4F4F5] text-sm font-medium text-[#18181B]">Bestellung verfolgen</a>
+              <a href="/suivi" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] items-center border-b border-[#F4F4F5] text-sm font-medium text-[#1C1C1A]">Bestellung verfolgen</a>
             </li>
             <li>
-              <a href="/faq" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] items-center text-sm font-medium text-[#18181B]">FAQ</a>
+              <a href="/faq" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] items-center text-sm font-medium text-[#1C1C1A]">FAQ</a>
             </li>
           </ul>
         </nav>

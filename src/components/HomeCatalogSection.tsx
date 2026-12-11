@@ -36,28 +36,39 @@ export function HomeCatalogSection({ products, onAddToCart, onSelectProduct }: P
   const otherProducts = filtered.filter((p) => p.category === 'kindling' || p.category === 'accessories');
   const hasAny = filtered.length > 0;
 
-  const Section = ({ title, subtitle, items }: { title: string; subtitle: string; items: Product[] }) => (
+  const Section = ({ title, subtitle, items, limit = 3, categoryLink }: { title: string; subtitle: string; items: Product[]; limit?: number; categoryLink: string }) => {
+    const shown = items.slice(0, limit);
+    return (
     <div className="mt-10">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h3 className="font-display text-2xl font-semibold tracking-tight text-[#1A1D1A]">{title}</h3>
           <p className="mt-1 text-sm text-[#5C6760]">{subtitle}</p>
         </div>
-        <p className="font-mono text-xs text-[#6B756D] tabular-nums">{items.length} Produkt{items.length === 1 ? '' : 'e'}</p>
+        <a href={categoryLink} className="text-sm font-semibold text-[#215732] hover:text-[#1A4728]">Alle ansehen →</a>
       </div>
       {items.length === 0 ? (
         <div className="mt-4 rounded-xl border border-dashed border-[#D7DDD8] bg-[#F6F7F5] px-5 py-8 text-sm text-[#5C6760]">
           Aktuell keine Produkte in dieser Kategorie. Neue Produkte erscheinen hier automatisch.
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {items.map((p) => (
-            <ProductCard key={p.id} product={p} onAddToCart={onAddToCart} onSelectProduct={onSelectProduct} layout="vertical" priceMode={mode} />
-          ))}
-        </div>
+        <>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            {shown.map((p) => (
+              <ProductCard key={p.id} product={p} onAddToCart={onAddToCart} onSelectProduct={onSelectProduct} layout="vertical" priceMode={mode} />
+            ))}
+          </div>
+          {items.length > shown.length && (
+            <div className="mt-5">
+              <a href={categoryLink} className="inline-flex min-h-[44px] items-center rounded-md border border-[#D7DDD8] bg-white px-5 py-2.5 text-sm font-semibold text-[#215732] transition-colors hover:bg-[#F6F7F5]">
+                Weitere Produkte anzeigen ({items.length - shown.length})
+              </a>
+            </div>
+          )}
+        </>
       )}
     </div>
-  );
+  ); };
 
   const lowest = useMemo(() => {
     if (!products.length) return null;
@@ -114,16 +125,22 @@ export function HomeCatalogSection({ products, onAddToCart, onSelectProduct }: P
               title="Kaminholz & Brennholz"
               subtitle="Paletten und lose Ware – bereit für Lieferung oder Abholung."
               items={paletteProducts}
+              limit={3}
+              categoryLink="/catalogue?category=hardwood"
             />
             <Section
               title="Pellets & Briketts"
               subtitle="Kompakte Brennstoffe für Ofen und Heizung."
               items={pelletsProducts}
+              limit={3}
+              categoryLink="/catalogue?category=pellets"
             />
             <Section
               title="Anzündholz, Zubehör & weitere Sortimente"
               subtitle="Praktische Ergänzungen rund ums Heizen."
               items={otherProducts}
+              limit={3}
+              categoryLink="/catalogue?category=accessories"
             />
           </>
         )}

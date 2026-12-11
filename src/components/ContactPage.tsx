@@ -22,7 +22,7 @@ export function ContactPage() {
         </a>
         <p className="mt-5 text-xs font-semibold tracking-wide text-[#215732]">Kontakt</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Kontakt & Angebot</h1>
-        <p className="mt-3 max-w-2xl text-sm text-slate-600">Une question sur une essence, un accès livraison ou une commande en volume ? Écrivez-nous.</p>
+        <p className="mt-3 max-w-2xl text-sm text-slate-600">Frage zu Holzart, Lieferzugang oder größerer Menge? Schreiben Sie uns.</p>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-5">
           <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-2">
@@ -41,7 +41,7 @@ export function ContactPage() {
                 {phoneHref ? <div><dt className="font-semibold text-slate-900">Telefon</dt><dd><a className="text-[#215732] underline" href={phoneHref}>{BANK_COORDINATES.phone}</a></dd></div> : null}
               </div>
             </dl>
-            <p className="mt-6 text-xs text-slate-500">Pour une commande pro/B2B ou un volume important, précisez la commune, l’accès camion/hayon et le volume souhaité.</p>
+            <p className="mt-6 text-xs text-slate-500">Für B2B- oder größere Mengenanfragen bitte Ort, LKW-/Hebebühnenzugang und gewünschte Menge angeben.</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-3">

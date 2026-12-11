@@ -10,8 +10,8 @@ export function PromoBannerSection() {
           </div>
           <div>
             <p className="text-sm font-semibold text-emerald-100">Offre limitée</p>
-            <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">-20% sur tout le bois de chauffage</h2>
-            <p className="mt-1 text-sm text-emerald-50/90">Prix barrés affichés sur la boutique. Bestellung en ligne, paiement pro virement SEPA.</p>
+            <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">-20% auf das gesamte Brennholz</h2>
+            <p className="mt-1 text-sm text-emerald-50/90">Durchgestrichene Preise im Shop angezeigt. Online bestellen, Zahlung per SEPA-Überweisung.</p>
           </div>
         </div>
         <a href="/catalogue" className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#215732] hover:bg-emerald-50">

@@ -7,7 +7,7 @@ const STATUS_LABELS: Record<string, string> = {
   EN_ATTENTE_VIREMENT: 'En attente de virement',
   VIREMENT_RECU: 'Virement reçu',
   PREPAREE: 'Bestellung préparée',
-  EXPEDIEE: 'Expédiée / en livraison',
+  EXPEDIEE: 'Versandt / in Zustellung',
   LIVREE: 'Livrée',
   ANNULEE: 'Annulée',
 };
@@ -54,7 +54,7 @@ export function OrderTrackingPage() {
           <p className="mt-5 text-xs font-semibold tracking-wide text-[#215732]">Bestellung verfolgen</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Meine Bestellung verfolgen</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-            Saisissez Ihre référence de commande (ex. <span className="font-mono">BS-2026-1234</span>) et l’adresse email utilisée lors de l’achat.
+            Geben Sie Ihre Bestellreferenz (z. B. <span className="font-mono">BS-2026-1234</span>) und die beim Kauf verwendete E-Mail-Adresse ein.
           </p>
         </div>
       </header>
@@ -63,7 +63,7 @@ export function OrderTrackingPage() {
         <form onSubmit={onSubmit} className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Referenz de commande</span>
+              <span className="block text-xs font-semibold text-slate-700">Bestellreferenz</span>
               <input value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 font-mono text-sm" placeholder="BS-2026-1234" />
             </label>
             <label className="block">
@@ -109,7 +109,7 @@ export function OrderTrackingPage() {
                   })}
                 </ol>
               ) : (
-                <div className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Cette commande a été annulée.</div>
+                <div className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Diese Bestellung wurde storniert.</div>
               )}
             </section>
 
@@ -117,15 +117,15 @@ export function OrderTrackingPage() {
               <h2 className="text-base font-bold text-slate-900">Details</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Livraison</p>
+                  <p className="text-xs font-semibold text-slate-500">Lieferung</p>
                   <p className="mt-1 text-slate-700">{order.customer.fullName}<br />{order.customer.address}<br />{order.customer.postalCode} {order.customer.city}</p>
                   {order.deliveryZone && <p className="mt-2 text-xs text-slate-500">Zone : {order.deliveryZone}{order.deliveryDelay ? ` · ${order.deliveryDelay}` : ''}</p>}
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Paiement</p>
+                  <p className="text-xs font-semibold text-slate-500">Zahlung</p>
                   <p className="mt-1 text-slate-700">Banküberweisung SEPA</p>
                   <p className="mt-2 font-mono text-lg font-bold text-slate-900 tabular-nums">{formatEur(order.totalEur)}</p>
-                  <p className="text-xs text-slate-500">Zwischensumme {formatEur(order.subtotalEur)} · Livraison {order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}</p>
+                  <p className="text-xs text-slate-500">Zwischensumme {formatEur(order.subtotalEur)} · Lieferung {order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}</p>
                 </div>
               </div>
 

@@ -100,7 +100,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
               <div className="mt-5 rounded-lg bg-white p-3 text-xs text-[#5C6760]">
                 <p className="font-semibold text-[#1A1D1A]">Avantages boutique</p>
                 <ul className="mt-2 space-y-1.5">
-                  <li>• Prix inkl. MwSt. affichés</li>
+                  <li>• Preise inkl. MwSt. angezeigt</li>
                   <li>• Remise -{DISCOUNT_PERCENT}% appliquée</li>
                   <li>• Zahlung per SEPA-Überweisung</li>
                   <li>• Lieferung auf Palette</li>

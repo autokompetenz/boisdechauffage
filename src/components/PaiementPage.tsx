@@ -1,11 +1,11 @@
 import { ArrowLeft } from 'lucide-react';
 import { PaymentSection } from './PaymentSection';
 
-interface PaiementPageProps {
+interface ZahlungPageProps {
   onOpenCart: () => void;
 }
 
-export function PaiementPage({ onOpenCart }: PaiementPageProps) {
+export function ZahlungPage({ onOpenCart }: ZahlungPageProps) {
   return (
     <div className="bg-slate-50/70 min-h-screen">
       <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 lg:px-8">

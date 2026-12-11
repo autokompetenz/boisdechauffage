@@ -26,7 +26,7 @@ const CONSUMPTION_MATRIX: Record<SurfaceTier, Record<HeatingRole, number>> = {
 };
 
 const GROUP_FILTERS: { id: GroupFilter; label: string }[] = [
-  { id: 'ALL', label: 'Toutes les essences (9)' },
+  { id: 'ALL', label: 'Alle Holzarten (9)' },
   { id: 'G1', label: 'Feuillus durs · G1' },
   { id: 'G2', label: 'Feuillus tendres · G2' },
   { id: 'G3', label: 'Résineux alpins · G3' },
@@ -73,10 +73,10 @@ export function EssencesSection({
                 02. Essences de bois de chauffage en Europe
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-                Comparatif &amp; commande des essences européennes
+                Vergleich & Auswahl europäischer Holzarten
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-                De la Scandinavie au bassin méditerranéen, chaque essence est classée selon les
+                Von Skandinavien bis zum Mittelmeerraum – jede Holzart ist nach
                 groupes normatifs européens (G1 feuillus durs, G2 feuillus tendres, G3 résineux) en
                 fonction de sa densité et de son pouvoir calorifique.
               </p>
@@ -84,7 +84,7 @@ export function EssencesSection({
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5">
               <p className="text-xs font-semibold text-slate-700">
-                Estimer Ihre besoin pour l’hiver
+                Ihren Bedarf für den Winter schätzen
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-white p-1">
@@ -164,7 +164,7 @@ export function EssencesSection({
           <div className="mt-8">
             <div
               role="tablist"
-              aria-label="Filtrer les essences européennes pro groupe"
+              aria-label="Europäische Holzarten nach Gruppe filtern"
               className="flex w-full min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:inline-flex sm:w-auto sm:flex-wrap sm:overflow-visible"
             >
               {GROUP_FILTERS.map((filter) => (
@@ -186,7 +186,7 @@ export function EssencesSection({
             </div>
           </div>
 
-          {/* Vue mobile en fiches empilées (sans défilement horizontal) */}
+          {/* Mobile Ansicht als Karten (ohne horizontales Scrollen) */}
           <div className="mt-5 space-y-3 md:hidden">
             {visibleSpecies.map((row) => (
               <article

@@ -10,9 +10,9 @@ import { EssencesPage } from './components/EssencesPage';
 import { FaqPage } from './components/FaqPage';
 import { ContactPage } from './components/ContactPage';
 import { CgvPage, ConfidentialitePage, MentionsLegalesPage, RetractionPage } from './components/LegalPages';
-import { LivraisonPage } from './components/LivraisonPage';
+import { LieferungPage } from './components/LivraisonPage';
 import { OrderTrackingPage } from './components/OrderTrackingPage';
-import { PaiementPage } from './components/PaiementPage';
+import { ZahlungPage } from './components/PaiementPage';
 import { ProductModal } from './components/ProductModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
@@ -220,7 +220,7 @@ export default function App() {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data?.order) {
-      throw new Error(data?.error || 'Impossible de créer la commande. Veuillez réessayer.');
+      throw new Error(data?.error || 'Bestellung konnte nicht erstellt werden. Bitte erneut versuchen.');
     }
 
     const newOrder = data.order as OrderRecord;
@@ -277,7 +277,7 @@ export default function App() {
       <div className="flex min-h-screen flex-col bg-white text-slate-900">
         <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
         <main className="flex-1">
-          <LivraisonPage onOpenCart={() => setIsCartOpen(true)} />
+          <LieferungPage onOpenCart={() => setIsCartOpen(true)} />
         </main>
         <Footer onOpenCart={() => setIsCartOpen(true)} />
         <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />
@@ -290,7 +290,7 @@ export default function App() {
       <div className="flex min-h-screen flex-col bg-white text-slate-900">
         <Navbar cartCount={totalItemCount} onOpenCart={() => setIsCartOpen(true)} />
         <main className="flex-1">
-          <PaiementPage onOpenCart={() => setIsCartOpen(true)} />
+          <ZahlungPage onOpenCart={() => setIsCartOpen(true)} />
         </main>
         <Footer onOpenCart={() => setIsCartOpen(true)} />
         <CartDrawer isOpen={isCartOpen} items={cartItems} savedOrders={savedOrders} onClose={() => setIsCartOpen(false)} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onCreateOrder={handleCreateOrder} paymentSettings={paymentSettings} />

@@ -113,7 +113,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
       valid: true,
       zone: 'Zone locale / Est (à confirmer selon adresse)',
       delay: '24 à 48h ouvrées',
-      note: 'Livraison directe pro nos camions équipés de transpalette tout-terrain.',
+      note: 'Lieferung directe pro nos camions équipés de transpalette tout-terrain.',
       shippingEur: 29,
       isFreeShipping: false,
     };
@@ -137,7 +137,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
       valid: true,
       zone: 'Corse (Acheminement maritime)',
       delay: '5 à 7 jours ouvrés',
-      note: 'Livraison portuaire ou domicile sur rendez-vous.',
+      note: 'Lieferung portuaire ou domicile sur rendez-vous.',
       shippingEur: 89,
       isFreeShipping: false,
     };

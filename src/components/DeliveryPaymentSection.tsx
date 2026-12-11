@@ -36,14 +36,14 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
               03. Logistique palettisée
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-              Lieferung auf Palette avec hayon
+              Palettenlieferung mit Hebebühne
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Lieferung auf Palette, frais calculés selon Ihre code postal, offerte dès{' '}
+              Palettenlieferung, Kosten je nach Postleitzahl, kostenlos ab{' '}
               <span className="font-mono font-semibold text-[#215732] tabular-nums">
                 {formatEur(FREE_SHIPPING_THRESHOLD_EUR)}
               </span>{' '}
-              d’achat. Dépose au transpalette devant Ihre garage ou abri (selon accès).
+              Bestellwert. Ablage per Hubwagen vor Garage oder Unterstand (je nach Zugang).
             </p>
 
             <form onSubmit={handleEstimateSubmit} className="mt-6">
@@ -51,7 +51,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                 htmlFor="postal-estimator"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Vérifier le délai selon Ihre code postal
+                Lieferzeit per Postleitzahl prüfen
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input
@@ -119,8 +119,8 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Par sécurité et afin d’associer chaque règlement à un numéro de dossier unique,
-                  nos coordonnées bancaires (IBAN et BIC) vous sont communiquées directement après
-                  le lancement de Ihre commande.
+                  unsere Bankverbindung (IBAN und BIC) erhalten Sie direkt nach
+                  dem Abschluss Ihrer Bestellung.
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       Choisissez Ihre essence et Ihre longueur de coupe (25, 33 ou 50 cm), puis
-                      renseignez Ihre adresse de livraison.
+                      geben Sie Ihre Lieferadresse ein.
                     </p>
                   </div>
                 </li>
@@ -144,8 +144,8 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                       Obtenez immédiatement l’IBAN, le BIC et Ihre référence
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      Dès que vous lancez la commande, l’écran de confirmation affiche notre IBAN
-                      et notre BIC officiels avec boutons de copie et récapitulatif téléchargeable.
+                      Sobald Sie die Bestellung auslösen, zeigt die Bestätigungsseite unsere IBAN
+                      und BIC mit Kopierfunktion und herunterladbarer Zusammenfassung an.
                     </p>
                   </div>
                 </li>
@@ -157,7 +157,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       {BANK_COORDINATES.processingDelay} Ihr Holz wird nach
-                      création de Ihre commande.
+                      Erstellung Ihrer Bestellung.
                     </p>
                   </div>
                 </li>

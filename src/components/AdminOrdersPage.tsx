@@ -13,7 +13,7 @@ const EMPTY_PAYMENT: PaymentSettings = {
 
 const EMPTY_PROMO: PromoSettings = {
   enabled: true,
-  title: 'Découvrez notre bois en vidéo',
+  title: 'Entdecken Sie unser Holz im Video',
   text: 'Entdecken Sie unsere Produktion, Lagerung und Palettenqualität.',
   videoUrl: '/video-promo.mp4',
   posterUrl: '',

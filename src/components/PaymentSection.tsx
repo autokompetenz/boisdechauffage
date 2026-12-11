@@ -20,8 +20,8 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Par sécurité et afin d’associer chaque règlement à un numéro de dossier unique,
-                  nos coordonnées bancaires (IBAN et BIC) vous sont communiquées directement après
-                  le lancement de Ihre commande.
+                  unsere Bankverbindung (IBAN und BIC) erhalten Sie direkt nach
+                  dem Abschluss Ihrer Bestellung.
                 </p>
               </div>
 
@@ -34,7 +34,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       Choisissez Ihre essence et Ihre longueur de coupe (25, 33 ou 50 cm), puis
-                      renseignez Ihre adresse de livraison.
+                      geben Sie Ihre Lieferadresse ein.
                     </p>
                   </div>
                 </li>
@@ -45,8 +45,8 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                       Obtenez immédiatement l’IBAN, le BIC et Ihre référence
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      Dès que vous lancez la commande, l’écran de confirmation affiche notre IBAN
-                      et notre BIC officiels avec boutons de copie et récapitulatif téléchargeable.
+                      Sobald Sie die Bestellung auslösen, zeigt die Bestätigungsseite unsere IBAN
+                      und BIC mit Kopierfunktion und herunterladbarer Zusammenfassung an.
                     </p>
                   </div>
                 </li>
@@ -58,7 +58,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       {BANK_COORDINATES.processingDelay} Ihr Holz wird nach
-                      création de Ihre commande.
+                      Erstellung Ihrer Bestellung.
                     </p>
                   </div>
                 </li>

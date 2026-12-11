@@ -1,11 +1,11 @@
 import { ArrowLeft } from 'lucide-react';
 import { DeliveryPaymentSection } from './DeliveryPaymentSection';
 
-interface LivraisonPageProps {
+interface LieferungPageProps {
   onOpenCart: () => void;
 }
 
-export function LivraisonPage({ onOpenCart }: LivraisonPageProps) {
+export function LieferungPage({ onOpenCart }: LieferungPageProps) {
   return (
     <div className="bg-white">
       <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">

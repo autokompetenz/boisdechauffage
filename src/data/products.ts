@@ -112,7 +112,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
     return {
       valid: true,
       zone: 'Zone locale / Est (à confirmer selon adresse)',
-      delay: '24 à 48h ouvrées',
+      delay: '24 bis 48 Werktage',
       note: 'Lieferung directe pro nos camions équipés de transpalette tout-terrain.',
       shippingEur: 29,
       isFreeShipping: false,
@@ -126,7 +126,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
     return {
       valid: true,
       zone: 'Deutschland / Allemagne (axe Est, selon accessibilité)',
-      delay: '48 à 72h ouvrées',
+      delay: '48 bis 72 Werktage',
       note: 'Prise de rendez-vous pro SMS la veille avec créneau de 2 heures.',
       shippingEur: 39,
       isFreeShipping: false,
@@ -135,8 +135,8 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   if (dept === '20') {
     return {
       valid: true,
-      zone: 'Corse (Acheminement maritime)',
-      delay: '5 à 7 jours ouvrés',
+      zone: 'Sonderzone (Zustellung nach Absprache)',
+      delay: '5 bis 7 Werktage',
       note: 'Lieferung portuaire ou domicile sur rendez-vous.',
       shippingEur: 89,
       isFreeShipping: false,
@@ -145,7 +145,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   return {
     valid: true,
     zone: `Zone ${dept} (livraison à confirmer)`,
-    delay: '72 à 96h ouvrées',
+    delay: '72 bis 96 Werktage',
     note: 'Lieferung auf Palette pro transporteur spécialisé avec hayon élévateur.',
     shippingEur: 59,
     isFreeShipping: false,

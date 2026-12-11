@@ -12,13 +12,13 @@ async function sendOrderConfirmation(order, bankOverride){
     beneficiary: bankOverride?.beneficiary || 'Brennholz Schneble GmbH',
     iban: bankOverride?.iban || process.env.BANK_IBAN || 'DE__ ____ ____ ____ ____ __',
     bic: bankOverride?.bic || process.env.BANK_BIC || '___________',
-    bankName: bankOverride?.bankName || process.env.BANK_NAME || '[Nom de la banque]',
+    bankName: bankOverride?.bankName || process.env.BANK_NAME || '[Bankname fehlt]',
   };
   const transporter = nodemailer.createTransport({ host, port: Number(process.env.SMTP_PORT||465), secure: String(process.env.SMTP_PORT||'465')==='465', auth:{user, pass} });
   const from = process.env.MAIL_FROM || `Brennholz Schneble GmbH <${user}>`;
   const itemsText = order.items.map(it=>`- ${it.name} (${it.length}) x${it.quantity} — ${formatEur(it.unitPriceEur*it.quantity)}`).join('\n');
-  const text = `Bonjour ${order.customer.fullName},\n\nNous avons bien reçu votre commande ${order.reference}.\n\nRécapitulatif :\n${itemsText}\n\nSous-total : ${formatEur(order.subtotalEur)}\nLivraison : ${order.shippingEur===0?'Offerte':formatEur(order.shippingEur)}\nTotal à régler : ${formatEur(order.totalEur)}\n\nVirement bancaire (SEPA) :\nBénéficiaire : ${bank.beneficiary}\nIBAN : ${bank.iban}\nBIC : ${bank.bic}\nBanque : ${bank.bankName}\nRéférence de virement (obligatoire) : ${order.reference}\nMontant : ${formatEur(order.totalEur)}\n\nAdresse de livraison :\n${order.customer.fullName}\n${order.customer.address}\n${order.customer.postalCode} ${order.customer.city}\n\nVotre commande sera préparée après réception du virement.\n\nCordialement,\nBrennholz Schneble GmbH\nkontakt@brennholz-schneblegmbh.com`;
-  await transporter.sendMail({ from, to: order.customer.email, subject: `Confirmation de commande ${order.reference} - Brennholz Schneble GmbH`, text });
+  const text = `Guten Tag ${order.customer.fullName},\n\nwir haben Ihre Bestellung ${order.reference} erhalten.\n\nBestellübersicht:\n${itemsText}\n\nZwischensumme: ${formatEur(order.subtotalEur)}\nLieferung: ${order.shippingEur===0?'Kostenlos':formatEur(order.shippingEur)}\nGesamtbetrag: ${formatEur(order.totalEur)}\n\nSEPA-Überweisung:\nKontoinhaber: ${bank.beneficiary}\nIBAN: ${bank.iban}\nBIC: ${bank.bic}\nBank: ${bank.bankName}\nVerwendungszweck (Pflicht): ${order.reference}\nBetrag: ${formatEur(order.totalEur)}\n\nLieferadresse:\n${order.customer.fullName}\n${order.customer.address}\n${order.customer.postalCode} ${order.customer.city}\n\nIhre Bestellung wird nach Zahlungseingang vorbereitet.\n\nBestellung verfolgen: ${(process.env.SITE_URL || 'https://brennholz-schneblegmbh.com').replace(/\/$/,'')}/suivi\n\nMit freundlichen Grüßen\nBrennholz Schneble GmbH\nkontakt@brennholz-schneblegmbh.com`;
+  await transporter.sendMail({ from, to: order.customer.email, subject: `Bestellbestätigung ${order.reference} - Brennholz Schneble GmbH`, text });
 }
 
 const app = express();
@@ -67,10 +67,10 @@ function shippingForPostal(postalCode) {
   const cleaned = String(postalCode || '').replace(/\s+/g, '');
   if (!/^\d{5}$/.test(cleaned)) return { valid: false, zone: '', delay: '', shippingEur: 39 };
   const dept = cleaned.slice(0, 2);
-  if (['21', '71', '58', '89', '25', '39', '70', '90'].includes(dept)) return { valid: true, zone: 'Bourgogne-Franche-Comté (Départements proches)', delay: '24 à 48h ouvrées', shippingEur: 29 };
-  if (['75', '77', '78', '91', '92', '93', '94', '95', '69', '01', '42', '38', '67', '68', '45', '10', '51'].includes(dept)) return { valid: true, zone: 'Axe Est / Île-de-France / Rhône-Alpes', delay: '48 à 72h ouvrées', shippingEur: 39 };
-  if (dept === '20') return { valid: true, zone: 'Corse (Acheminement maritime)', delay: '5 à 7 jours ouvrés', shippingEur: 89 };
-  return { valid: true, zone: `France métropolitaine (Département ${dept})`, delay: '72 à 96h ouvrées', shippingEur: 59 };
+  if (['21', '71', '58', '89', '25', '39', '70', '90'].includes(dept)) return { valid: true, zone: 'Nahe Region (PLZ-Zone)', delay: '24 bis 48 Werktage', shippingEur: 29 };
+  if (['75', '77', '78', '91', '92', '93', '94', '95', '69', '01', '42', '38', '67', '68', '45', '10', '51'].includes(dept)) return { valid: true, zone: 'Erweiterte Lieferzone', delay: '48 bis 72 Werktage', shippingEur: 39 };
+  if (dept === '20') return { valid: true, zone: 'Sonderzone (Zustellung nach Absprache)', delay: '5 bis 7 Werktage', shippingEur: 89 };
+  return { valid: true, zone: `Lieferzone ${dept}`, delay: '72 bis 96 Werktage', shippingEur: 59 };
 }
 function isValidCustomer(c) {
   return c && typeof c.fullName === 'string' && c.fullName.trim()

@@ -32,15 +32,15 @@ function shippingForPostal(postalCode: string): { valid: boolean; zone: string; 
   if (!/^\d{5}$/.test(cleaned)) return { valid: false, zone: '', delay: '', shippingEur: 39 };
   const dept = cleaned.slice(0, 2);
   if (['21', '71', '58', '89', '25', '39', '70', '90'].includes(dept)) {
-    return { valid: true, zone: 'Bourgogne-Franche-Comté (Départements proches)', delay: '24 à 48h ouvrées', shippingEur: 29 };
+    return { valid: true, zone: 'Nahe Region (PLZ-Zone)', delay: '24 bis 48 Werktage', shippingEur: 29 };
   }
   if (['75', '77', '78', '91', '92', '93', '94', '95', '69', '01', '42', '38', '67', '68', '45', '10', '51'].includes(dept)) {
-    return { valid: true, zone: 'Axe Est / Île-de-France / Rhône-Alpes', delay: '48 à 72h ouvrées', shippingEur: 39 };
+    return { valid: true, zone: 'Erweiterte Lieferzone', delay: '48 bis 72 Werktage', shippingEur: 39 };
   }
   if (dept === '20') {
-    return { valid: true, zone: 'Corse (Acheminement maritime)', delay: '5 à 7 jours ouvrés', shippingEur: 89 };
+    return { valid: true, zone: 'Sonderzone (Zustellung nach Absprache)', delay: '5 bis 7 Werktage', shippingEur: 89 };
   }
-  return { valid: true, zone: `France métropolitaine (Département ${dept})`, delay: '72 à 96h ouvrées', shippingEur: 59 };
+  return { valid: true, zone: `Lieferzone ${dept}`, delay: '72 bis 96 Werktage', shippingEur: 59 };
 }
 
 function isValidCustomer(c: any): c is Customer {

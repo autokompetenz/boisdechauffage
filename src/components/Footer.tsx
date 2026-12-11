@@ -52,12 +52,10 @@ export function Footer({ onOpenCart }: FooterProps) {
             <p className="text-sm font-semibold text-white">Kontakt</p>
             <ul className="mt-4 space-y-2.5 text-sm text-[#D4D4D8]">
               <li>{BANK_COORDINATES.headquarters}</li>
-              <li>
-                {phoneHref ? <a href={phoneHref} className="hover:text-white">{BANK_COORDINATES.phone}</a> : BANK_COORDINATES.phone}
-              </li>
+              {phoneHref ? <li><a href={phoneHref} className="hover:text-white">{BANK_COORDINATES.phone}</a></li> : null}
               <li><a href={`mailto:${BANK_COORDINATES.email}`} className="break-all hover:text-white">{BANK_COORDINATES.email}</a></li>
               <li className="pt-2 text-xs text-[#A1A1AA]">Reg.: {BANK_COORDINATES.siret}</li>
-              <li className="text-xs text-[#A1A1AA]">USt-IdNr.: {BANK_COORDINATES.vatNumber}</li>
+              {BANK_COORDINATES.vatNumber.startsWith('[') ? null : <li className="text-xs text-[#A1A1AA]">USt-IdNr.: {BANK_COORDINATES.vatNumber}</li>}
             </ul>
           </div>
         </div>

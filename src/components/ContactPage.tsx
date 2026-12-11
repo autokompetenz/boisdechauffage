@@ -38,7 +38,7 @@ export function ContactPage() {
               </div>
               <div className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#164E38]" />
-                <div><dt className="font-semibold text-slate-900">Téléphone</dt><dd>{phoneHref ? <a className="text-[#164E38] underline" href={phoneHref}>{BANK_COORDINATES.phone}</a> : <span className="text-slate-600">{BANK_COORDINATES.phone}</span>}</dd></div>
+                {phoneHref ? <div><dt className="font-semibold text-slate-900">Telefon</dt><dd><a className="text-[#164E38] underline" href={phoneHref}>{BANK_COORDINATES.phone}</a></dd></div> : null}
               </div>
             </dl>
             <p className="mt-6 text-xs text-slate-500">Pour une commande pro/B2B ou un volume important, précisez la commune, l’accès camion/hayon et le volume souhaité.</p>

@@ -32,7 +32,7 @@ export function MentionsLegalesPage() {
         <p><strong>Brennholz Schneble GmbH</strong></p>
         <p>In der Lach 6, 66919 Herschberg, Deutschland</p>
         <p>Email : <a className="text-[#164E38] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a></p>
-        <p>Téléphone : {BANK_COORDINATES.phone}</p>
+        {BANK_COORDINATES.phone.startsWith('[') ? null : <p>Telefon : {BANK_COORDINATES.phone}</p>}
       </Section>
       <Section title="Représentation / direction">
         <p>Gérants (Geschäftsführer) : Daniel Tobias Schneble, Alexander Schneble</p>
@@ -44,7 +44,7 @@ export function MentionsLegalesPage() {
         <p>Capital social : 25 000,00 EUR</p>
       </Section>
       <Section title="TVA">
-        <p>Numéro de TVA intracommunautaire (USt-IdNr.) : {BANK_COORDINATES.vatNumber}</p>
+        {BANK_COORDINATES.vatNumber.startsWith('[') ? null : <p>USt-IdNr. : {BANK_COORDINATES.vatNumber}</p>}
       </Section>
       <Section title="Objet">
         <p>Vente, production et coupe de bois de chauffage, jardin &amp; aménagement paysager (Verkauf, Herstellung und Einschlag von Brennholz sowie Garten- und Landschaftsbau).</p>

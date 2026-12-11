@@ -39,7 +39,7 @@ export function AdminOrdersPage() {
   const [customProducts, setCustomProducts] = useState<any[]>([]);
   const [productMsg, setProductMsg] = useState<string | null>(null);
   const [savingProducts, setSavingProducts] = useState(false);
-  const [newP, setNewP] = useState({ name: '', category: 'hardwood', basePriceEur: '', images: [] as string[], description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'Auf Lager', speciesLabel: 'Kaminholz' });
+  const [newP, setNewP] = useState({ name: '', category: 'hardwood', basePriceEur: '', images: [] as string[], description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'Auf Lager', speciesLabel: 'Kaminholz', unitLabel: 'pro Ster' });
 
   const load = async (s = secret) => {
     if (!s) return;
@@ -168,7 +168,7 @@ export function AdminOrdersPage() {
       name,
       speciesLabel: newP.speciesLabel.trim() || 'Kaminholz',
       category: newP.category,
-      unitLabel: newP.category === 'pallet' ? 'Palette' : (newP.category === 'kindling' ? 'Bund' : 'pro Ster'),
+      unitLabel: (newP.unitLabel || '').trim() || (newP.category === 'pallet' ? 'Palette' : (newP.category === 'pellets' ? 'Palette/Sack' : (newP.category === 'briketts' ? 'Palette' : (newP.category === 'accessories' ? 'Stück' : (newP.category === 'kindling' ? 'Bund' : 'pro Ster'))))),
       basePriceEur: price,
       moisture: newP.moisture.trim() || '< 18%',
       calorificPower: newP.calorificPower.trim() || '—',
@@ -176,9 +176,9 @@ export function AdminOrdersPage() {
       origin: 'Deutschland / EU',
       description: newP.description.trim() || `${name} - hochwertiges Kaminholz, sofort einsatzbereit.`,
       recommendedFor: 'Öfen, Kamine, Einsätze',
-      availableLengths: newP.category === 'kindling' ? ['20 cm (Unique)'] : ['25 cm','33 cm','50 cm'],
-      defaultLength: newP.category === 'kindling' ? '20 cm (Unique)' : '33 cm',
-      lengthSurchargeEur: newP.category === 'kindling' ? {} : { '25 cm': 5, '33 cm': 0, '50 cm': -3 },
+      availableLengths: (['kindling','pellets','briketts','accessories'].includes(newP.category)) ? ['Standard'] : ['25 cm','33 cm','50 cm'],
+      defaultLength: (['kindling','pellets','briketts','accessories'].includes(newP.category)) ? 'Standard' : '33 cm',
+      lengthSurchargeEur: (['kindling','pellets','briketts','accessories'].includes(newP.category)) ? {} : { '25 cm': 5, '33 cm': 0, '50 cm': -3 },
       image: images[0],
       images,
       imageAlt: name,
@@ -186,7 +186,7 @@ export function AdminOrdersPage() {
     };
     const saved = await saveCustomProducts([...customProducts, product]);
     if (saved) {
-      setNewP({ name: '', category: 'hardwood', basePriceEur: '', images: [], description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'Auf Lager', speciesLabel: 'Kaminholz' });
+      setNewP({ name: '', category: 'hardwood', basePriceEur: '', images: [], description: '', moisture: '< 18%', calorificPower: '—', stockNote: 'Auf Lager', speciesLabel: 'Kaminholz', unitLabel: 'pro Ster' });
     }
   };
 

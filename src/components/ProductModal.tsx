@@ -162,7 +162,7 @@ export function ProductModal({
               <div className="mt-5">
                 <span className="block text-xs font-medium text-[#6B756D]">Schnittlänge</span>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {product.availableLengths.map((length) => {
+                  {!(product.availableLengths.length <= 1 && (product.availableLengths[0] === 'Standard' || product.availableLengths[0] === '20 cm (Unique)')) && product.availableLengths.map((length) => {
                     const priceForLength = getUnitPrice(product, length);
                     return (
                       <button

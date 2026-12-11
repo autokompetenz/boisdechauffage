@@ -14,12 +14,15 @@ interface CatalogPageProps {
 const CATEGORIES: { id: ProductCategory; label: string }[] = [
   { id: 'all', label: 'Alle Produkte' },
   { id: 'hardwood', label: 'Kaminholz / Ster' },
-  { id: 'pallet', label: 'Paletten' },
+  { id: 'pallet', label: 'Paletten / Lose' },
+  { id: 'pellets', label: 'Pellets' },
+  { id: 'briketts', label: 'Briketts' },
   { id: 'kindling', label: 'Anzündholz' },
+  { id: 'accessories', label: 'Zubehör' },
 ];
 
 function categoryFromParam(v: string | null): ProductCategory {
-  if (v === 'hardwood' || v === 'pallet' || v === 'kindling') return v;
+  if (v === 'hardwood' || v === 'pallet' || v === 'kindling' || v === 'pellets' || v === 'briketts' || v === 'accessories') return v;
   return 'all';
 }
 

@@ -1,6 +1,6 @@
-export type WoodLength = '25 cm' | '33 cm' | '50 cm' | '20 cm (Unique)';
+export type WoodLength = '25 cm' | '33 cm' | '50 cm' | '20 cm (Unique)' | 'Standard';
 
-export type ProductCategory = 'all' | 'hardwood' | 'pallet' | 'kindling';
+export type ProductCategory = 'all' | 'hardwood' | 'pallet' | 'kindling' | 'pellets' | 'briketts' | 'accessories';
 
 export type WoodGroup = 'G1' | 'G2' | 'G3';
 

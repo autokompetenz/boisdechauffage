@@ -32,7 +32,8 @@ export function HomeCatalogSection({ products, onAddToCart, onSelectProduct }: P
   }, [products, q, length]);
 
   const paletteProducts = filtered.filter((p) => p.category === 'hardwood' || p.category === 'pallet');
-  const otherProducts = filtered.filter((p) => p.category === 'kindling');
+  const pelletsProducts = filtered.filter((p) => p.category === 'pellets' || p.category === 'briketts');
+  const otherProducts = filtered.filter((p) => p.category === 'kindling' || p.category === 'accessories');
   const hasAny = filtered.length > 0;
 
   const Section = ({ title, subtitle, items }: { title: string; subtitle: string; items: Product[] }) => (
@@ -110,13 +111,18 @@ export function HomeCatalogSection({ products, onAddToCart, onSelectProduct }: P
         ) : (
           <>
             <Section
-              title="Kaminholz auf Palette"
-              subtitle="Sauber gestapelt, bereit für Lieferung oder Abholung."
+              title="Kaminholz & Brennholz"
+              subtitle="Paletten und lose Ware – bereit für Lieferung oder Abholung."
               items={paletteProducts}
             />
             <Section
-              title="Brennholz, Anzündholz & weitere Sortimente"
-              subtitle="Weitere Produkte und Gebinde – direkt auswählbar."
+              title="Pellets & Briketts"
+              subtitle="Kompakte Brennstoffe für Ofen und Heizung."
+              items={pelletsProducts}
+            />
+            <Section
+              title="Anzündholz, Zubehör & weitere Sortimente"
+              subtitle="Praktische Ergänzungen rund ums Heizen."
               items={otherProducts}
             />
           </>

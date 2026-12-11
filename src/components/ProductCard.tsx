@@ -33,7 +33,8 @@ export function ProductCard({ product, onAddToCart, onSelectProduct, layout = 'v
     <div className="flex h-full w-full items-center justify-center bg-[#F6F7F5] p-6 text-center text-sm text-[#6B756D]">{product.name}</div>
   );
 
-  const lengthPicker = (
+  const showLengthPicker = !(product.availableLengths.length <= 1 && (product.availableLengths[0] === 'Standard' || product.availableLengths[0] === '20 cm (Unique)'));
+  const lengthPicker = showLengthPicker ? (
     <div className="flex flex-wrap gap-1.5">
       {product.availableLengths.map((length) => (
         <button
@@ -46,7 +47,7 @@ export function ProductCard({ product, onAddToCart, onSelectProduct, layout = 'v
         </button>
       ))}
     </div>
-  );
+  ) : null;
 
   if (layout === 'horizontal') {
     return (

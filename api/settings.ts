@@ -23,9 +23,11 @@ function sanitizeCustomProducts(input: any): any[] {
   if (!Array.isArray(input)) return [];
   return input.slice(0, 100).map((p: any, i: number) => {
     const id = String(p?.id || `custom-${Date.now()}-${i}`).trim().slice(0, 80).replace(/[^a-zA-Z0-9_-]/g, '-');
-    const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l: any) => ['25 cm','33 cm','50 cm','20 cm (Unique)'].includes(l)) : ['25 cm','33 cm','50 cm'];
+    const allowedLengths = ['25 cm','33 cm','50 cm','20 cm (Unique)','Standard'];
+    const lengths = Array.isArray(p?.availableLengths) && p.availableLengths.length ? p.availableLengths.filter((l: any) => allowedLengths.includes(l)) : ['25 cm','33 cm','50 cm'];
     const def = lengths.includes(p?.defaultLength) ? p.defaultLength : (lengths[0] || '33 cm');
-    const cat = ['hardwood','pallet','kindling'].includes(p?.category) ? p.category : 'hardwood';
+    const allowedCats = ['hardwood','pallet','kindling','pellets','briketts','accessories'];
+    const cat = allowedCats.includes(p?.category) ? p.category : 'hardwood';
     const sanitizeImg = (v: any) => {
       const raw = String(v || '').trim();
       if (!raw) return '';

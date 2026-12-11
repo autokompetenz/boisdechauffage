@@ -55,17 +55,17 @@ export function CopyField({
         type="button"
         onClick={handleCopy}
         className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-[#164E38] hover:bg-white hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[36px] sm:w-auto whitespace-nowrap"
-        aria-label={`Copier ${label}`}
+        aria-label={`Kopieren ${label}`}
       >
         {copied ? (
           <>
             <Check className="h-3.5 w-3.5 text-[#164E38]" aria-hidden="true" />
-            <span className="text-[#164E38]">Copié</span>
+            <span className="text-[#164E38]">Kopiert</span>
           </>
         ) : (
           <>
             <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-            <span>Copier</span>
+            <span>Kopieren</span>
           </>
         )}
       </button>

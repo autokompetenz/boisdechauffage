@@ -35,9 +35,9 @@ const INITIAL_CUSTOMER: CustomerDetails = {
 };
 
 const STEPS: { id: DrawerStep; label: string }[] = [
-  { id: 'cart', label: 'Panier' },
+  { id: 'cart', label: 'Warenkorb' },
   { id: 'shipping', label: 'Lieferung' },
-  { id: 'payment', label: 'Confirmation' },
+  { id: 'payment', label: 'Bestätigung' },
 ];
 
 export function CartDrawer({
@@ -103,11 +103,11 @@ export function CartDrawer({
   const handleCustomerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customer.fullName.trim() || !customer.email.trim() || !customer.phone.trim()) {
-      setFormError('Veuillez renseigner votre nom, adresse e-mail et numéro de téléphone.');
+      setFormError('Bitte ausfüllen Ihre nom, adresse e-mail et numéro de téléphone.');
       return;
     }
     if (!customer.address.trim() || !/^\d{5}$/.test(customer.postalCode.trim()) || !customer.city.trim()) {
-      setFormError('Veuillez saisir une adresse complète avec un code postal français à 5 chiffres.');
+      setFormError('Bitte geben Sie eine vollständige Adresse mit gültiger Postleitzahl ein.');
       return;
     }
     setFormError(null);
@@ -126,41 +126,41 @@ export function CartDrawer({
       setActiveOrder(createdOrder);
       setStep('payment');
     } catch (err: any) {
-      setFormError(err?.message || 'Impossible d’enregistrer la commande. Vérifiez votre connexion et réessayez.');
+      setFormError(err?.message || 'Bestellung konnte nicht gespeichert werden. Bitte Verbindung prüfen und erneut versuchen.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handlePrintReceipt = (order: OrderRecord) => {
-    const slotLabel = order.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : order.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent';
-    const accessLabel = order.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hayon + transpalette (standard)';
-    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Commande ${order.reference}</title>
+    const slotLabel = order.customer.deliverySlot === 'matin' ? 'Vormittag (8h–12h)' : order.customer.deliverySlot === 'apres-midi' ? 'Nachmittag (12h–18h)' : 'Egal';
+    const accessLabel = order.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hebebühne + Hubwagen (standard)';
+    const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Bestellung ${order.reference}</title>
     <style>body{font-family:Arial,sans-serif;margin:32px;color:#111;line-height:1.4}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:20px 0 8px}.muted{color:#555}.box{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:8px 6px;border-bottom:1px solid #eee;text-align:left;font-size:13px}.right{text-align:right}.total{font-size:16px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style></head>
     <body>
-      <h1>Brennholz Schneble GmbH — Bon de commande / virement SEPA</h1>
-      <p class="muted">Référence <strong class="mono">${order.reference}</strong> · ${new Date(order.createdAtIso).toLocaleString('fr-FR')} · Statut : En attente de virement</p>
-      <div class="box"><h2>Client / Lieferung</h2>
+      <h1>Brennholz Schneble GmbH — Bestellschein / virement SEPA</h1>
+      <p class="muted">Referenz <strong class="mono">${order.reference}</strong> · ${new Date(order.createdAtIso).toLocaleString('de-DE')} · Status: Warten auf Überweisung</p>
+      <div class="box"><h2>Kunde / Lieferung</h2>
         <div>${order.customer.fullName}</div><div>${order.customer.address}</div><div>${order.customer.postalCode} ${order.customer.city}</div>
         <div>${order.customer.email} · ${order.customer.phone}</div>
         <div>Zeitfenster : ${slotLabel} · Accès : ${accessLabel}</div>
         ${order.deliveryZone ? `<div>Zone : ${order.deliveryZone} (${order.deliveryDelay || ''})</div>` : ''}
-        ${order.customer.deliveryNotes ? `<div>Notes : ${order.customer.deliveryNotes}</div>` : ''}
+        ${order.customer.deliveryNotes ? `<div>Hinweise : ${order.customer.deliveryNotes}</div>` : ''}
       </div>
-      <div class="box"><h2>Articles</h2>
-        <table><thead><tr><th>Produit</th><th>Qté</th><th class="right">Gesamt</th></tr></thead><tbody>
+      <div class="box"><h2>Artikel</h2>
+        <table><thead><tr><th>Produkt</th><th>Qté</th><th class="right">Gesamt</th></tr></thead><tbody>
         ${order.items.map((item) => `<tr><td>${item.name} (${item.length})</td><td>${item.quantity}</td><td class="right">${formatEur(item.unitPriceEur * item.quantity)}</td></tr>`).join('')}
         </tbody></table>
         <p class="right">Zwischensumme : <strong>${formatEur(order.subtotalEur)}</strong></p>
-        <p class="right">Lieferung : <strong>${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</strong></p>
+        <p class="right">Lieferung : <strong>${order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}</strong></p>
         <p class="right total">Gesamt à virer : ${formatEur(order.totalEur)}</p>
       </div>
       <div class="box"><h2>Kontaktdaten bancaires (virement SEPA)</h2>
         <div>Titulaire : <strong>${bank.accountHolder}</strong></div>
-        <div>Banque : ${bank.bankName}</div>
+        <div>Bank : ${bank.bankName}</div>
         <div>IBAN : <strong class="mono">${bank.iban}</strong></div>
         <div>BIC : <strong class="mono">${bank.bic}</strong></div>
-        <div>Référence à indiquer : <strong class="mono">${order.reference}</strong></div>
+        <div>Zahlungsreferenz : <strong class="mono">${order.reference}</strong></div>
       </div>
       <p class="muted">Registre : ${BANK_COORDINATES.siret} · TVA ${BANK_COORDINATES.vatNumber}</p>
       <script>window.onload=()=>{window.print();}</script>
@@ -174,20 +174,20 @@ export function CartDrawer({
   const handleDownloadReceipt = (order: OrderRecord) => {
     const slotLabel =
       order.customer.deliverySlot === 'matin'
-        ? 'Matin (8h–12h)'
+        ? 'Vormittag (8h–12h)'
         : order.customer.deliverySlot === 'apres-midi'
-        ? 'Après-midi (12h–18h)'
-        : 'Indifférent';
+        ? 'Nachmittag (12h–18h)'
+        : 'Egal';
     const accessLabel =
       order.customer.deliveryAccess === 'a_preciser'
         ? 'Accès à préciser'
-        : 'Hayon + transpalette (standard)';
+        : 'Hebebühne + Hubwagen (standard)';
     const lines = [
       `BON DE COMMANDE & RIB SEPA — BRENNHOLZ SCHNEBLE GMBH SAS`,
       `Registre : ${BANK_COORDINATES.siret} | TVA : ${BANK_COORDINATES.vatNumber}`,
-      `Référence commande : ${order.reference}`,
-      `Date : ${new Date(order.createdAtIso).toLocaleString('fr-FR')}`,
-      `Statut : En attente de virement bancaire SEPA`,
+      `Referenz commande : ${order.reference}`,
+      `Datum : ${new Date(order.createdAtIso).toLocaleString('de-DE')}`,
+      `Status: Warten auf Überweisung bancaire SEPA`,
       ``,
       `CLIENT & LIVRAISON`,
       `${order.customer.fullName}`,
@@ -196,7 +196,7 @@ export function CartDrawer({
       `Tél : ${order.customer.phone} | E-Mail : ${order.customer.email}`,
       `Zeitfenster : ${slotLabel} | Accès : ${accessLabel}`,
       order.deliveryZone ? `Zone : ${order.deliveryZone}` : '',
-      order.deliveryDelay ? `Délai estimé : ${order.deliveryDelay}` : '',
+      order.deliveryDelay ? `Lieferzeit estimé : ${order.deliveryDelay}` : '',
       order.customer.deliveryNotes ? `Instructions : ${order.customer.deliveryNotes}` : '',
       ``,
       `ARTICLES`,
@@ -207,12 +207,12 @@ export function CartDrawer({
           )}`
       ),
       `Zwischensumme : ${formatEur(order.subtotalEur)}`,
-      `Lieferung palette : ${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}`,
-      `TOTAL TTC A REGLER : ${formatEur(order.totalEur)}`,
+      `Lieferung palette : ${order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}`,
+      `TOTAL inkl. MwSt. A REGLER : ${formatEur(order.totalEur)}`,
       ``,
       `COORDONNEES BANCAIRES (VIREMENT SEPA)`,
       `Titulaire : ${bank.accountHolder}`,
-      `Banque : ${bank.bankName}`,
+      `Bank : ${bank.bankName}`,
       `IBAN : ${bank.iban}`,
       `BIC : ${bank.bic}`,
       `Libellé obligatoire du virement : ${order.reference}`,
@@ -236,7 +236,7 @@ export function CartDrawer({
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Panier et règlement par virement IBAN"
+      aria-label="Warenkorb und SEPA-Zahlung"
       onClick={handleClose}
     >
       <div
@@ -249,7 +249,7 @@ export function CartDrawer({
               <button
                 type="button"
                 onClick={() => setStep('cart')}
-                aria-label="Zurück au panier"
+                aria-label="Zurück au Warenkorb"
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E4E0] text-[#141413] hover:bg-[#F7F7F5]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -257,16 +257,16 @@ export function CartDrawer({
             )}
             <h2 className="text-lg font-bold tracking-tight text-[#141413]">
               {step === 'cart' && 'Ihr Warenkorb'}
-              {step === 'shipping' && 'Adresse de livraison'}
-              {step === 'payment' && 'Règlement par virement IBAN'}
-              {step === 'history' && 'Commandes enregistrées'}
+              {step === 'shipping' && 'Lieferadresse'}
+              {step === 'payment' && 'Règlement pro virement IBAN'}
+              {step === 'history' && 'Gespeicherte Bestellungen'}
             </h2>
           </div>
 
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Schließen le panier"
+            aria-label="Schließen le Warenkorb"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E5E4E0] text-[#141413] hover:bg-[#F7F7F5]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -311,7 +311,7 @@ export function CartDrawer({
                 <div className="py-12 text-center">
                   <p className="text-lg font-bold text-[#141413]">Ihr Warenkorb est vide</p>
                   <p className="mt-2 text-sm text-[#52525B]">
-                    Sélectionnez une essence de bois sec ou une palette pour commencer votre
+                    Wählen Sie Brennholz oder eine Palette, um Ihre
                     commande.
                   </p>
                   <button
@@ -319,7 +319,7 @@ export function CartDrawer({
                     onClick={handleClose}
                     className="mt-6 inline-flex min-h-[42px] items-center rounded-lg bg-[#B84A14] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9E3D0E]"
                   >
-                    Parcourir le catalogue
+                    Zum Katalog
                   </button>
                 </div>
               ) : (
@@ -331,11 +331,11 @@ export function CartDrawer({
                         <strong className="font-mono font-semibold text-[#141413] tabular-nums">
                           {formatEur(remainingForFreeShipping)}
                         </strong>{' '}
-                        pour bénéficier de la livraison sur palette offerte.
+                        für kostenlose Palettenlieferung.
                       </span>
                     ) : (
                       <span className="font-semibold text-[#B84A14]">
-                        Lieferung sur palette offerte appliquée à votre commande.
+                        Lieferung sur palette offerte appliquée à Ihre Bestellung.
                       </span>
                     )}
                   </div>
@@ -408,7 +408,7 @@ export function CartDrawer({
                     onClick={() => setStep('history')}
                     className="text-xs font-semibold text-[#B84A14] underline-offset-4 hover:underline"
                   >
-                    Consulter mes commandes précédentes ({savedOrders.length})
+                    Frühere Bestellungen ansehen ({savedOrders.length})
                   </button>
                 </div>
               )}
@@ -425,7 +425,7 @@ export function CartDrawer({
 
               <div>
                 <label htmlFor="fullName" className="block text-xs font-semibold text-[#52525B]">
-                  Nom et prénom *
+                  Name et prénom *
                 </label>
                 <input
                   id="fullName"
@@ -441,7 +441,7 @@ export function CartDrawer({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="email" className="block text-xs font-semibold text-[#52525B]">
-                    Adresse e-mail *
+                    E-Mail-Adresse *
                   </label>
                   <input
                     id="email"
@@ -471,7 +471,7 @@ export function CartDrawer({
 
               <div>
                 <label htmlFor="address" className="block text-xs font-semibold text-[#52525B]">
-                  Adresse de livraison *
+                  Lieferadresse *
                 </label>
                 <input
                   id="address"
@@ -479,7 +479,7 @@ export function CartDrawer({
                   required
                   value={customer.address}
                   onChange={(e) => setCustomer({ ...customer, address: e.target.value })}
-                  placeholder="14 rue des Tilleuls"
+                  placeholder="Musterstraße 14"
                   className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#141413] focus:border-[#B84A14] focus:outline-none"
                 />
               </div>
@@ -527,7 +527,7 @@ export function CartDrawer({
                       </p>
                     </div>
                     <p className="mt-1 text-xs text-[#52525B]">
-                      Délai estimé : <span className="font-medium text-slate-800">{shippingQuote.delay}</span>
+                      Lieferzeit estimé : <span className="font-medium text-slate-800">{shippingQuote.delay}</span>
                     </p>
                     <p className="mt-1 text-xs text-[#52525B]">{shippingQuote.note}</p>
                     {shippingQuote.isFreeShipping && (
@@ -536,7 +536,7 @@ export function CartDrawer({
                   </>
                 ) : (
                   <p className="text-xs text-[#52525B]">
-                    Saisissez votre code postal pour calculer automatiquement les frais et le délai de livraison.
+                    Geben Sie Ihre Postleitzahl ein, um Lieferkosten und Lieferzeit zu berechnen.
                   </p>
                 )}
               </div>
@@ -552,9 +552,9 @@ export function CartDrawer({
                     onChange={(e) => setCustomer({ ...customer, deliverySlot: e.target.value as DeliverySlot })}
                     className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#141413] focus:border-[#B84A14] focus:outline-none"
                   >
-                    <option value="indifferent">Indifférent</option>
-                    <option value="matin">Matin (8h–12h)</option>
-                    <option value="apres-midi">Après-midi (12h–18h)</option>
+                    <option value="indifferent">Egal</option>
+                    <option value="matin">Vormittag (8h–12h)</option>
+                    <option value="apres-midi">Nachmittag (12h–18h)</option>
                   </select>
                 </div>
                 <div>
@@ -567,8 +567,8 @@ export function CartDrawer({
                     onChange={(e) => setCustomer({ ...customer, deliveryAccess: e.target.value as DeliveryAccess })}
                     className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#141413] focus:border-[#B84A14] focus:outline-none"
                   >
-                    <option value="hayon_transpalette">Hayon + transpalette (standard)</option>
-                    <option value="a_preciser">À préciser (accès difficile)</option>
+                    <option value="hayon_transpalette">Hebebühne + Hubwagen (standard)</option>
+                    <option value="a_preciser">Noch zu klären (accès difficile)</option>
                   </select>
                 </div>
               </div>
@@ -602,15 +602,15 @@ export function CartDrawer({
                 </ul>
                 <div className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs">
                   <div className="flex justify-between text-[#52525B]"><span>Zwischensumme</span><span className="font-mono tabular-nums text-[#141413]">{formatEur(subtotal)}</span></div>
-                  <div className="flex justify-between text-[#52525B]"><span>Lieferung palette</span><span className="font-mono tabular-nums text-[#141413]">{shipping === 0 ? 'Offerte' : formatEur(shipping)}</span></div>
-                  <div className="flex justify-between pt-1 text-sm font-bold text-[#141413]"><span>Gesamt TTC</span><span className="font-mono tabular-nums">{formatEur(total)}</span></div>
+                  <div className="flex justify-between text-[#52525B]"><span>Lieferung palette</span><span className="font-mono tabular-nums text-[#141413]">{shipping === 0 ? 'Kostenlos' : formatEur(shipping)}</span></div>
+                  <div className="flex justify-between pt-1 text-sm font-bold text-[#141413]"><span>Gesamt inkl. MwSt.</span><span className="font-mono tabular-nums">{formatEur(total)}</span></div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-[#E5E4E0] bg-white p-4 text-xs leading-relaxed text-[#52525B]">
                 Mode de règlement :{' '}
                 <strong className="text-[#141413]">SEPA-Überweisung SEPA (IBAN / BIC)</strong>.
-                Les coordonnées complètes et votre référence unique s’afficheront à l’étape suivante.
+                Les coordonnées complètes et Ihre référence unique s’afficheront à l’étape suivante.
               </div>
             </form>
           )}
@@ -621,52 +621,52 @@ export function CartDrawer({
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B84A14]" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold text-[#141413]">
-                    Commande #{activeOrder.reference} enregistrée
+                    Bestellung #{activeOrder.reference} gespeichert
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                    En attente de votre virement SEPA de{' '}
+                    En attente de Ihre virement SEPA de{' '}
                     <span className="font-mono font-bold text-[#141413] tabular-nums">
                       {formatEur(activeOrder.totalEur)}
                     </span>
-                    . Votre bois est réservé pendant 5 jours ouvrés.
+                    . Ihr Holz ist 5 Werktage reserviert.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-2.5">
                 <p className="text-xs font-semibold text-[#52525B]">
-                  Informations à reporter sur votre virement bancaire :
+                  Informations à reporter sur Ihre virement bancaire :
                 </p>
                 <CopyField
-                  label="Référence obligatoire du virement"
+                  label="Referenz obligatoire du virement"
                   value={activeOrder.reference}
                   highlight
                 />
                 <CopyField
-                  label="Montant exact à virer"
+                  label="Betrag exact à virer"
                   value={formatEur(activeOrder.totalEur)}
                   highlight
                 />
                 <CopyField
-                  label="Bénéficiaire (Titulaire)"
+                  label="Empfänger (Titulaire)"
                   value={bank.accountHolder}
                   mono={false}
                 />
                 <CopyField label="IBAN" value={bank.iban} />
                 <CopyField label="BIC / SWIFT" value={bank.bic} />
-                <CopyField label="Banque" value={bank.bankName} mono={false} />
+                <CopyField label="Bank" value={bank.bankName} mono={false} />
               </div>
 
               <div className="rounded-xl border border-[#E5E4E0] bg-white p-4 text-xs text-[#52525B]">
-                <p className="font-semibold text-[#141413]">Lieferung prévue pour :</p>
+                <p className="font-semibold text-[#141413]">Voraussichtliche Lieferung:</p>
                 <p className="mt-1">
                   {activeOrder.customer.fullName} — {activeOrder.customer.address},{' '}
                   {activeOrder.customer.postalCode} {activeOrder.customer.city}
                 </p>
                 <p className="mt-1 text-[#71717A]">
-                  Zeitfenster : {activeOrder.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : activeOrder.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent'}
+                  Zeitfenster : {activeOrder.customer.deliverySlot === 'matin' ? 'Vormittag (8h–12h)' : activeOrder.customer.deliverySlot === 'apres-midi' ? 'Nachmittag (12h–18h)' : 'Egal'}
                   {' · '}
-                  {activeOrder.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hayon + transpalette'}
+                  {activeOrder.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hebebühne + Hubwagen'}
                 </p>
                 {(activeOrder.deliveryZone || activeOrder.deliveryDelay) && (
                   <p className="mt-1 text-[#71717A]">
@@ -694,7 +694,7 @@ export function CartDrawer({
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-center text-xs font-semibold text-[#141413] hover:border-slate-900"
                 >
                   <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Imprimer / PDF</span>
+                  <span>Drucken / PDF</span>
                 </button>
                 <button
                   type="button"
@@ -723,7 +723,7 @@ export function CartDrawer({
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-[#71717A]">
-                    {new Date(order.createdAtIso).toLocaleDateString('fr-FR')} ·{' '}
+                    {new Date(order.createdAtIso).toLocaleDateString('de-DE')} ·{' '}
                     {order.customer.postalCode} {order.customer.city}
                   </p>
                   <div className="mt-3 flex gap-3">
@@ -763,11 +763,11 @@ export function CartDrawer({
               <div className="flex justify-between text-[#52525B]">
                 <dt>{shippingQuote.valid ? 'Lieferung sur palette' : 'Lieferung (estimée)'}</dt>
                 <dd className="font-mono font-medium tabular-nums text-[#141413]">
-                  {shipping === 0 ? 'Offerte' : formatEur(shipping)}
+                  {shipping === 0 ? 'Kostenlos' : formatEur(shipping)}
                 </dd>
               </div>
               <div className="flex justify-between border-t border-slate-100 pt-2.5 text-base font-bold text-[#141413]">
-                <dt>Gesamt TTC</dt>
+                <dt>Gesamt inkl. MwSt.</dt>
                 <dd className="font-mono tabular-nums">{formatEur(total)}</dd>
               </div>
             </dl>
@@ -777,10 +777,10 @@ export function CartDrawer({
               onClick={() => setStep('shipping')}
               className="mt-5 flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#B84A14] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9E3D0E]"
             >
-              Lancer la commande
+              Bestellung starten
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-[#71717A]">
-              Zahlung par virement SEPA · Référence unique · Bois sec &lt; 18 % · Lieferung palette
+              Zahlung pro virement SEPA · Referenz unique · Bois sec &lt; 18 % · Lieferung palette
             </p>
           </div>
         )}
@@ -797,10 +797,10 @@ export function CartDrawer({
               disabled={isSubmitting}
               className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#B84A14] px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9E3D0E] disabled:cursor-not-allowed disabled:opacity-70 sm:px-5"
             >
-              {isSubmitting ? 'Enregistrement de la commande…' : 'Bestellung abschicken · Obtenir l’IBAN / BIC'}
+              {isSubmitting ? 'Bestellung wird gespeichert…' : 'Bestellung abschicken · IBAN / BIC erhalten'}
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-[#71717A]">
-              Kontaktdaten IBAN/BIC affichées après validation · Commande enregistrée en base
+              Kontaktdaten IBAN/BIC affichées après validation · Bestellung gespeichert en base
             </p>
           </div>
         )}

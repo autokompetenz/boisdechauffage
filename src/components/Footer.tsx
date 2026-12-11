@@ -50,7 +50,7 @@ export function Footer({ onOpenCart }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-[#52525B]">
               <li><a href="/mentions-legales" className="hover:text-[#141413]">Impressum</a></li>
               <li><a href="/cgv" className="hover:text-[#141413]">AGB</a></li>
-              <li><a href="/confidentialite" className="hover:text-[#141413]">Datenschutz</a></li>
+              <li><a href="/confidentialite" className="hover:text-[#141413]">Datumnschutz</a></li>
               <li><a href="/retractation" className="hover:text-[#141413]">Widerruf</a></li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-2">

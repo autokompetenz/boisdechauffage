@@ -64,7 +64,7 @@ export function EssencesSection({
 
   return (
     <div>
-      {/* Section 02 — Guide & Commande des essences d'Europe */}
+      {/* Section 02 — Guide & Bestellung des essences d'Europe */}
       <section id="essences" className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
@@ -84,7 +84,7 @@ export function EssencesSection({
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 lg:col-span-5">
               <p className="text-xs font-semibold text-slate-700">
-                Estimer votre besoin pour l’hiver
+                Estimer Ihre besoin pour l’hiver
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-white p-1">
@@ -133,7 +133,7 @@ export function EssencesSection({
               <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
-                    {recommendedSteres} stères
+                    {recommendedSteres} Sters
                   </span>
                   <span className="ml-1.5 text-xs text-slate-600">
                     recommandés (Chêne 33 cm)
@@ -153,7 +153,7 @@ export function EssencesSection({
                   ) : (
                     <>
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Ajouter {recommendedSteres} stères</span>
+                      <span>{recommendedSteres} Ster hinzufügen</span>
                     </>
                   )}
                 </button>
@@ -164,7 +164,7 @@ export function EssencesSection({
           <div className="mt-8">
             <div
               role="tablist"
-              aria-label="Filtrer les essences européennes par groupe"
+              aria-label="Filtrer les essences européennes pro groupe"
               className="flex w-full min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:inline-flex sm:w-auto sm:flex-wrap sm:overflow-visible"
             >
               {GROUP_FILTERS.map((filter) => (
@@ -228,7 +228,7 @@ export function EssencesSection({
 
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <span className="font-mono text-base font-bold text-slate-900 tabular-nums">
-                    {row.pricePerStereEur !== null ? formatEur(row.pricePerStereEur) : 'Sur devis'}
+                    {row.pricePerStereEur !== null ? formatEur(row.pricePerStereEur) : 'Auf Anfrage'}
                   </span>
                   {row.pricePerStereEur !== null && (
                     <button
@@ -242,7 +242,7 @@ export function EssencesSection({
                           <span>Ajouté</span>
                         </>
                       ) : (
-                        <span>Ajouter (33 cm)</span>
+                        <span>Hinzufügen (33 cm)</span>
                       )}
                     </button>
                   )}
@@ -262,7 +262,7 @@ export function EssencesSection({
                   <th className="px-5 py-3.5">Densité</th>
                   <th className="px-5 py-3.5">Pouvoir calorifique</th>
                   <th className="px-5 py-3.5">Usage recommandé</th>
-                  <th className="px-5 py-3.5 text-right">Tarif TTC</th>
+                  <th className="px-5 py-3.5 text-right">Tarif inkl. MwSt.</th>
                   <th className="px-5 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
@@ -302,11 +302,11 @@ export function EssencesSection({
                               <span>Ajouté</span>
                             </>
                           ) : (
-                            <span>Ajouter (33 cm)</span>
+                            <span>Hinzufügen (33 cm)</span>
                           )}
                         </button>
                       ) : (
-                        <span className="text-xs text-slate-400">Sur devis</span>
+                        <span className="text-xs text-slate-400">Auf Anfrage</span>
                       )}
                     </td>
                   </tr>

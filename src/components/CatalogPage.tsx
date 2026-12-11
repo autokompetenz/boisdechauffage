@@ -97,10 +97,10 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
               <div className="mt-5 rounded-lg bg-white p-3 text-xs text-[#52525B]">
                 <p className="font-semibold text-[#141413]">Avantages boutique</p>
                 <ul className="mt-2 space-y-1.5">
-                  <li>• Prix TTC affichés</li>
+                  <li>• Prix inkl. MwSt. affichés</li>
                   <li>• Remise -{DISCOUNT_PERCENT}% appliquée</li>
-                  <li>• Paiement par virement SEPA</li>
-                  <li>• Livraison sur palette</li>
+                  <li>• Zahlung per SEPA-Überweisung</li>
+                  <li>• Lieferung auf Palette</li>
                 </ul>
               </div>
               </div>
@@ -109,7 +109,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
 
           <section className="lg:col-span-9">
             <div className="mb-4 flex items-center justify-between gap-3">
-              <p className="text-sm text-[#52525B]"><span className="font-semibold text-[#141413]">{filtered.length}</span> produit{filtered.length > 1 ? 's' : ''}</p>
+              <p className="text-sm text-[#52525B]"><span className="font-semibold text-[#141413]">{filtered.length}</span> Produkt{filtered.length > 1 ? 's' : ''}</p>
             </div>
 
             {filtered.length === 0 ? (
@@ -169,7 +169,7 @@ export function CatalogPage({ products = PRODUCTS, onAddToCart, onAddEuropeanSpe
                     <tr>
                       <th className="px-5 py-3.5">Holzart</th>
                       <th className="px-5 py-3.5">Gruppe</th>
-                      <th className="px-5 py-3.5">kWh/stère</th>
+                      <th className="px-5 py-3.5">kWh/Ster</th>
                       <th className="px-5 py-3.5">Verwendung</th>
                       <th className="px-5 py-3.5 text-right">Preis / Ster</th>
                       <th className="px-5 py-3.5 text-right">Aktion</th>

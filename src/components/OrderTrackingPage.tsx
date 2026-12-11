@@ -6,7 +6,7 @@ import { OrderRecord } from '../types/shop';
 const STATUS_LABELS: Record<string, string> = {
   EN_ATTENTE_VIREMENT: 'En attente de virement',
   VIREMENT_RECU: 'Virement reçu',
-  PREPAREE: 'Commande préparée',
+  PREPAREE: 'Bestellung préparée',
   EXPEDIEE: 'Expédiée / en livraison',
   LIVREE: 'Livrée',
   ANNULEE: 'Annulée',
@@ -32,10 +32,10 @@ export function OrderTrackingPage() {
     try {
       const res = await fetch(`/api/orders?reference=${encodeURIComponent(ref)}&email=${encodeURIComponent(mail)}`);
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.order) throw new Error(data?.error || 'Commande introuvable.');
+      if (!res.ok || !data?.order) throw new Error(data?.error || 'Bestellung nicht gefunden.');
       setOrder(data.order as OrderRecord);
     } catch (err: any) {
-      setError(err.message || 'Impossible de retrouver la commande.');
+      setError(err.message || 'Bestellung konnte nicht gefunden werden.');
     } finally {
       setLoading(false);
     }
@@ -49,12 +49,12 @@ export function OrderTrackingPage() {
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Retour à l’accueil
+            Zurück à l’accueil
           </a>
-          <p className="mt-5 text-xs font-semibold tracking-wide text-[#164E38]">Suivi de commande</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Suivre ma commande</h1>
+          <p className="mt-5 text-xs font-semibold tracking-wide text-[#164E38]">Bestellung verfolgen</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Meine Bestellung verfolgen</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-            Saisissez votre référence de commande (ex. <span className="font-mono">BS-2026-1234</span>) et l’adresse email utilisée lors de l’achat.
+            Saisissez Ihre référence de commande (ex. <span className="font-mono">BS-2026-1234</span>) et l’adresse email utilisée lors de l’achat.
           </p>
         </div>
       </header>
@@ -63,18 +63,18 @@ export function OrderTrackingPage() {
         <form onSubmit={onSubmit} className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Référence de commande</span>
+              <span className="block text-xs font-semibold text-slate-700">Referenz de commande</span>
               <input value={reference} onChange={(e) => setReference(e.target.value)} className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 font-mono text-sm" placeholder="BS-2026-1234" />
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Email</span>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="votre@email.com" />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="ihre@email.de" />
             </label>
           </div>
           {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
           <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#164E38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
             <Search className="h-4 w-4" aria-hidden="true" />
-            {loading ? 'Recherche…' : 'Suivre ma commande'}
+            {loading ? 'Recherche…' : 'Meine Bestellung verfolgen'}
           </button>
         </form>
 
@@ -83,12 +83,12 @@ export function OrderTrackingPage() {
             <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Commande</p>
+                  <p className="text-xs font-semibold text-slate-500">Bestellung</p>
                   <p className="mt-1 font-mono text-lg font-bold text-slate-900">#{order.reference}</p>
-                  <p className="mt-1 text-sm text-slate-600">Passée le {new Date(order.createdAtIso).toLocaleString('fr-FR')}</p>
+                  <p className="mt-1 text-sm text-slate-600">Bestellt am {new Date(order.createdAtIso).toLocaleString('de-DE')}</p>
                 </div>
                 <div className="rounded-lg bg-slate-50 px-4 py-3">
-                  <p className="text-xs font-semibold text-slate-500">Statut</p>
+                  <p className="text-xs font-semibold text-slate-500">Status</p>
                   <p className="mt-1 text-sm font-bold text-[#164E38]">{STATUS_LABELS[order.status] || order.status}</p>
                 </div>
               </div>
@@ -114,7 +114,7 @@ export function OrderTrackingPage() {
             </section>
 
             <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-              <h2 className="text-base font-bold text-slate-900">Détails</h2>
+              <h2 className="text-base font-bold text-slate-900">Details</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
                 <div>
                   <p className="text-xs font-semibold text-slate-500">Livraison</p>
@@ -123,9 +123,9 @@ export function OrderTrackingPage() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-slate-500">Paiement</p>
-                  <p className="mt-1 text-slate-700">Virement bancaire SEPA</p>
+                  <p className="mt-1 text-slate-700">Banküberweisung SEPA</p>
                   <p className="mt-2 font-mono text-lg font-bold text-slate-900 tabular-nums">{formatEur(order.totalEur)}</p>
-                  <p className="text-xs text-slate-500">Sous-total {formatEur(order.subtotalEur)} · Livraison {order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</p>
+                  <p className="text-xs text-slate-500">Zwischensumme {formatEur(order.subtotalEur)} · Livraison {order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}</p>
                 </div>
               </div>
 
@@ -140,7 +140,7 @@ export function OrderTrackingPage() {
 
               <div className="mt-5 flex items-start gap-3 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
                 <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#164E38]" aria-hidden="true" />
-                <p>Pour toute question, contactez-nous à <a className="font-semibold text-[#164E38] underline-offset-4 hover:underline" href="mailto:kontakt@brennholz-schneblegmbh.com">kontakt@brennholz-schneblegmbh.com</a> en indiquant votre référence.</p>
+                <p>Bei Fragen kontaktieren Sie uns unter <a className="font-semibold text-[#164E38] underline-offset-4 hover:underline" href="mailto:kontakt@brennholz-schneblegmbh.com">kontakt@brennholz-schneblegmbh.com</a> und geben Sie Ihre Bestellreferenz an.</p>
               </div>
             </section>
           </div>

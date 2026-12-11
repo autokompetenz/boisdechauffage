@@ -14,10 +14,10 @@ const EMPTY_PAYMENT: PaymentSettings = {
 const EMPTY_PROMO: PromoSettings = {
   enabled: true,
   title: 'Découvrez notre bois en vidéo',
-  text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
+  text: 'Entdecken Sie unsere Produktion, Lagerung und Palettenqualität.',
   videoUrl: '/video-promo.mp4',
   posterUrl: '',
-  ctaLabel: 'Voir le catalogue',
+  ctaLabel: 'Zum Katalog',
   ctaHref: '/catalogue',
 };
 
@@ -102,7 +102,7 @@ export function AdminOrdersPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
       setPayment({ ...EMPTY_PAYMENT, ...(data.payment || payment) });
-      setPaymentMsg('Coordonnées de paiement enregistrées.');
+      setPaymentMsg('Zahlungsdaten gespeichert.');
     } catch (e: any) {
       setPaymentMsg(e.message || 'Erreur');
     } finally {
@@ -145,7 +145,7 @@ export function AdminOrdersPage() {
       if (!res.ok) throw new Error(data?.error || 'Erreur de sauvegarde');
       const saved = Array.isArray(data?.customProducts) ? data.customProducts : next;
       setCustomProducts(saved);
-      setProductMsg('Produits enregistrés.');
+      setProductMsg('Produkts enregistrés.');
       return saved;
     } catch (e: any) {
       setProductMsg(e.message || 'Erreur');
@@ -158,7 +158,7 @@ export function AdminOrdersPage() {
   const addCustomProduct = async () => {
     const name = newP.name.trim();
     const price = Number(String(newP.basePriceEur).replace(',', '.'));
-    if (!name) { setProductMsg('Nom du produit requis.'); return; }
+    if (!name) { setProductMsg('Produktname erforderlich.'); return; }
     if (!Number.isFinite(price) || price <= 0) { setProductMsg('Prix invalide.'); return; }
     const id = `custom-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}-${Date.now().toString().slice(-5)}`;
     const product = {
@@ -166,11 +166,11 @@ export function AdminOrdersPage() {
       name,
       speciesLabel: newP.speciesLabel.trim() || 'Bois sec',
       category: newP.category,
-      unitLabel: newP.category === 'pallet' ? 'la palette' : (newP.category === 'kindling' ? 'le lot' : 'par stère'),
+      unitLabel: newP.category === 'pallet' ? 'Palette' : (newP.category === 'kindling' ? 'Bund' : 'pro Ster'),
       basePriceEur: price,
       moisture: newP.moisture.trim() || '< 18%',
       calorificPower: newP.calorificPower.trim() || '—',
-      dryingMethod: 'Séchage naturel contrôlé',
+      dryingMethod: 'Trocknung naturel contrôlé',
       origin: 'Sélection européenne (origine contrôlée)',
       description: newP.description.trim() || `${name} - bois de chauffage sec prêt à l’emploi.`,
       recommendedFor: 'Poêles, inserts, cheminées',
@@ -188,7 +188,7 @@ export function AdminOrdersPage() {
   };
 
   const removeCustomProduct = async (id: string) => {
-    if (!confirm('Supprimer ce produit ?')) return;
+    if (!confirm('Dieses Produkt löschen?')) return;
     await saveCustomProducts(customProducts.filter((p) => p.id !== id));
   };
 
@@ -199,7 +199,7 @@ export function AdminOrdersPage() {
           <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Espace admin</h1>
-            <p className="mt-2 text-sm text-slate-600">Entrez le mot de passe admin pour accéder à l’espace de gestion.</p>
+            <p className="mt-2 text-sm text-slate-600">Admin-Passwort eingeben, um den Verwaltungsbereich zu öffnen.</p>
 
             <label className="mt-6 block">
               <span className="block text-xs font-semibold text-slate-700">Mot de passe (ADMIN_SECRET)</span>
@@ -224,7 +224,7 @@ export function AdminOrdersPage() {
               {loading ? 'Vérification…' : 'Accéder à l’admin'}
             </button>
 
-            <a href="/" className="mt-4 inline-flex text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline">← Retour au site</a>
+            <a href="/" className="mt-4 inline-flex text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline">← Zurück zur Website</a>
           </div>
         </div>
       </div>
@@ -238,11 +238,11 @@ export function AdminOrdersPage() {
           <div>
             <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Admin commandes</h1>
-            <p className="mt-1 text-sm text-slate-600">Suivi des commandes virement (Neon) et paramètres de paiement.</p>
+            <p className="mt-1 text-sm text-slate-600">Bestellübersicht (Neon) und Zahlungseinstellungen.</p>
           </div>
           <div className="flex items-center gap-4">
             <button onClick={() => { localStorage.removeItem('bs_admin_secret'); setAuthed(false); setSecret(''); setOrders([]); }} className="text-sm font-semibold text-slate-600 hover:text-slate-900">Se déconnecter</button>
-            <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Retour au site</a>
+            <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Zurück zur Website</a>
           </div>
         </div>
 
@@ -251,22 +251,22 @@ export function AdminOrdersPage() {
         <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Coordonnées de paiement (virement)</h2>
-              <p className="mt-1 text-sm text-slate-600">Ces informations sont affichées au client lors de la confirmation de commande et utilisées dans l’email.</p>
+              <h2 className="text-base font-bold text-slate-900">Zahlungsdaten (Überweisung)</h2>
+              <p className="mt-1 text-sm text-slate-600">Diese Informationen werden dem Kunden bei der Bestellbestätigung angezeigt und in der E-Mail verwendet.</p>
             </div>
             <button onClick={() => void savePayment()} disabled={savingPayment} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
-              {savingPayment ? 'Enregistrement…' : 'Enregistrer'}
+              {savingPayment ? 'Speichern…' : 'Speichern'}
             </button>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Bénéficiaire</span>
+              <span className="block text-xs font-semibold text-slate-700">Empfänger</span>
               <input value={payment.beneficiary} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, beneficiary: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" />
             </label>
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Banque</span>
-              <input value={payment.bankName} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, bankName: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Nom de la banque" />
+              <span className="block text-xs font-semibold text-slate-700">Bank</span>
+              <input value={payment.bankName} onChange={(e) => setPayment((p: PaymentSettings) => ({ ...p, bankName: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Name de la banque" />
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">IBAN</span>
@@ -284,10 +284,10 @@ export function AdminOrdersPage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-900">Vidéo (modal)</h2>
-              <p className="mt-1 text-sm text-slate-600">Affiche une vidéo en fenêtre (modal) sur la page d’accueil. Supporte un lien MP4 direct ou un lien YouTube/Vimeo.</p>
+              <p className="mt-1 text-sm text-slate-600">Zeigt ein Video als Modal auf der Startseite. Unterstützt MP4-Link oder YouTube/Vimeo.</p>
             </div>
             <button onClick={() => void savePromo()} disabled={savingPromo} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
-              {savingPromo ? 'Enregistrement…' : 'Enregistrer'}
+              {savingPromo ? 'Speichern…' : 'Speichern'}
             </button>
           </div>
 
@@ -329,20 +329,20 @@ export function AdminOrdersPage() {
         <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Produits / types de bois</h2>
-              <p className="mt-1 text-sm text-slate-600">Ajoutez des types de bois de chauffage visibles sur la boutique (nom, prix, image, etc.).</p>
+              <h2 className="text-base font-bold text-slate-900">Produkte / Holzarten</h2>
+              <p className="mt-1 text-sm text-slate-600">Fügen Sie Holzarten hinzu, die im Shop sichtbar sind (Name, Preis, Bild usw.).</p>
             </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Nom du produit *</span>
+              <span className="block text-xs font-semibold text-slate-700">Produktname *</span>
               <input value={newP.name} onChange={(e) => setNewP((p) => ({ ...p, name: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: Chêne sec 33 cm" />
             </label>
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Catégorie</span>
+              <span className="block text-xs font-semibold text-slate-700">Kategorie</span>
               <select value={newP.category} onChange={(e) => setNewP((p) => ({ ...p, category: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm">
-                <option value="hardwood">Bûches au stère</option>
+                <option value="hardwood">Kaminholz (Ster)</option>
                 <option value="pallet">Palette</option>
                 <option value="kindling">Allumage</option>
               </select>
@@ -367,39 +367,39 @@ export function AdminOrdersPage() {
                   reader.readAsDataURL(file);
                 }}
               />
-              {newP.image ? <img src={newP.image} alt="Aperçu" className="mt-2 h-20 w-20 rounded-md border border-slate-200 object-cover bg-slate-100" /> : null}
+              {newP.image ? <img src={newP.image} alt="Vorschau" className="mt-2 h-20 w-20 rounded-md border border-slate-200 object-cover bg-slate-100" /> : null}
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Libellé essence</span>
               <input value={newP.speciesLabel} onChange={(e) => setNewP((p) => ({ ...p, speciesLabel: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Ex: Hêtre · G1 · < 18%" />
             </label>
             <label className="block">
-              <span className="block text-xs font-semibold text-slate-700">Humidité</span>
+              <span className="block text-xs font-semibold text-slate-700">Feuchte</span>
               <input value={newP.moisture} onChange={(e) => setNewP((p) => ({ ...p, moisture: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="< 18%" />
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Pouvoir calorifique</span>
-              <input value={newP.calorificPower} onChange={(e) => setNewP((p) => ({ ...p, calorificPower: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="4 200 kWh / stère" />
+              <input value={newP.calorificPower} onChange={(e) => setNewP((p) => ({ ...p, calorificPower: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="4 200 kWh / Ster" />
             </label>
             <label className="block">
               <span className="block text-xs font-semibold text-slate-700">Stock / note</span>
               <input value={newP.stockNote} onChange={(e) => setNewP((p) => ({ ...p, stockNote: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="En stock" />
             </label>
             <label className="block sm:col-span-2">
-              <span className="block text-xs font-semibold text-slate-700">Description</span>
-              <input value={newP.description} onChange={(e) => setNewP((p) => ({ ...p, description: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Description courte du produit" />
+              <span className="block text-xs font-semibold text-slate-700">Beschreibung</span>
+              <input value={newP.description} onChange={(e) => setNewP((p) => ({ ...p, description: e.target.value }))} className="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm" placeholder="Kurze Produktbeschreibung" />
             </label>
           </div>
           <div className="mt-4 flex items-center gap-3">
             <button onClick={() => void addCustomProduct()} disabled={savingProducts} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
-              {savingProducts ? 'Enregistrement…' : 'Ajouter le produit'}
+              {savingProducts ? 'Speichern…' : 'Produkt hinzufügen'}
             </button>
             {productMsg && <p className="text-sm text-slate-700">{productMsg}</p>}
           </div>
 
           {customProducts.length > 0 && (
             <div className="mt-5 border-t border-slate-200 pt-4">
-              <p className="text-xs font-semibold text-slate-700">Produits ajoutés ({customProducts.length})</p>
+              <p className="text-xs font-semibold text-slate-700">Produkts ajoutés ({customProducts.length})</p>
               <div className="mt-3 space-y-3">
                 {customProducts.map((p) => (
                   <div key={p.id} className="flex items-center gap-3 rounded-lg border border-slate-200 p-3">
@@ -408,7 +408,7 @@ export function AdminOrdersPage() {
                       <p className="truncate text-sm font-semibold text-slate-900">{p.name}</p>
                       <p className="text-xs text-slate-500">{p.category} · {Number(p.basePriceEur).toFixed(2)} € · {p.stockNote || ''}</p>
                     </div>
-                    <button onClick={() => void removeCustomProduct(p.id)} className="rounded-md border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Supprimer</button>
+                    <button onClick={() => void removeCustomProduct(p.id)} className="rounded-md border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Löschen</button>
                   </div>
                 ))}
               </div>
@@ -417,7 +417,7 @@ export function AdminOrdersPage() {
         </section>
 
         <div className="mt-8 space-y-4">
-          <h2 className="text-base font-bold text-slate-900">Commandes</h2>
+          <h2 className="text-base font-bold text-slate-900">Bestellungs</h2>
           {orders.map((order) => (
             <article key={order.reference} className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -428,11 +428,11 @@ export function AdminOrdersPage() {
                   </div>
                   <p className="mt-1 text-sm text-slate-700">{order.customer.fullName} · {order.customer.email} · {order.customer.phone}</p>
                   <p className="mt-0.5 text-xs text-slate-500">{order.customer.address}, {order.customer.postalCode} {order.customer.city}</p>
-                  <p className="mt-0.5 text-xs text-slate-500">{new Date(order.createdAtIso).toLocaleString('fr-FR')} · {order.deliveryZone || 'Zone n/a'} · {order.deliveryDelay || ''}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">{new Date(order.createdAtIso).toLocaleString('de-DE')} · {order.deliveryZone || 'Zone k. A.'} · {order.deliveryDelay || ''}</p>
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="font-mono text-lg font-bold text-slate-900 tabular-nums">{formatEur(order.totalEur)}</p>
-                  <p className="text-xs text-slate-500">Sous-total {formatEur(order.subtotalEur)} · Livraison {order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</p>
+                  <p className="text-xs text-slate-500">Zwischensumme {formatEur(order.subtotalEur)} · Livraison {order.shippingEur === 0 ? 'Kostenlos' : formatEur(order.shippingEur)}</p>
                 </div>
               </div>
 
@@ -446,7 +446,7 @@ export function AdminOrdersPage() {
               </ul>
 
               <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-                <label className="text-xs font-semibold text-slate-700">Statut</label>
+                <label className="text-xs font-semibold text-slate-700">Status</label>
                 <select
                   value={order.status}
                   onChange={(e) => void updateStatus(order.reference, e.target.value)}
@@ -459,7 +459,7 @@ export function AdminOrdersPage() {
           ))}
           {!loading && orders.length === 0 && !error && (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-              Aucune commande chargée.
+              Keine Bestellung chargée.
             </div>
           )}
         </div>

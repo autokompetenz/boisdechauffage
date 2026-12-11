@@ -16,12 +16,12 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   Règlement sécurisé · Zone SEPA
                 </p>
                 <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  Paiement par virement bancaire
+                  Zahlung per Überweisung bancaire
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Par sécurité et afin d’associer chaque règlement à un numéro de dossier unique,
                   nos coordonnées bancaires (IBAN et BIC) vous sont communiquées directement après
-                  le lancement de votre commande.
+                  le lancement de Ihre commande.
                 </p>
               </div>
 
@@ -30,11 +30,11 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   <span className="font-mono text-sm font-bold text-[#164E38]">01</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Sélectionnez vos stères ou palettes
+                      Sélectionnez vos Sters ou palettes
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      Choisissez votre essence et votre longueur de coupe (25, 33 ou 50 cm), puis
-                      renseignez votre adresse de livraison.
+                      Choisissez Ihre essence et Ihre longueur de coupe (25, 33 ou 50 cm), puis
+                      renseignez Ihre adresse de livraison.
                     </p>
                   </div>
                 </li>
@@ -42,7 +42,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   <span className="font-mono text-sm font-bold text-[#164E38]">02</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Obtenez immédiatement l’IBAN, le BIC et votre référence
+                      Obtenez immédiatement l’IBAN, le BIC et Ihre référence
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       Dès que vous lancez la commande, l’écran de confirmation affiche notre IBAN
@@ -57,8 +57,8 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                       Réservation garantie 5 jours &amp; expédition 72h
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      {BANK_COORDINATES.processingDelay} Votre bois est bloqué en stock dès la
-                      création de votre commande.
+                      {BANK_COORDINATES.processingDelay} Ihr Holz wird nach
+                      création de Ihre commande.
                     </p>
                   </div>
                 </li>
@@ -73,7 +73,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   onClick={onOpenCart}
                   className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap"
                 >
-                  Ouvrir mon panier
+                  Warenkorb öffnen
                 </button>
               </div>
             </div>

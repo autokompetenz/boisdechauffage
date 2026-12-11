@@ -60,7 +60,7 @@ export function ProductModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Schließen la fiche produit"
+          aria-label="Schließen la fiche Produkt"
           className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E4E0] bg-white/95 text-[#141413] shadow-sm transition-colors hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B84A14] sm:top-4 sm:right-4"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -199,9 +199,9 @@ export function ProductModal({
             </div>
             <div className="mt-4 grid grid-cols-1 gap-2 rounded-md bg-[#F7F7F5] p-3 text-xs text-[#52525B] sm:grid-cols-2">
               <p>✓ Bois sec prêt à l’emploi</p>
-              <p>✓ Livraison sur palette</p>
-              <p>✓ Paiement par virement SEPA</p>
-              <p>✓ Confirmation de commande immédiate</p>
+              <p>✓ Lieferung auf Palette</p>
+              <p>✓ Zahlung per SEPA-Überweisung</p>
+              <p>✓ Bestätigung de commande immédiate</p>
             </div>
           </div>
         </div>

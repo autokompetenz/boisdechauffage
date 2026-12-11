@@ -10,9 +10,9 @@ interface CatalogSectionProps {
 }
 
 const CATEGORIES: { id: ProductCategory; label: string }[] = [
-  { id: 'all', label: 'Tout le catalogue' },
-  { id: 'hardwood', label: 'Bûches au stère' },
-  { id: 'pallet', label: 'Palettes rangées' },
+  { id: 'all', label: 'Alle Produkte' },
+  { id: 'hardwood', label: 'Kaminholz (Ster)' },
+  { id: 'pallet', label: 'Paletten rangées' },
   { id: 'kindling', label: 'Allumage' },
 ];
 
@@ -36,17 +36,17 @@ export function CatalogSection({ products = PRODUCTS, onAddToCart, onSelectProdu
               Boutique en ligne · Stock disponible
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-              Nos produits bois de chauffage
+              Unsere Brennholz-Produkte
             </h2>
-            <p className="mt-2 text-sm text-slate-600">Choisissez votre essence, la longueur, puis ajoutez au panier.</p>
+            <p className="mt-2 text-sm text-slate-600">Choisissez Ihre essence, la longueur, puis ajoutez au Warenkorb.</p>
             <a href="/catalogue" className="mt-3 inline-flex text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">
-              Voir toute la boutique →
+              Zur ganzen Auswahl →
             </a>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filtrer par catégorie de bois"
+            aria-label="Filtrer pro catégorie de bois"
             className="flex w-full min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:inline-flex sm:w-auto sm:flex-wrap sm:overflow-visible"
           >
             {CATEGORIES.map((category) => (
@@ -69,7 +69,7 @@ export function CatalogSection({ products = PRODUCTS, onAddToCart, onSelectProdu
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">Aucun produit disponible pour le moment.</div>
+          <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">Derzeit keine Produkte verfügbar.</div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredProducts.map((product) => (

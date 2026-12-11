@@ -25,7 +25,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
 
   return (
     <div>
-      {/* Section 03 — Logistique & Coordonnées bancaires officielles IBAN / BIC */}
+      {/* Section 03 — Logistique & Kontaktdaten bancaires officielles IBAN / BIC */}
       <section
         id="livraison"
         className="border-t border-slate-200 bg-slate-50/70 py-14 text-slate-900 lg:py-20"
@@ -36,14 +36,14 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
               03. Logistique palettisée
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-              Livraison sur palette avec hayon
+              Lieferung auf Palette avec hayon
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Livraison sur palette, frais calculés selon votre code postal, offerte dès{' '}
+              Lieferung auf Palette, frais calculés selon Ihre code postal, offerte dès{' '}
               <span className="font-mono font-semibold text-[#164E38] tabular-nums">
                 {formatEur(FREE_SHIPPING_THRESHOLD_EUR)}
               </span>{' '}
-              d’achat. Dépose au transpalette devant votre garage ou abri (selon accès).
+              d’achat. Dépose au transpalette devant Ihre garage ou abri (selon accès).
             </p>
 
             <form onSubmit={handleEstimateSubmit} className="mt-6">
@@ -51,7 +51,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                 htmlFor="postal-estimator"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Vérifier le délai selon votre code postal
+                Vérifier le délai selon Ihre code postal
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input
@@ -93,7 +93,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
               <div>
                 <p className="font-mono font-bold text-[#164E38]">01</p>
                 <p className="mt-1 font-semibold text-slate-900">Validation</p>
-                <p className="mt-0.5 text-slate-600">Référence unique générée</p>
+                <p className="mt-0.5 text-slate-600">Referenz unique générée</p>
               </div>
               <div>
                 <p className="font-mono font-bold text-[#164E38]">02</p>
@@ -103,7 +103,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
               <div>
                 <p className="font-mono font-bold text-[#164E38]">03</p>
                 <p className="mt-1 font-semibold text-slate-900">Expédition</p>
-                <p className="mt-0.5 text-slate-600">Prise de RDV par SMS</p>
+                <p className="mt-0.5 text-slate-600">Prise de RDV pro SMS</p>
               </div>
             </div>
           </div>
@@ -115,12 +115,12 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                   Règlement sécurisé · Zone SEPA
                 </p>
                 <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  Paiement par virement bancaire
+                  Zahlung per Überweisung bancaire
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Par sécurité et afin d’associer chaque règlement à un numéro de dossier unique,
                   nos coordonnées bancaires (IBAN et BIC) vous sont communiquées directement après
-                  le lancement de votre commande.
+                  le lancement de Ihre commande.
                 </p>
               </div>
 
@@ -129,11 +129,11 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                   <span className="font-mono text-sm font-bold text-[#164E38]">01</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Sélectionnez vos stères ou palettes
+                      Sélectionnez vos Sters ou palettes
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      Choisissez votre essence et votre longueur de coupe (25, 33 ou 50 cm), puis
-                      renseignez votre adresse de livraison.
+                      Choisissez Ihre essence et Ihre longueur de coupe (25, 33 ou 50 cm), puis
+                      renseignez Ihre adresse de livraison.
                     </p>
                   </div>
                 </li>
@@ -141,7 +141,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                   <span className="font-mono text-sm font-bold text-[#164E38]">02</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Obtenez immédiatement l’IBAN, le BIC et votre référence
+                      Obtenez immédiatement l’IBAN, le BIC et Ihre référence
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       Dès que vous lancez la commande, l’écran de confirmation affiche notre IBAN
@@ -156,8 +156,8 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                       Réservation garantie 5 jours &amp; expédition 72h
                     </p>
                     <p className="mt-0.5 text-slate-600">
-                      {BANK_COORDINATES.processingDelay} Votre bois est bloqué en stock dès la
-                      création de votre commande.
+                      {BANK_COORDINATES.processingDelay} Ihr Holz wird nach
+                      création de Ihre commande.
                     </p>
                   </div>
                 </li>
@@ -172,7 +172,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                   onClick={onOpenCart}
                   className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap"
                 >
-                  Ouvrir mon panier
+                  Warenkorb öffnen
                 </button>
               </div>
             </div>

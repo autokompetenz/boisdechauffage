@@ -2,20 +2,20 @@ import { BANK_COORDINATES } from '../data/products';
 
 const BLOCKS = [
   {
-    title: 'Livraison',
-    text: "Livraison sur palette selon zone convenue. Le transporteur prend rendez-vous (SMS/téléphone). La dépose s’effectue au plus près de l’accès possible au transpalette/hayon. Vérifiez l’accessibilité (largeur, portail, sol stable).",
+    title: 'Lieferung',
+    text: "Lieferung auf Palette je nach Zone. Der Spediteur vereinbart einen Termin. Die Ablieferung erfolgt so nah wie möglich an der befahrbaren Stelle. Bitte prüfen Sie die Zufahrt.",
   },
   {
-    title: 'Paiement',
-    text: "Paiement par virement bancaire SEPA (IBAN/BIC). La commande est confirmée à réception du virement avec la référence indiquée. Aucun frais de carte n’est appliqué.",
+    title: 'Zahlung',
+    text: "Zahlung per SEPA-Überweisung (IBAN/BIC). Die Bestellung wird nach Zahlungseingang mit der angegebenen Referenz bestätigt.",
   },
   {
-    title: 'Retours & litiges',
-    text: "En cas d’anomalie à la livraison (produit non conforme, avarie), signalez-le sous 48 h avec photos à notre service client. Nous étudions chaque demande au cas par cas conformément aux CGV.",
+    title: 'Rückgabe & Reklamation',
+    text: "Bei Problemen bei der Lieferung (Schaden, falsche Ware) melden Sie sich innerhalb von 48 Stunden mit Fotos bei uns. Wir prüfen jede Anfrage gemäß unseren AGB.",
   },
   {
-    title: 'Mentions légales',
-    text: `${BANK_COORDINATES.accountHolder} — ${BANK_COORDINATES.siret} — TVA ${BANK_COORDINATES.vatNumber}. Siège : ${BANK_COORDINATES.headquarters}. Contact : ${BANK_COORDINATES.email} / ${BANK_COORDINATES.phone}.`,
+    title: 'Impressum',
+    text: `${BANK_COORDINATES.accountHolder} — ${BANK_COORDINATES.siret} — TVA ${BANK_COORDINATES.vatNumber}. Siège : ${BANK_COORDINATES.headquarters}. Kontakt : ${BANK_COORDINATES.email} / ${BANK_COORDINATES.phone}.`,
   },
 ];
 
@@ -24,7 +24,7 @@ export function LegalSection() {
     <section id="infos-legales" className="border-t border-slate-200 bg-slate-50/70">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold tracking-wide text-[#164E38]">Informations pratiques</p>
-        <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900">Livraison, paiement & conditions</h2>
+        <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900">Lieferung, paiement & conditions</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {BLOCKS.map((b) => (
             <div key={b.title} className="rounded-xl border border-slate-200 bg-white p-5">

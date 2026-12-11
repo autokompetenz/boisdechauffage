@@ -1,10 +1,10 @@
 import { CreditCard, MapPin, Phone, Truck } from 'lucide-react';
 
 const cards = [
-  { icon: Truck, title: 'Livraison sur palette', text: 'Livraison organisée selon votre zone et l’accès (hayon/transpalette).' , link: '/livraison', linkLabel: 'Voir la livraison' },
-  { icon: CreditCard, title: 'Paiement virement SEPA', text: 'Commande confirmée immédiatement, règlement par virement IBAN/BIC.', link: '/paiement', linkLabel: 'Voir le paiement' },
-  { icon: MapPin, title: 'Zones desservies', text: 'Herschberg et zones alentours. Indiquez votre code postal pour estimer la livraison.', link: '/livraison', linkLabel: 'Estimer ma livraison' },
-  { icon: Phone, title: 'Besoin d’aide / devis', text: 'Une question sur un produit, un volume ou un accès ? Contactez-nous.', link: '/contact', linkLabel: 'Nous contacter' },
+  { icon: Truck, title: 'Lieferung auf Palette', text: 'Lieferung je nach Zone und Zugang (Hebebühne/Hubwagen).' , link: '/livraison', linkLabel: 'Lieferung ansehen' },
+  { icon: CreditCard, title: 'Paiement virement SEPA', text: 'Bestellung confirmée immédiatement, règlement pro virement IBAN/BIC.', link: '/paiement', linkLabel: 'Zahlung ansehen' },
+  { icon: MapPin, title: 'Zones desservies', text: 'Herschberg und Umgebung. Geben Sie Ihre PLZ ein, um die Lieferung zu prüfen.', link: '/livraison', linkLabel: 'Lieferung prüfen' },
+  { icon: Phone, title: 'Besoin d’aide / devis', text: 'Une question sur un Produkt, un volume ou un accès ? Kontaktez-nous.', link: '/contact', linkLabel: 'Kontakt' },
 ];
 
 export function DeliveryPaymentCardsSection() {
@@ -12,7 +12,7 @@ export function DeliveryPaymentCardsSection() {
     <section className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <p className="text-xs font-semibold tracking-wide text-[#164E38]">Livraison & paiement</p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Commander en toute simplicité</h2>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Bestellungr en toute simplicité</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => {
             const Icon = c.icon;

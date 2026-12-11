@@ -185,7 +185,7 @@ export default function App() {
           productId: `euro-${row.id}`,
           name: `${row.species} Européen (${row.group})`,
           speciesLabel: `${row.botanicalName} · ${row.density}`,
-          unitLabel: 'par stère',
+          unitLabel: 'pro Ster',
           length,
           unitPriceEur: discounted,
           quantity: 1,

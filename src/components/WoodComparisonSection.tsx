@@ -35,7 +35,7 @@ export function WoodComparisonSection() {
         <div className="mt-8 overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white">
           <div className="hidden md:block">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-[#FAF8F4] text-xs font-semibold uppercase tracking-wide text-[#7A7A72]">
+              <thead className="bg-[#FAF8F4] text-xs font-semibold uppercase tracking-wide text-[#7A857D]">
                 <tr>
                   <th className="px-6 py-4">Holzart</th>
                   <th className="px-6 py-4">Brennwert</th>
@@ -48,7 +48,7 @@ export function WoodComparisonSection() {
                   <tr key={r.name}>
                     <td className="px-6 py-4">
                       <span className="block font-semibold text-[#1C1C1A]">{r.name}</span>
-                      <span className="text-xs text-[#7A7A72]">{r.note}</span>
+                      <span className="text-xs text-[#7A857D]">{r.note}</span>
                     </td>
                     <td className="px-6 py-4 font-mono text-[#1C1C1A] tabular-nums">{r.heat}</td>
                     <td className="px-6 py-4 text-[#5C5C57]">{r.burn}</td>
@@ -67,9 +67,9 @@ export function WoodComparisonSection() {
                   <span className="rounded-full bg-[#1F4D3A]/8 px-2.5 py-1 text-[11px] font-medium text-[#1F4D3A]">{r.note}</span>
                 </div>
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
-                  <div className="flex justify-between gap-4"><dt className="text-[#7A7A72]">Brennwert</dt><dd className="font-mono text-[#1C1C1A]">{r.heat}</dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-[#7A7A72]">Brennverhalten</dt><dd className="text-right text-[#5C5C57]">{r.burn}</dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-[#7A7A72]">Empfohlen für</dt><dd className="text-right text-[#5C5C57]">{r.use}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#7A857D]">Brennwert</dt><dd className="font-mono text-[#1C1C1A]">{r.heat}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#7A857D]">Brennverhalten</dt><dd className="text-right text-[#5C5C57]">{r.burn}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-[#7A857D]">Empfohlen für</dt><dd className="text-right text-[#5C5C57]">{r.use}</dd></div>
                 </dl>
               </div>
             ))}

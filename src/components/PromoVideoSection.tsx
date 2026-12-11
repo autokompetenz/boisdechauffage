@@ -74,7 +74,7 @@ export function PromoVideoSection({ promo }: { promo?: PromoSettings }) {
           <button
             type="button"
             onClick={reopen}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#D6D0C6] bg-white px-4 py-2 text-sm font-semibold text-[#1C1C1A] hover:bg-[#FAF8F4]"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#D7DDD8] bg-white px-4 py-2 text-sm font-semibold text-[#1C1C1A] hover:bg-[#FAF8F4]"
           >
             <Play className="h-4 w-4 text-[#1F4D3A]" aria-hidden="true" />
             Video ansehen

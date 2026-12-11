@@ -12,7 +12,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
               <div className="border-b border-slate-200 pb-5">
-                <p className="text-xs font-semibold tracking-wide text-[#164E38]">
+                <p className="text-xs font-semibold tracking-wide text-[#215732]">
                   Règlement sécurisé · Zone SEPA
                 </p>
                 <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -27,7 +27,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
 
               <ol className="mt-6 space-y-4 text-sm">
                 <li className="flex gap-4">
-                  <span className="font-mono text-sm font-bold text-[#164E38]">01</span>
+                  <span className="font-mono text-sm font-bold text-[#215732]">01</span>
                   <div>
                     <p className="font-semibold text-slate-900">
                       Sélectionnez vos Sters ou palettes
@@ -39,7 +39,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="font-mono text-sm font-bold text-[#164E38]">02</span>
+                  <span className="font-mono text-sm font-bold text-[#215732]">02</span>
                   <div>
                     <p className="font-semibold text-slate-900">
                       Obtenez immédiatement l’IBAN, le BIC et Ihre référence
@@ -51,7 +51,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="font-mono text-sm font-bold text-[#164E38]">03</span>
+                  <span className="font-mono text-sm font-bold text-[#215732]">03</span>
                   <div>
                     <p className="font-semibold text-slate-900">
                       Réservation garantie 5 jours &amp; expédition 72h
@@ -71,7 +71,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                 <button
                   type="button"
                   onClick={onOpenCart}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#215732] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1A4728] whitespace-nowrap"
                 >
                   Warenkorb öffnen
                 </button>

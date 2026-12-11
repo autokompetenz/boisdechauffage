@@ -23,7 +23,7 @@ export function LegalSection() {
   return (
     <section id="infos-legales" className="border-t border-slate-200 bg-slate-50/70">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-wide text-[#164E38]">Informations pratiques</p>
+        <p className="text-xs font-semibold tracking-wide text-[#215732]">Informations pratiques</p>
         <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900">Lieferung, paiement & conditions</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {BLOCKS.map((b) => (

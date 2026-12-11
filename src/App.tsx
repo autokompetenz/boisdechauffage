@@ -20,6 +20,7 @@ import { PromoVideoSection } from './components/PromoVideoSection';
 import { ShopStepsSection } from './components/ShopStepsSection';
 import { CategoryShopSection } from './components/CategoryShopSection';
 import { FaqSection } from './components/FaqSection';
+import { LogisticsSection } from './components/LogisticsSection';
 import { HomeCatalogSection } from './components/HomeCatalogSection';
 import { BedarfRechnerSection } from './components/BedarfRechnerSection';
 import {
@@ -149,10 +150,11 @@ export default function App() {
           length,
           unitPriceEur,
           quantity,
-          image: product.image,
+          image: product.image || product.images?.[0] || '',
         },
       ];
     });
+    window.dispatchEvent(new CustomEvent('bs:add-to-cart', { detail: { name: product.name, qty: quantity } }));
   };
 
   const handleAddEuropeanSpecies = (row: EuropeanSpeciesRow) => {
@@ -376,6 +378,7 @@ export default function App() {
         <HomeCatalogSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
         <BedarfRechnerSection products={allProducts} onAddToCart={handleAddToCart} />
         <ShopStepsSection />
+        <LogisticsSection />
         <TestimonialsSection />
         <FaqSection />
       </main>

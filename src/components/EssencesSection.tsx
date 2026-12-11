@@ -69,7 +69,7 @@ export function EssencesSection({
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-[#164E38]">
+              <p className="text-xs font-semibold tracking-wide text-[#215732]">
                 02. Essences de bois de chauffage en Europe
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
@@ -95,7 +95,7 @@ export function EssencesSection({
                       onClick={() => setSurface(tier)}
                       className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                         surface === tier
-                          ? 'bg-[#164E38] text-white'
+                          ? 'bg-[#215732] text-white'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -110,7 +110,7 @@ export function EssencesSection({
                     onClick={() => setRole('appoint')}
                     className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                       role === 'appoint'
-                        ? 'bg-[#164E38] text-white'
+                        ? 'bg-[#215732] text-white'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -121,7 +121,7 @@ export function EssencesSection({
                     onClick={() => setRole('principal')}
                     className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                       role === 'principal'
-                        ? 'bg-[#164E38] text-white'
+                        ? 'bg-[#215732] text-white'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -143,7 +143,7 @@ export function EssencesSection({
                 <button
                   type="button"
                   onClick={handleAddRecommended}
-                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#164E38] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap sm:min-h-[36px] sm:w-auto sm:py-1.5"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#215732] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1A4728] whitespace-nowrap sm:min-h-[36px] sm:w-auto sm:py-1.5"
                 >
                   {addedEstimate ? (
                     <>
@@ -176,7 +176,7 @@ export function EssencesSection({
                   onClick={() => setGroupFilter(filter.id)}
                   className={`min-h-[38px] shrink-0 rounded-md px-3 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap sm:min-h-[34px] sm:py-1.5 ${
                     groupFilter === filter.id
-                      ? 'bg-[#164E38] text-white'
+                      ? 'bg-[#215732] text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -198,7 +198,7 @@ export function EssencesSection({
                     <h3 className="text-base font-bold text-slate-900">{row.species}</h3>
                     <p className="text-xs italic text-slate-500">{row.botanicalName}</p>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#164E38]">
+                  <span className="font-mono text-xs font-semibold text-[#215732]">
                     Groupe {row.group}
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export function EssencesSection({
                     <button
                       type="button"
                       onClick={() => handleOrderSpeciesRow(row)}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#164E38] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#113D2B] whitespace-nowrap"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#215732] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1A4728] whitespace-nowrap"
                     >
                       {addedRowId === row.id ? (
                         <>
@@ -276,7 +276,7 @@ export function EssencesSection({
                       </span>
                     </td>
                     <td className="px-5 py-4 text-slate-600">{row.regions}</td>
-                    <td className="px-5 py-4 font-mono text-xs font-semibold text-[#164E38]">
+                    <td className="px-5 py-4 font-mono text-xs font-semibold text-[#215732]">
                       {row.group}
                     </td>
                     <td className="px-5 py-4 font-mono text-slate-900 tabular-nums">
@@ -294,7 +294,7 @@ export function EssencesSection({
                         <button
                           type="button"
                           onClick={() => handleOrderSpeciesRow(row)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:border-[#164E38] hover:bg-[#164E38] hover:text-white whitespace-nowrap"
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:border-[#215732] hover:bg-[#215732] hover:text-white whitespace-nowrap"
                         >
                           {addedRowId === row.id ? (
                             <>

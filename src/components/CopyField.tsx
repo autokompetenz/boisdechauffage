@@ -37,7 +37,7 @@ export function CopyField({
     <div
       className={`flex flex-col gap-3 rounded-lg border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${
         highlight
-          ? 'border-[#164E38]/30 bg-[#164E38]/[0.03]'
+          ? 'border-[#215732]/30 bg-[#215732]/[0.03]'
           : 'border-slate-200 bg-white'
       }`}
     >
@@ -54,13 +54,13 @@ export function CopyField({
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-[#164E38] hover:bg-white hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:min-h-[36px] sm:w-auto whitespace-nowrap"
+        className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-[#215732] hover:bg-white hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#215732] sm:min-h-[36px] sm:w-auto whitespace-nowrap"
         aria-label={`Kopieren ${label}`}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-[#164E38]" aria-hidden="true" />
-            <span className="text-[#164E38]">Kopiert</span>
+            <Check className="h-3.5 w-3.5 text-[#215732]" aria-hidden="true" />
+            <span className="text-[#215732]">Kopiert</span>
           </>
         ) : (
           <>

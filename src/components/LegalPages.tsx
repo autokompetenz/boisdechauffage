@@ -5,12 +5,12 @@ function PageShell({ title, subtitle, children }: { title: string; subtitle?: st
   return (
     <div className="bg-white min-h-screen">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#52525B] hover:text-[#141413]">
+        <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#5C6760] hover:text-[#1A1D1A]">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Zurück zur Startseite
         </a>
-        <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-[#141413]">{title}</h1>
-        {subtitle && <p className="mt-2 text-sm text-[#52525B]">{subtitle}</p>}
-        <div className="mt-8 space-y-8 text-sm leading-relaxed text-[#52525B]">{children}</div>
+        <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-[#1A1D1A]">{title}</h1>
+        {subtitle && <p className="mt-2 text-sm text-[#5C6760]">{subtitle}</p>}
+        <div className="mt-8 space-y-8 text-sm leading-relaxed text-[#5C6760]">{children}</div>
       </div>
     </div>
   );
@@ -19,7 +19,7 @@ function PageShell({ title, subtitle, children }: { title: string; subtitle?: st
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-lg font-semibold text-[#141413]">{title}</h2>
+      <h2 className="text-lg font-semibold text-[#1A1D1A]">{title}</h2>
       <div className="mt-2 space-y-2">{children}</div>
     </section>
   );
@@ -29,9 +29,9 @@ export function MentionsLegalesPage() {
   return (
     <PageShell title="Impressum" subtitle="Rechtliche Angaben zum Anbieter dieser Website.">
       <Section title="Anbieter">
-        <p><strong className="text-[#141413]">Brennholz Schneble GmbH</strong></p>
+        <p><strong className="text-[#1A1D1A]">Brennholz Schneble GmbH</strong></p>
         <p>In der Lach 6, 66919 Herschberg, Deutschland</p>
-        <p>E-Mail: <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a></p>
+        <p>E-Mail: <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a></p>
         {BANK_COORDINATES.phone.startsWith('[') ? null : <p>Telefon: {BANK_COORDINATES.phone}</p>}
       </Section>
       <Section title="Vertretungsberechtigte Geschäftsführer">
@@ -78,7 +78,7 @@ export function CgvPage() {
         <p>Die Ware bleibt bis zur vollständigen Bezahlung Eigentum der Brennholz Schneble GmbH.</p>
       </Section>
       <Section title="7. Reklamationen">
-        <p>Transportschäden, Mengenabweichungen oder Mängel bitte innerhalb von 48 Stunden nach Lieferung mit Fotos und Bestellreferenz melden an <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
+        <p>Transportschäden, Mengenabweichungen oder Mängel bitte innerhalb von 48 Stunden nach Lieferung mit Fotos und Bestellreferenz melden an <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
       </Section>
       <Section title="8. Anwendbares Recht">
         <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts, soweit dem keine zwingenden Verbraucherschutzvorschriften entgegenstehen.</p>
@@ -91,7 +91,7 @@ export function ConfidentialitePage() {
   return (
     <PageShell title="Datenschutzerklärung" subtitle="Informationen zur Verarbeitung personenbezogener Daten.">
       <Section title="Verantwortlicher">
-        <p>Brennholz Schneble GmbH, In der Lach 6, 66919 Herschberg, Deutschland — <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
+        <p>Brennholz Schneble GmbH, In der Lach 6, 66919 Herschberg, Deutschland — <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
       </Section>
       <Section title="Erhobene Daten">
         <p>Bei Bestellung oder Anfrage: Name, E-Mail-Adresse, Telefon, Adresse, Postleitzahl, Stadt, Lieferhinweise und Bestellinhalte.</p>
@@ -109,7 +109,7 @@ export function ConfidentialitePage() {
         <p>Bestelldaten werden nur so lange gespeichert, wie es für die Abwicklung und gesetzliche Aufbewahrungspflichten erforderlich ist.</p>
       </Section>
       <Section title="Ihre Rechte">
-        <p>Sie haben Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit gemäß DSGVO. Kontakt: <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
+        <p>Sie haben Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit gemäß DSGVO. Kontakt: <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a>.</p>
       </Section>
       <Section title="Lokaler Speicher">
         <p>Diese Website nutzt den lokalen Browserspeicher (localStorage) für Warenkorb und Einstellungen. Analyse- oder Marketing-Cookies werden nur eingesetzt, wenn sie ausdrücklich integriert werden.</p>
@@ -125,7 +125,7 @@ export function RetractionPage() {
         <p>Verbraucher haben grundsätzlich das Recht, einen Vertrag innerhalb von 14 Tagen ohne Angabe von Gründen zu widerrufen, sofern keine gesetzlichen Ausnahmen vorliegen.</p>
       </Section>
       <Section title="Ausübung des Widerrufs">
-        <p>Um Ihr Widerrufsrecht auszuüben, kontaktieren Sie uns unter <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a> mit Ihrem Namen, Ihrer Adresse, der Bestellreferenz und einer eindeutigen Erklärung.</p>
+        <p>Um Ihr Widerrufsrecht auszuüben, kontaktieren Sie uns unter <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a> mit Ihrem Namen, Ihrer Adresse, der Bestellreferenz und einer eindeutigen Erklärung.</p>
       </Section>
       <Section title="Folgen des Widerrufs">
         <p>Im Falle eines wirksamen Widerrufs erstatten wir alle erhaltenen Zahlungen gemäß den gesetzlichen Vorschriften. Rücksendekosten können je nach Fall vom Verbraucher zu tragen sein.</p>
@@ -134,7 +134,7 @@ export function RetractionPage() {
         <p>Für bestimmte Waren oder Lieferungen können besondere gesetzliche Bedingungen gelten. Bitte prüfen Sie im Einzelfall die konkrete Vertragslage.</p>
       </Section>
       <Section title="Kontakt">
-        <p>Brennholz Schneble GmbH, In der Lach 6, 66919 Herschberg, Deutschland — <a className="text-[#B84A14] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a></p>
+        <p>Brennholz Schneble GmbH, In der Lach 6, 66919 Herschberg, Deutschland — <a className="text-[#D96B27] underline" href={`mailto:${BANK_COORDINATES.email}`}>{BANK_COORDINATES.email}</a></p>
       </Section>
     </PageShell>
   );

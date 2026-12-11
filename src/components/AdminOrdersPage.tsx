@@ -200,7 +200,7 @@ export function AdminOrdersPage() {
       <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto flex min-h-screen max-w-md items-center px-4 py-10">
           <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
+            <p className="text-xs font-semibold tracking-wide text-[#215732]">Brennholz Schneble GmbH</p>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Espace admin</h1>
             <p className="mt-2 text-sm text-slate-600">Admin-Passwort eingeben, um den Verwaltungsbereich zu öffnen.</p>
 
@@ -222,7 +222,7 @@ export function AdminOrdersPage() {
             <button
               onClick={() => void load()}
               disabled={loading || !secret}
-              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#164E38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60"
+              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#215732] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A4728] disabled:opacity-60"
             >
               {loading ? 'Prüfung…' : 'Zum Adminbereich'}
             </button>
@@ -239,13 +239,13 @@ export function AdminOrdersPage() {
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#164E38]">Brennholz Schneble GmbH</p>
+            <p className="text-xs font-semibold tracking-wide text-[#215732]">Brennholz Schneble GmbH</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Admin – Bestellungen</h1>
             <p className="mt-1 text-sm text-slate-600">Bestellübersicht (Neon) und Zahlungseinstellungen.</p>
           </div>
           <div className="flex items-center gap-4">
             <button onClick={() => { localStorage.removeItem('bs_admin_secret'); setAuthed(false); setSecret(''); setOrders([]); }} className="text-sm font-semibold text-slate-600 hover:text-slate-900">Abmelden</button>
-            <a href="/" className="text-sm font-semibold text-[#164E38] underline-offset-4 hover:underline">← Zurück zur Website</a>
+            <a href="/" className="text-sm font-semibold text-[#215732] underline-offset-4 hover:underline">← Zurück zur Website</a>
           </div>
         </div>
 
@@ -257,7 +257,7 @@ export function AdminOrdersPage() {
               <h2 className="text-base font-bold text-slate-900">Zahlungsdaten (Überweisung)</h2>
               <p className="mt-1 text-sm text-slate-600">Diese Informationen werden dem Kunden bei der Bestellbestätigung angezeigt und in der E-Mail verwendet.</p>
             </div>
-            <button onClick={() => void savePayment()} disabled={savingPayment} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+            <button onClick={() => void savePayment()} disabled={savingPayment} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#215732] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1A4728] disabled:opacity-60">
               {savingPayment ? 'Speichern…' : 'Speichern'}
             </button>
           </div>
@@ -289,7 +289,7 @@ export function AdminOrdersPage() {
               <h2 className="text-base font-bold text-slate-900">Video (Modal)</h2>
               <p className="mt-1 text-sm text-slate-600">Zeigt ein Video als Modal auf der Startseite. Unterstützt MP4-Link oder YouTube/Vimeo.</p>
             </div>
-            <button onClick={() => void savePromo()} disabled={savingPromo} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+            <button onClick={() => void savePromo()} disabled={savingPromo} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#215732] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1A4728] disabled:opacity-60">
               {savingPromo ? 'Speichern…' : 'Speichern'}
             </button>
           </div>
@@ -361,7 +361,7 @@ export function AdminOrdersPage() {
                 type="file"
                 accept="image/*"
                 multiple
-                className="mt-2 block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-[#164E38] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#113D2B]"
+                className="mt-2 block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-[#215732] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#1A4728]"
                 onChange={async (e) => {
                   const files = Array.from(e.target.files || []);
                   if (!files.length) return;
@@ -422,7 +422,7 @@ export function AdminOrdersPage() {
             </label>
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <button onClick={() => void addCustomProduct()} disabled={savingProducts} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#164E38] px-5 py-2 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+            <button onClick={() => void addCustomProduct()} disabled={savingProducts} className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#215732] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1A4728] disabled:opacity-60">
               {savingProducts ? 'Speichern…' : 'Produkt hinzufügen'}
             </button>
             {productMsg && <p className="text-sm text-slate-700">{productMsg}</p>}

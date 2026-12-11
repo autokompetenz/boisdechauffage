@@ -61,7 +61,7 @@ export function BestSellersSection({ products, onAddToCart, onSelectProduct }: P
                 type="button"
                 onClick={() => setType(f.id)}
                 className={`min-h-[40px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                  type === f.id ? 'border-[#1F4D3A] bg-[#1F4D3A] text-white' : 'border-[#E7E2D9] bg-white text-[#5C5C57] hover:border-[#A8A8A0]'
+                  type === f.id ? 'border-[#1F4D3A] bg-[#1F4D3A] text-white' : 'border-[#E7E2D9] bg-white text-[#5C5C57] hover:border-[#9AA39D]'
                 }`}
               >
                 {f.label}
@@ -75,7 +75,7 @@ export function BestSellersSection({ products, onAddToCart, onSelectProduct }: P
                 type="button"
                 onClick={() => setLength(f.id)}
                 className={`min-h-[40px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                  length === f.id ? 'border-[#D86A1C] bg-[#D86A1C]/10 text-[#D86A1C]' : 'border-[#E7E2D9] bg-white text-[#5C5C57] hover:border-[#A8A8A0]'
+                  length === f.id ? 'border-[#D86A1C] bg-[#D86A1C]/10 text-[#D86A1C]' : 'border-[#E7E2D9] bg-white text-[#5C5C57] hover:border-[#9AA39D]'
                 }`}
               >
                 {f.label}
@@ -94,7 +94,7 @@ export function BestSellersSection({ products, onAddToCart, onSelectProduct }: P
             </p>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="/contact" className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1F4D3A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#183D2E]">Angebot anfragen</a>
-              <a href="/catalogue" className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6D0C6] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C1C1A] hover:bg-[#FAF8F4]">Zum Shop</a>
+              <a href="/catalogue" className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D7DDD8] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C1C1A] hover:bg-[#FAF8F4]">Zum Shop</a>
             </div>
           </div>
         ) : (

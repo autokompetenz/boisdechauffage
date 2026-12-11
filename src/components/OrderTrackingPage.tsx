@@ -51,7 +51,7 @@ export function OrderTrackingPage() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Zurück à l’accueil
           </a>
-          <p className="mt-5 text-xs font-semibold tracking-wide text-[#164E38]">Bestellung verfolgen</p>
+          <p className="mt-5 text-xs font-semibold tracking-wide text-[#215732]">Bestellung verfolgen</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Meine Bestellung verfolgen</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
             Saisissez Ihre référence de commande (ex. <span className="font-mono">BS-2026-1234</span>) et l’adresse email utilisée lors de l’achat.
@@ -72,7 +72,7 @@ export function OrderTrackingPage() {
             </label>
           </div>
           {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
-          <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#164E38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113D2B] disabled:opacity-60">
+          <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#215732] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A4728] disabled:opacity-60">
             <Search className="h-4 w-4" aria-hidden="true" />
             {loading ? 'Recherche…' : 'Meine Bestellung verfolgen'}
           </button>
@@ -89,7 +89,7 @@ export function OrderTrackingPage() {
                 </div>
                 <div className="rounded-lg bg-slate-50 px-4 py-3">
                   <p className="text-xs font-semibold text-slate-500">Status</p>
-                  <p className="mt-1 text-sm font-bold text-[#164E38]">{STATUS_LABELS[order.status] || order.status}</p>
+                  <p className="mt-1 text-sm font-bold text-[#215732]">{STATUS_LABELS[order.status] || order.status}</p>
                 </div>
               </div>
 
@@ -99,10 +99,10 @@ export function OrderTrackingPage() {
                     const done = currentIndex >= idx;
                     const current = currentIndex === idx;
                     return (
-                      <li key={step} className={`rounded-lg border px-3 py-3 text-xs ${done ? 'border-[#164E38]/30 bg-[#164E38]/5' : 'border-slate-200 bg-white'}`}>
+                      <li key={step} className={`rounded-lg border px-3 py-3 text-xs ${done ? 'border-[#215732]/30 bg-[#215732]/5' : 'border-slate-200 bg-white'}`}>
                         <div className="flex items-center gap-2">
-                          <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${done ? 'bg-[#164E38] text-white' : 'bg-slate-100 text-slate-500'}`}>{idx + 1}</span>
-                          <span className={`font-semibold ${current ? 'text-[#164E38]' : done ? 'text-slate-800' : 'text-slate-500'}`}>{STATUS_LABELS[step]}</span>
+                          <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${done ? 'bg-[#215732] text-white' : 'bg-slate-100 text-slate-500'}`}>{idx + 1}</span>
+                          <span className={`font-semibold ${current ? 'text-[#215732]' : done ? 'text-slate-800' : 'text-slate-500'}`}>{STATUS_LABELS[step]}</span>
                         </div>
                       </li>
                     );
@@ -139,8 +139,8 @@ export function OrderTrackingPage() {
               </ul>
 
               <div className="mt-5 flex items-start gap-3 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
-                <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#164E38]" aria-hidden="true" />
-                <p>Bei Fragen kontaktieren Sie uns unter <a className="font-semibold text-[#164E38] underline-offset-4 hover:underline" href="mailto:kontakt@brennholz-schneblegmbh.com">kontakt@brennholz-schneblegmbh.com</a> und geben Sie Ihre Bestellreferenz an.</p>
+                <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#215732]" aria-hidden="true" />
+                <p>Bei Fragen kontaktieren Sie uns unter <a className="font-semibold text-[#215732] underline-offset-4 hover:underline" href="mailto:kontakt@brennholz-schneblegmbh.com">kontakt@brennholz-schneblegmbh.com</a> und geben Sie Ihre Bestellreferenz an.</p>
               </div>
             </section>
           </div>

@@ -66,29 +66,29 @@ export function PromoVideoSection({ promo }: { promo?: PromoSettings }) {
   return (
     <>
       {/* Petit déclencheur discret */}
-      <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <p className="text-sm text-slate-700">
-            <span className="font-semibold text-slate-900">{promo!.title || 'Découvrez notre bois en vidéo'}</span>
+      <div className="border-y border-[#E4E4E7] bg-white">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <p className="text-sm text-[#52525B]">
+            <span className="font-semibold text-[#18181B]">{promo!.title || 'Unser Holz in Aktion'}</span>
           </p>
           <button
             type="button"
             onClick={reopen}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-4 py-2 text-sm font-semibold text-[#18181B] hover:bg-[#F8F7F4]"
           >
-            <Play className="h-4 w-4 text-[#164E38]" aria-hidden="true" />
-            Voir la vidéo
+            <Play className="h-4 w-4 text-[#1E3A2F]" aria-hidden="true" />
+            Video ansehen
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={promo!.title || 'Vidéo'}>
-          <button type="button" className="absolute inset-0 bg-slate-900/70" aria-label="Fermer" onClick={close} />
+        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={promo!.title || 'Video'}>
+          <button type="button" className="absolute inset-0 bg-slate-900/70" aria-label="Schließen" onClick={close} />
           <div className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl">
             <div className="flex items-center justify-between gap-3 bg-slate-950/90 px-4 py-3 text-white">
-              <p className="truncate text-sm font-semibold">{promo!.title || 'Vidéo'}</p>
-              <button type="button" onClick={close} className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/10" aria-label="Fermer la vidéo">
+              <p className="truncate text-sm font-semibold">{promo!.title || 'Video'}</p>
+              <button type="button" onClick={close} className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/10" aria-label="Schließen la vidéo">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -96,7 +96,7 @@ export function PromoVideoSection({ promo }: { promo?: PromoSettings }) {
               {embed ? (
                 <iframe
                   src={embed}
-                  title={promo!.title || 'Vidéo'}
+                  title={promo!.title || 'Video'}
                   className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -104,7 +104,7 @@ export function PromoVideoSection({ promo }: { promo?: PromoSettings }) {
               ) : mp4 ? (
                 <video className="h-full w-full" controls autoPlay muted playsInline preload="metadata" poster={promo!.posterUrl || undefined}>
                   <source src={promo!.videoUrl} type="video/mp4" />
-                  Votre navigateur ne supporte pas la lecture vidéo.
+                  Ihr Browser unterstützt die Videowiedergabe nicht.
                 </video>
               ) : (
                 <video className="h-full w-full" controls autoPlay muted playsInline preload="metadata" poster={promo!.posterUrl || undefined} src={promo!.videoUrl} />

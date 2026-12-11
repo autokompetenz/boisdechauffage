@@ -60,7 +60,7 @@ export function ProductModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fermer la fiche produit"
+          aria-label="Schließen la fiche produit"
           className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white/95 text-slate-900 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38] sm:top-4 sm:right-4"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -97,36 +97,36 @@ export function ProductModal({
                 <span className="font-mono text-base text-slate-400 line-through tabular-nums">{formatEur(getOriginalUnitPrice(product, selectedLength))}</span>
                 <span className="font-mono text-2xl font-bold text-[#B91C1C] tabular-nums">{formatEur(unitPrice)}</span>
                 <span className="rounded bg-red-50 px-2 py-0.5 text-xs font-bold text-[#B91C1C]">-{DISCOUNT_PERCENT}%</span>
-                <span className="text-sm text-slate-500">TTC {product.unitLabel}</span>
+                <span className="text-sm text-slate-500">inkl. MwSt. {product.unitLabel}</span>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-600">{product.description}</p>
 
               <dl className="mt-6 space-y-2.5 border-y border-slate-200 py-4 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Humidité</dt>
+                  <dt className="text-slate-500">Feuchte</dt>
                   <dd className="font-mono font-semibold text-slate-900 tabular-nums">
                     {product.moisture}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Pouvoir calorifique</dt>
+                  <dt className="text-slate-500">Brennwert</dt>
                   <dd className="font-mono font-semibold text-slate-900 tabular-nums">
                     {product.calorificPower}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Origine</dt>
+                  <dt className="text-slate-500">Herkunft</dt>
                   <dd className="text-right font-medium text-slate-900">{product.origin}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Séchage</dt>
+                  <dt className="text-slate-500">Trocknung</dt>
                   <dd className="text-right font-medium text-slate-900">{product.dryingMethod}</dd>
                 </div>
               </dl>
 
               <div className="mt-5">
-                <span className="block text-xs font-medium text-slate-500">Longueur de coupe</span>
+                <span className="block text-xs font-medium text-slate-500">Länge de coupe</span>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {product.availableLengths.map((length) => {
                     const priceForLength = getUnitPrice(product, length);
@@ -177,7 +177,7 @@ export function ProductModal({
                 onClick={handleConfirm}
                 className="flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-lg bg-[#164E38] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E38]"
               >
-                <span>Ajouter au panier</span>
+                <span>In den Warenkorb</span>
                 <span className="font-mono tabular-nums opacity-95">· {formatEur(lineTotal)}</span>
               </button>
             </div>

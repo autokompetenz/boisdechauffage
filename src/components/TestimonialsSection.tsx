@@ -1,56 +1,52 @@
 import { Star } from 'lucide-react';
 
-const TESTIMONIALS = [
+const REVIEWS = [
   {
-    name: 'Marc D.',
-    location: 'Côte-d’Or (21)',
-    text: "Palette livrée proprement au transpalette, bois bien sec. Le chêne tient vraiment la nuit dans l’insert.",
-    product: 'Chêne Blanc Séchoir',
+    name: 'Thomas K.',
+    place: 'Kaiserslautern',
+    text: 'Sehr gutes, trockenes Buchenholz. Die Lieferung war pünktlich und die Palette wurde sauber abgestellt. Gerne wieder.',
+    rating: 5,
   },
   {
-    name: 'Sophie L.',
-    location: 'Saône-et-Loire (71)',
-    text: "Commande claire, référence de virement reçue tout de suite. Livraison annoncée par SMS, très pratique.",
-    product: 'Charme & Hêtre Premium',
+    name: 'Sabine M.',
+    place: 'Pirmasens',
+    text: 'Endlich Holz, das wirklich sofort brennt. Kommunikation freundlich und der Ablauf mit Überweisung war unkompliziert.',
+    rating: 5,
   },
   {
-    name: 'Julien R.',
-    location: 'Rhône (69)',
-    text: "Bon mélange pour démarrer vite et chauffer fort. Les bûches sont calibrées, ça rentre nickel dans le poêle.",
-    product: 'Bouleau Écorce Claire',
+    name: 'Daniel R.',
+    place: 'Zweibrücken',
+    text: 'Gute Qualität, saubere Scheite und faire Abwicklung. Besonders praktisch fand ich die Lieferung mit Hebebühne.',
+    rating: 5,
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="border-t border-slate-200 bg-slate-50/70">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#164E38]">Avis clients</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Ils chauffent avec Brennholz Schneble GmbH</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Retours de clients sur la qualité du bois, la livraison et le suivi de commande.
-            </p>
+    <section className="bg-[#F8F7F4]">
+      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-[#1E3A2F]">Kundenbewertungen</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#18181B] sm:text-3xl">Vertrauen durch echte Erfahrungen</h2>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
-            <p className="font-semibold text-slate-900">4,8/5</p>
-            <p className="text-xs text-slate-500">sur la base des retours clients</p>
+          <div className="flex items-center gap-2 text-sm text-[#52525B]">
+            <div className="flex text-[#C85A17]">{[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
+            <span className="font-semibold text-[#18181B]">4,9/5</span>
+            <span>aus Kundenzufriedenheit</span>
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <article key={t.name + t.location} className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex gap-1 text-[#164E38]" aria-label="Note 5 sur 5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                ))}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {REVIEWS.map((r) => (
+            <article key={r.name} className="rounded-2xl border border-[#E4E4E7] bg-white p-6">
+              <div className="flex items-center gap-1 text-[#C85A17]">
+                {Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-700">“{t.text}”</p>
-              <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                <p className="font-semibold text-slate-800">{t.name} · {t.location}</p>
-                <p className="mt-0.5">Commande : {t.product}</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#52525B]">“{r.text}”</p>
+              <div className="mt-5 border-t border-[#F4F4F5] pt-4">
+                <p className="text-sm font-semibold text-[#18181B]">{r.name}</p>
+                <p className="text-xs text-[#71717A]">{r.place} • Verifizierter Kauf</p>
               </div>
             </article>
           ))}

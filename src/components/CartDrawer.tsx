@@ -36,7 +36,7 @@ const INITIAL_CUSTOMER: CustomerDetails = {
 
 const STEPS: { id: DrawerStep; label: string }[] = [
   { id: 'cart', label: 'Panier' },
-  { id: 'shipping', label: 'Livraison' },
+  { id: 'shipping', label: 'Lieferung' },
   { id: 'payment', label: 'Confirmation' },
 ];
 
@@ -140,22 +140,22 @@ export function CartDrawer({
     <body>
       <h1>Brennholz Schneble GmbH — Bon de commande / virement SEPA</h1>
       <p class="muted">Référence <strong class="mono">${order.reference}</strong> · ${new Date(order.createdAtIso).toLocaleString('fr-FR')} · Statut : En attente de virement</p>
-      <div class="box"><h2>Client / Livraison</h2>
+      <div class="box"><h2>Client / Lieferung</h2>
         <div>${order.customer.fullName}</div><div>${order.customer.address}</div><div>${order.customer.postalCode} ${order.customer.city}</div>
         <div>${order.customer.email} · ${order.customer.phone}</div>
-        <div>Créneau : ${slotLabel} · Accès : ${accessLabel}</div>
+        <div>Zeitfenster : ${slotLabel} · Accès : ${accessLabel}</div>
         ${order.deliveryZone ? `<div>Zone : ${order.deliveryZone} (${order.deliveryDelay || ''})</div>` : ''}
         ${order.customer.deliveryNotes ? `<div>Notes : ${order.customer.deliveryNotes}</div>` : ''}
       </div>
       <div class="box"><h2>Articles</h2>
-        <table><thead><tr><th>Produit</th><th>Qté</th><th class="right">Total</th></tr></thead><tbody>
+        <table><thead><tr><th>Produit</th><th>Qté</th><th class="right">Gesamt</th></tr></thead><tbody>
         ${order.items.map((item) => `<tr><td>${item.name} (${item.length})</td><td>${item.quantity}</td><td class="right">${formatEur(item.unitPriceEur * item.quantity)}</td></tr>`).join('')}
         </tbody></table>
-        <p class="right">Sous-total : <strong>${formatEur(order.subtotalEur)}</strong></p>
-        <p class="right">Livraison : <strong>${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</strong></p>
-        <p class="right total">Total à virer : ${formatEur(order.totalEur)}</p>
+        <p class="right">Zwischensumme : <strong>${formatEur(order.subtotalEur)}</strong></p>
+        <p class="right">Lieferung : <strong>${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}</strong></p>
+        <p class="right total">Gesamt à virer : ${formatEur(order.totalEur)}</p>
       </div>
-      <div class="box"><h2>Coordonnées bancaires (virement SEPA)</h2>
+      <div class="box"><h2>Kontaktdaten bancaires (virement SEPA)</h2>
         <div>Titulaire : <strong>${bank.accountHolder}</strong></div>
         <div>Banque : ${bank.bankName}</div>
         <div>IBAN : <strong class="mono">${bank.iban}</strong></div>
@@ -193,8 +193,8 @@ export function CartDrawer({
       `${order.customer.fullName}`,
       `${order.customer.address}`,
       `${order.customer.postalCode} ${order.customer.city}`,
-      `Tél : ${order.customer.phone} | Email : ${order.customer.email}`,
-      `Créneau : ${slotLabel} | Accès : ${accessLabel}`,
+      `Tél : ${order.customer.phone} | E-Mail : ${order.customer.email}`,
+      `Zeitfenster : ${slotLabel} | Accès : ${accessLabel}`,
       order.deliveryZone ? `Zone : ${order.deliveryZone}` : '',
       order.deliveryDelay ? `Délai estimé : ${order.deliveryDelay}` : '',
       order.customer.deliveryNotes ? `Instructions : ${order.customer.deliveryNotes}` : '',
@@ -206,8 +206,8 @@ export function CartDrawer({
             item.unitPriceEur * item.quantity
           )}`
       ),
-      `Sous-total : ${formatEur(order.subtotalEur)}`,
-      `Livraison palette : ${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}`,
+      `Zwischensumme : ${formatEur(order.subtotalEur)}`,
+      `Lieferung palette : ${order.shippingEur === 0 ? 'Offerte' : formatEur(order.shippingEur)}`,
       `TOTAL TTC A REGLER : ${formatEur(order.totalEur)}`,
       ``,
       `COORDONNEES BANCAIRES (VIREMENT SEPA)`,
@@ -249,14 +249,14 @@ export function CartDrawer({
               <button
                 type="button"
                 onClick={() => setStep('cart')}
-                aria-label="Retour au panier"
+                aria-label="Zurück au panier"
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
             <h2 className="text-lg font-bold tracking-tight text-slate-900">
-              {step === 'cart' && 'Votre panier'}
+              {step === 'cart' && 'Ihr Warenkorb'}
               {step === 'shipping' && 'Adresse de livraison'}
               {step === 'payment' && 'Règlement par virement IBAN'}
               {step === 'history' && 'Commandes enregistrées'}
@@ -266,7 +266,7 @@ export function CartDrawer({
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Fermer le panier"
+            aria-label="Schließen le panier"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -309,7 +309,7 @@ export function CartDrawer({
             <>
               {items.length === 0 ? (
                 <div className="py-12 text-center">
-                  <p className="text-lg font-bold text-slate-900">Votre panier est vide</p>
+                  <p className="text-lg font-bold text-slate-900">Ihr Warenkorb est vide</p>
                   <p className="mt-2 text-sm text-slate-600">
                     Sélectionnez une essence de bois sec ou une palette pour commencer votre
                     commande.
@@ -335,7 +335,7 @@ export function CartDrawer({
                       </span>
                     ) : (
                       <span className="font-semibold text-[#164E38]">
-                        Livraison sur palette offerte appliquée à votre commande.
+                        Lieferung sur palette offerte appliquée à votre commande.
                       </span>
                     )}
                   </div>
@@ -455,7 +455,7 @@ export function CartDrawer({
                 </div>
                 <div>
                   <label htmlFor="phone" className="block text-xs font-semibold text-slate-700">
-                    Téléphone (SMS livreur) *
+                    Telefon (SMS livreur) *
                   </label>
                   <input
                     id="phone"
@@ -487,7 +487,7 @@ export function CartDrawer({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-1">
                   <label htmlFor="postalCode" className="block text-xs font-semibold text-slate-700">
-                    Code postal *
+                    Postleitzahl *
                   </label>
                   <input
                     id="postalCode"
@@ -503,7 +503,7 @@ export function CartDrawer({
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="city" className="block text-xs font-semibold text-slate-700">
-                    Ville *
+                    Stadt *
                   </label>
                   <input
                     id="city"
@@ -523,7 +523,7 @@ export function CartDrawer({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold text-slate-900">{shippingQuote.zone}</p>
                       <p className="font-mono text-xs font-semibold text-[#164E38] tabular-nums">
-                        {shippingQuote.isFreeShipping ? 'Livraison offerte' : formatEur(shippingQuote.shippingEur)}
+                        {shippingQuote.isFreeShipping ? 'Lieferung offerte' : formatEur(shippingQuote.shippingEur)}
                       </p>
                     </div>
                     <p className="mt-1 text-xs text-slate-600">
@@ -544,7 +544,7 @@ export function CartDrawer({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="deliverySlot" className="block text-xs font-semibold text-slate-700">
-                    Créneau préféré
+                    Zeitfenster préféré
                   </label>
                   <select
                     id="deliverySlot"
@@ -559,7 +559,7 @@ export function CartDrawer({
                 </div>
                 <div>
                   <label htmlFor="deliveryAccess" className="block text-xs font-semibold text-slate-700">
-                    Accès livraison
+                    Lieferzugang
                   </label>
                   <select
                     id="deliveryAccess"
@@ -591,7 +591,7 @@ export function CartDrawer({
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <p className="text-xs font-semibold text-slate-700">Récapitulatif</p>
+                <p className="text-xs font-semibold text-slate-700">Zusammenfassung</p>
                 <ul className="mt-2 space-y-1.5 text-xs text-slate-600">
                   {items.map((item) => (
                     <li key={item.key} className="flex justify-between gap-3">
@@ -601,15 +601,15 @@ export function CartDrawer({
                   ))}
                 </ul>
                 <div className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs">
-                  <div className="flex justify-between text-slate-600"><span>Sous-total</span><span className="font-mono tabular-nums text-slate-900">{formatEur(subtotal)}</span></div>
-                  <div className="flex justify-between text-slate-600"><span>Livraison palette</span><span className="font-mono tabular-nums text-slate-900">{shipping === 0 ? 'Offerte' : formatEur(shipping)}</span></div>
-                  <div className="flex justify-between pt-1 text-sm font-bold text-slate-900"><span>Total TTC</span><span className="font-mono tabular-nums">{formatEur(total)}</span></div>
+                  <div className="flex justify-between text-slate-600"><span>Zwischensumme</span><span className="font-mono tabular-nums text-slate-900">{formatEur(subtotal)}</span></div>
+                  <div className="flex justify-between text-slate-600"><span>Lieferung palette</span><span className="font-mono tabular-nums text-slate-900">{shipping === 0 ? 'Offerte' : formatEur(shipping)}</span></div>
+                  <div className="flex justify-between pt-1 text-sm font-bold text-slate-900"><span>Gesamt TTC</span><span className="font-mono tabular-nums">{formatEur(total)}</span></div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
                 Mode de règlement :{' '}
-                <strong className="text-slate-900">Virement bancaire SEPA (IBAN / BIC)</strong>.
+                <strong className="text-slate-900">SEPA-Überweisung SEPA (IBAN / BIC)</strong>.
                 Les coordonnées complètes et votre référence unique s’afficheront à l’étape suivante.
               </div>
             </form>
@@ -658,13 +658,13 @@ export function CartDrawer({
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
-                <p className="font-semibold text-slate-900">Livraison prévue pour :</p>
+                <p className="font-semibold text-slate-900">Lieferung prévue pour :</p>
                 <p className="mt-1">
                   {activeOrder.customer.fullName} — {activeOrder.customer.address},{' '}
                   {activeOrder.customer.postalCode} {activeOrder.customer.city}
                 </p>
                 <p className="mt-1 text-slate-500">
-                  Créneau : {activeOrder.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : activeOrder.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent'}
+                  Zeitfenster : {activeOrder.customer.deliverySlot === 'matin' ? 'Matin (8h–12h)' : activeOrder.customer.deliverySlot === 'apres-midi' ? 'Après-midi (12h–18h)' : 'Indifférent'}
                   {' · '}
                   {activeOrder.customer.deliveryAccess === 'a_preciser' ? 'Accès à préciser' : 'Hayon + transpalette'}
                 </p>
@@ -755,19 +755,19 @@ export function CartDrawer({
           <div className="border-t border-slate-200 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
-                <dt>Sous-total bois</dt>
+                <dt>Zwischensumme bois</dt>
                 <dd className="font-mono font-medium tabular-nums text-slate-900">
                   {formatEur(subtotal)}
                 </dd>
               </div>
               <div className="flex justify-between text-slate-600">
-                <dt>{shippingQuote.valid ? 'Livraison sur palette' : 'Livraison (estimée)'}</dt>
+                <dt>{shippingQuote.valid ? 'Lieferung sur palette' : 'Lieferung (estimée)'}</dt>
                 <dd className="font-mono font-medium tabular-nums text-slate-900">
                   {shipping === 0 ? 'Offerte' : formatEur(shipping)}
                 </dd>
               </div>
               <div className="flex justify-between border-t border-slate-100 pt-2.5 text-base font-bold text-slate-900">
-                <dt>Total TTC</dt>
+                <dt>Gesamt TTC</dt>
                 <dd className="font-mono tabular-nums">{formatEur(total)}</dd>
               </div>
             </dl>
@@ -780,7 +780,7 @@ export function CartDrawer({
               Lancer la commande
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-              Paiement par virement SEPA · Référence unique · Bois sec &lt; 18 % · Livraison palette
+              Zahlung par virement SEPA · Référence unique · Bois sec &lt; 18 % · Lieferung palette
             </p>
           </div>
         )}
@@ -788,7 +788,7 @@ export function CartDrawer({
         {step === 'shipping' && (
           <div className="border-t border-slate-200 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
             <div className="mb-3 flex items-center justify-between text-sm font-bold text-slate-900">
-              <span>Total à virer</span>
+              <span>Gesamt à virer</span>
               <span className="font-mono tabular-nums">{formatEur(total)}</span>
             </div>
             <button
@@ -797,10 +797,10 @@ export function CartDrawer({
               disabled={isSubmitting}
               className="flex min-h-[46px] w-full items-center justify-center rounded-lg bg-[#164E38] px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#113D2B] disabled:cursor-not-allowed disabled:opacity-70 sm:px-5"
             >
-              {isSubmitting ? 'Enregistrement de la commande…' : 'Valider la commande · Obtenir l’IBAN / BIC'}
+              {isSubmitting ? 'Enregistrement de la commande…' : 'Bestellung abschicken · Obtenir l’IBAN / BIC'}
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-              Coordonnées IBAN/BIC affichées après validation · Commande enregistrée en base
+              Kontaktdaten IBAN/BIC affichées après validation · Commande enregistrée en base
             </p>
           </div>
         )}

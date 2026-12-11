@@ -3,42 +3,40 @@ import { BadgeCheck, Flame, ShieldCheck, Truck } from 'lucide-react';
 const ITEMS = [
   {
     icon: Flame,
-    title: 'Bois sec certifié',
-    text: 'Humidité contrôlée < 18 % pour un rendement optimal.',
+    title: 'Kammergetrocknet < 20 %',
+    text: 'Sauberes, effizientes Brennen mit hoher Wärmeleistung.',
   },
   {
     icon: Truck,
-    title: 'Livraison sur palette',
-    text: 'Hayon + transpalette, créneau confirmé par SMS.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Virement SEPA sécurisé',
-    text: 'Référence unique par commande, IBAN/BIC fournis à la validation.',
+    title: 'Lieferung mit Hebebühne',
+    text: 'Bequeme Zustellung per Palette bis zur Einfahrt.',
   },
   {
     icon: BadgeCheck,
-    title: 'Traçabilité & conformité',
-    text: 'Registre/TVA affichés, informations société transparentes.',
+    title: 'Geprüfte Qualität',
+    text: 'Sorgfältig ausgewähltes Holz aus regionaler Forstwirtschaft.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Sichere Zahlung',
+    text: 'Bezahlung per SEPA-Überweisung mit klarer Bestellreferenz.',
   },
 ];
 
 export function TrustSection() {
   return (
-    <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 sm:py-8 lg:grid-cols-4 lg:px-8">
+    <section className="border-y border-[#E4E4E7] bg-white">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         {ITEMS.map((item) => {
           const Icon = item.icon;
           return (
-            <div key={item.title} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-              <div className="flex items-start gap-3">
-                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#164E38]/10 text-[#164E38]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">{item.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.text}</p>
-                </div>
+            <div key={item.title} className="flex gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A2F]/8 text-[#1E3A2F]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#18181B]">{item.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#52525B]">{item.text}</p>
               </div>
             </div>
           );

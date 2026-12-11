@@ -18,8 +18,10 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrustSection } from './components/TrustSection';
 import { PromoVideoSection } from './components/PromoVideoSection';
 import { ShopStepsSection } from './components/ShopStepsSection';
-import { DeliveryPaymentCardsSection } from './components/DeliveryPaymentCardsSection';
 import { BestSellersSection } from './components/BestSellersSection';
+import { CategoryShopSection } from './components/CategoryShopSection';
+import { WoodComparisonSection } from './components/WoodComparisonSection';
+import { FaqSection } from './components/FaqSection';
 import {
   FREE_SHIPPING_THRESHOLD_EUR,
   PRODUCTS,
@@ -370,12 +372,14 @@ export default function App() {
 
       <main className="flex-1">
         <Hero products={allProducts} />
+        <TrustSection />
+        <CategoryShopSection />
         <BestSellersSection products={allProducts} onAddToCart={handleAddToCart} onSelectProduct={(product, length) => setModalState({ product, length })} />
         <ShopStepsSection />
-        <DeliveryPaymentCardsSection />
-        <PromoVideoSection promo={promoSettings} />
-        <TrustSection />
+        <WoodComparisonSection />
         <TestimonialsSection />
+        <FaqSection />
+        <PromoVideoSection promo={promoSettings} />
       </main>
 
       <Footer onOpenCart={() => setIsCartOpen(true)} />

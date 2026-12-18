@@ -18,7 +18,7 @@ export function ContactPage() {
     <div className="bg-slate-50 min-h-screen">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Zurück à l’accueil
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Zurück zur Startseite
         </a>
         <p className="mt-5 text-xs font-semibold tracking-wide text-[#215732]">Kontakt</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Kontakt & Angebot</h1>
@@ -45,7 +45,7 @@ export function ContactPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-3">
-            <h2 className="text-base font-bold text-slate-900">Senden un message</h2>
+            <h2 className="text-base font-bold text-slate-900">Nachricht senden</h2>
             <div className="mt-4 space-y-4">
               <label className="block">
                 <span className="block text-xs font-semibold text-slate-700">Name</span>

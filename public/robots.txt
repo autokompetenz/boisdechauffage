@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /suivi
 
 Sitemap: https://brennholz-schneblegmbh.com/sitemap.xml

@@ -111,7 +111,7 @@ export default async function handler(req: any, res: any) {
       const reference = String(req.query?.reference || '').trim().toUpperCase();
       const email = String(req.query?.email || '').trim().toLowerCase();
       if (!reference || !email) {
-        return res.status(400).json({ error: 'reference et email requis' });
+        return res.status(400).json({ error: 'Referenz und E-Mail erforderlich' });
       }
       const rows = await sql`
         SELECT reference, created_at, status, payment_method, customer_name, customer_email, customer_phone,
@@ -129,7 +129,7 @@ export default async function handler(req: any, res: any) {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
       const customer = body?.customer;
       const items = normalizeItems(body?.items);
-      if (!isValidCustomer(customer)) return res.status(400).json({ error: 'Coordonnées de livraison invalides' });
+      if (!isValidCustomer(customer)) return res.status(400).json({ error: 'Ungültige Lieferdaten' });
       if (!items) return res.status(400).json({ error: 'Panier invalide' });
 
       const subtotalEur = Math.round(items.reduce((s, it) => s + it.unitPriceEur * it.quantity, 0) * 100) / 100;
@@ -176,6 +176,6 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Méthode non autorisée' });
   } catch (err: any) {
     console.error(err);
-    return res.status(500).json({ error: 'Erreur serveur lors du traitement de la commande' });
+    return res.status(500).json({ error: 'Serverfehler bei der Bestellverarbeitung' });
   }
 }

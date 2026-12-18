@@ -3,7 +3,7 @@ import { CreditCard, MapPin, Phone, Truck } from 'lucide-react';
 const cards = [
   { icon: Truck, title: 'Lieferung auf Palette', text: 'Lieferung je nach Zone und Zugang (Hebebühne/Hubwagen).' , link: '/livraison', linkLabel: 'Lieferung ansehen' },
   { icon: CreditCard, title: 'Zahlung per SEPA-Überweisung', text: 'Bestellung sofort bestätigt, Zahlung per IBAN/BIC-Überweisung.', link: '/paiement', linkLabel: 'Zahlung ansehen' },
-  { icon: MapPin, title: 'Zones desservies', text: 'Herschberg und Umgebung. Geben Sie Ihre PLZ ein, um die Lieferung zu prüfen.', link: '/livraison', linkLabel: 'Liefergebiet prüfen' },
+  { icon: MapPin, title: 'Liefergebiete', text: 'Herschberg und Umgebung. Geben Sie Ihre PLZ ein, um die Lieferung zu prüfen.', link: '/livraison', linkLabel: 'Liefergebiet prüfen' },
   { icon: Phone, title: 'Hilfe / Angebot', text: 'Frage zu Produkt, Menge oder Zufahrt? Kontaktieren Sie uns.', link: '/contact', linkLabel: 'Kontakt' },
 ];
 

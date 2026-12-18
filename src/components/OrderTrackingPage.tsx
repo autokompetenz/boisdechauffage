@@ -49,7 +49,7 @@ export function OrderTrackingPage() {
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Zurück à l’accueil
+            Zurück zur Startseite
           </a>
           <p className="mt-5 text-xs font-semibold tracking-wide text-[#215732]">Bestellung verfolgen</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Meine Bestellung verfolgen</h1>

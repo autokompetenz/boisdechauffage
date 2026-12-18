@@ -11,16 +11,16 @@ export const STANDARD_SHIPPING_EUR = 39;
 export const BANK_COORDINATES: BankCoordinates = {
   accountHolder: 'Brennholz Schneble GmbH',
   siret: 'HRB 33408 (Amtsgericht Zweibrücken) · EUID DET3403V.HRB33408',
-  vatNumber: '[USt-IdNr à renseigner]',
+  vatNumber: '[USt-IdNr. eintragen]',
   headquarters: 'In der Lach 6, 66919 Herschberg, Deutschland',
-  phone: '[Telefon à renseigner]',
+  phone: '[Telefon eintragen]',
   email: 'kontakt@brennholz-schneblegmbh.com',
-  bankName: '[Bank à renseigner]',
-  iban: '[IBAN à renseigner]',
-  bic: '[BIC à renseigner]',
+  bankName: '[Bank eintragen]',
+  iban: '[IBAN eintragen]',
+  bic: '[BIC eintragen]',
   country: 'Allemagne (Zone SEPA)',
   processingDelay:
-    'Validation après réception du virement SEPA (classique ou instantané selon votre banque).',
+    'Bestätigung nach Eingang der SEPA-Überweisung (Standard oder Echtzeit, je nach Bank).',
 };
 
 export const PRODUCTS: Product[] = [];
@@ -101,7 +101,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
       valid: false,
       zone: '',
       delay: '',
-      note: 'Veuillez saisir un code postal français à 5 chiffres (ex. 21000).',
+      note: 'Bitte geben Sie eine gültige 5-stellige Postleitzahl ein (z. B. 66919).',
       shippingEur: STANDARD_SHIPPING_EUR,
       isFreeShipping: false,
     };
@@ -111,7 +111,7 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   if (['21', '71', '58', '89', '25', '39', '70', '90'].includes(dept)) {
     return {
       valid: true,
-      zone: 'Zone locale / Est (à confirmer selon adresse)',
+      zone: 'Lokale Zone / Ost (je nach Adresse bestätigen)',
       delay: '24 bis 48 Werktage',
       note: 'Lieferung directe pro nos camions équipés de transpalette tout-terrain.',
       shippingEur: 29,
@@ -125,9 +125,9 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
   ) {
     return {
       valid: true,
-      zone: 'Deutschland / Allemagne (axe Est, selon accessibilité)',
+      zone: 'Deutschland (Ost-Achse, je nach Erreichbarkeit)',
       delay: '48 bis 72 Werktage',
-      note: 'Prise de rendez-vous pro SMS la veille avec créneau de 2 heures.',
+      note: 'Terminvereinbarung per SMS am Vortag mit 2-Stunden-Zeitfenster.',
       shippingEur: 39,
       isFreeShipping: false,
     };
@@ -137,16 +137,16 @@ export function estimateDeliveryByPostalCode(postalCode: string): DeliveryEstima
       valid: true,
       zone: 'Sonderzone (Zustellung nach Absprache)',
       delay: '5 bis 7 Werktage',
-      note: 'Lieferung portuaire ou domicile sur rendez-vous.',
+      note: 'Lieferung Hafen oder Haustür nach Terminvereinbarung.',
       shippingEur: 89,
       isFreeShipping: false,
     };
   }
   return {
     valid: true,
-    zone: `Zone ${dept} (livraison à confirmer)`,
+    zone: `Zone ${dept} (Lieferung nach Bestätigung)`,
     delay: '72 bis 96 Werktage',
-    note: 'Lieferung auf Palette pro transporteur spécialisé avec hayon élévateur.',
+    note: 'Palettenlieferung per Spediteur mit Hebebühne.',
     shippingEur: 59,
     isFreeShipping: false,
   };

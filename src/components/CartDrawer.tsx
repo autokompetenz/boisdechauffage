@@ -224,7 +224,7 @@ export function CartDrawer({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `commande-${order.reference}.txt`;
+    a.download = `bestellung-${order.reference}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -799,7 +799,7 @@ export function CartDrawer({
               {isSubmitting ? 'Bestellung wird gespeichert…' : 'Bestellung abschicken · IBAN / BIC erhalten'}
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-[#6B756D]">
-              Kontaktdaten IBAN/BIC affichées après validation · Bestellung gespeichert en base
+              IBAN/BIC werden nach Bestätigung angezeigt · Bestellung in der Datenbank gespeichert
             </p>
           </div>
         )}

@@ -54,7 +54,7 @@ export function PaymentSection({ onOpenCart }: PaymentSectionProps) {
                   <span className="font-mono text-sm font-bold text-[#215732]">03</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Réservation garantie 5 jours &amp; expédition 72h
+                      Reservierung 5 Tage garantiert & Versand innerhalb von 72 Std.
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       {BANK_COORDINATES.processingDelay} Ihr Holz wird nach

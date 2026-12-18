@@ -120,11 +120,11 @@ app.get('/api/orders', async (req, res) => {
     const sql = getSql();
     const reference = String(req.query.reference || '').trim().toUpperCase();
     const email = String(req.query.email || '').trim().toLowerCase();
-    if (!reference || !email) return res.status(400).json({ error: 'reference et email requis' });
+    if (!reference || !email) return res.status(400).json({ error: 'Referenz und E-Mail erforderlich' });
     const rows = await sql`SELECT reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items FROM orders WHERE reference = ${reference} AND lower(customer_email) = ${email} LIMIT 1`;
     if (!rows.length) return res.status(404).json({ error: 'Commande introuvable' });
     return res.json({ order: rowToOrder(rows[0]) });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur lors du traitement de la commande' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler bei der Bestellverarbeitung' }); }
 });
 
 app.post('/api/orders', async (req, res) => {
@@ -133,7 +133,7 @@ app.post('/api/orders', async (req, res) => {
     const sql = getSql();
     const customer = req.body?.customer;
     const items = normalizeItems(req.body?.items);
-    if (!isValidCustomer(customer)) return res.status(400).json({ error: 'Coordonnées de livraison invalides' });
+    if (!isValidCustomer(customer)) return res.status(400).json({ error: 'Ungültige Lieferdaten' });
     if (!items) return res.status(400).json({ error: 'Panier invalide' });
     const subtotalEur = Math.round(items.reduce((s, it) => s + it.unitPriceEur * it.quantity, 0) * 100) / 100;
     const quote = shippingForPostal(customer.postalCode);
@@ -155,7 +155,7 @@ app.post('/api/orders', async (req, res) => {
       await sendOrderConfirmation(order, bank);
     } catch(mailErr) { console.error('[mail] confirmation email failed:', mailErr); }
     return res.status(201).json({ order });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur lors du traitement de la commande' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler bei der Bestellverarbeitung' }); }
 });
 
 
@@ -175,7 +175,7 @@ app.get('/api/admin-orders', async (req, res) => {
     const sql = getSql();
     const rows = await sql`SELECT reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items FROM orders ORDER BY created_at DESC LIMIT 200`;
     return res.json({ orders: rows.map(rowToOrder) });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler' }); }
 });
 
 app.patch('/api/admin-orders', async (req, res) => {
@@ -189,7 +189,7 @@ app.patch('/api/admin-orders', async (req, res) => {
     const rows = await sql`UPDATE orders SET status = ${status} WHERE reference = ${reference} RETURNING reference, created_at, status, payment_method, customer_name, customer_email, customer_phone, address, postal_code, city, delivery_slot, delivery_access, delivery_notes, delivery_zone, delivery_delay, subtotal_eur, shipping_eur, total_eur, items`;
     if (!rows.length) return res.status(404).json({ error: 'Commande introuvable' });
     return res.json({ order: rowToOrder(rows[0]) });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler' }); }
 });
 
 const DEFAULT_PAYMENT = {
@@ -200,8 +200,8 @@ const DEFAULT_PAYMENT = {
 };
 const DEFAULT_PROMO = {
   enabled: true,
-  title: 'Découvrez notre bois en vidéo',
-  text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
+  title: 'Entdecken Sie unser Holz im Video',
+  text: 'Entdecken Sie unsere Produktion, Lagerung und die Qualität unserer Paletten.',
   videoUrl: '/video-promo.mp4',
   posterUrl: '',
   ctaLabel: 'Voir le catalogue',
@@ -270,7 +270,7 @@ app.get('/api/settings', async (req, res) => {
     await ensureSchema();
     const sql = getSql();
     return res.json(await readSettings(sql));
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler' }); }
 });
 
 async function upsertSettings(req, res) {
@@ -313,7 +313,7 @@ async function upsertSettings(req, res) {
       await sql`INSERT INTO site_settings (key, value, updated_at) VALUES ('custom_products', ${JSON.stringify(customProducts)}::jsonb, NOW()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
     }
     return res.json({ payment, promo, customProducts });
-  } catch (err) { console.error(err); return res.status(500).json({ error: 'Erreur serveur' }); }
+  } catch (err) { console.error(err); return res.status(500).json({ error: 'Serverfehler' }); }
 }
 app.put('/api/settings', upsertSettings);
 app.post('/api/settings', upsertSettings);

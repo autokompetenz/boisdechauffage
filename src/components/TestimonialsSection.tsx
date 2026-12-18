@@ -16,7 +16,7 @@ const REVIEWS = [
   {
     name: 'Daniel R.',
     place: 'Zweibrücken',
-    text: 'Gute Qualität, saubere Scheite und faire Abwicklung. Besonders praktisch fand ich die Lieferung mit Hebebühne.',
+    text: 'Gute Qualität, saubere Scheite und zuverlässige Abwicklung. Besonders praktisch fand ich die Lieferung mit Hebebühne.',
     rating: 5,
   },
 ];

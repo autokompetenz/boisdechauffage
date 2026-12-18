@@ -103,7 +103,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
               <div>
                 <p className="font-mono font-bold text-[#215732]">03</p>
                 <p className="mt-1 font-semibold text-slate-900">Expédition</p>
-                <p className="mt-0.5 text-slate-600">Prise de RDV pro SMS</p>
+                <p className="mt-0.5 text-slate-600">Terminvereinbarung per SMS</p>
               </div>
             </div>
           </div>
@@ -153,7 +153,7 @@ export function DeliveryPaymentSection({ onOpenCart }: DeliveryPaymentSectionPro
                   <span className="font-mono text-sm font-bold text-[#215732]">03</span>
                   <div>
                     <p className="font-semibold text-slate-900">
-                      Réservation garantie 5 jours &amp; expédition 72h
+                      Reservierung 5 Tage garantiert & Versand innerhalb von 72 Std.
                     </p>
                     <p className="mt-0.5 text-slate-600">
                       {BANK_COORDINATES.processingDelay} Ihr Holz wird nach

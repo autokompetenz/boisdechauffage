@@ -9,8 +9,8 @@ const DEFAULT_PAYMENT = {
 
 const DEFAULT_PROMO = {
   enabled: true,
-  title: 'Découvrez notre bois en vidéo',
-  text: 'Découvrez notre production, notre stockage et la qualité de nos palettes.',
+  title: 'Entdecken Sie unser Holz im Video',
+  text: 'Entdecken Sie unsere Produktion, Lagerung und die Qualität unserer Paletten.',
   videoUrl: '/video-promo.mp4',
   posterUrl: '',
   ctaLabel: 'Voir le catalogue',
